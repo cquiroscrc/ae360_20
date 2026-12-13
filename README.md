@@ -8,6 +8,14 @@ Addons **AE360** adaptados a la serie **20.0** (proyecto Valley / demo `valley.a
 
 No instalar en Odoo 19, 18 ni versiones anteriores: puede fallar la carga de módulos o el cliente web sin parches adicionales.
 
+## Que otra IA o desarrollador modifique este repo
+
+1. **Dar acceso**: en GitHub, invitar como *Collaborator* a la cuenta que usará la otra IA, **o** pedir un *fork* y pull requests.
+2. **Indicar el remoto**: `https://github.com/cquiroscrc/ae360_20` y que trabajen en una rama (`feat/…`), no directamente en `main` si hay revisión.
+3. **Contexto mínimo en el prompt**: solo Odoo 20, módulos en la raíz del repo, sin subir secretos.
+
+Detalle del flujo (fork, PR, agentes): [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Módulos
 
 | Directorio | Descripción |
