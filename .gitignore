@@ -6,6 +6,10 @@ __pycache__/
 .eggs/
 dist/
 build/
+.venv/
+venv/
+venv_*/
+**/venv_ae360/
 
 # IDE / OS
 .DS_Store
