@@ -35,5 +35,6 @@ venv_*/
 *.user
 *.suo
 
-# Scripts locales con credenciales de entorno (no subir)
-scripts/
+# Scripts locales con credenciales (no subir desde /home/ae360)
+scripts/importar_doc_electronico.py
+scripts/build_fe_dashboard_xml.py
