@@ -2,6 +2,12 @@
 
 Addons **AE360** adaptados a la serie **20.0** (proyecto Valley / demo `valley.ae360.pro`).
 
+## Compatibilidad
+
+**Solo Odoo 20.** Los manifiestos usan la serie `20.0.x.x` y el código asume APIs de Odoo 20 (por ejemplo Owl 3 en el frontend, `ir.access.csv`, cambios en `account.move`).
+
+No instalar en Odoo 19, 18 ni versiones anteriores: puede fallar la carga de módulos o el cliente web sin parches adicionales.
+
 ## Módulos
 
 | Directorio | Descripción |
