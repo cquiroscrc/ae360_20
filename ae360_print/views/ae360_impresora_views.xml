@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ae360_impresora_list" model="ir.ui.view">
+        <field name="name">ae360.impresora.list</field>
+        <field name="model">ae360.impresora</field>
+        <field name="arch" type="xml">
+            <list string="Impresoras AE360" decoration-muted="not activa" decoration-success="por_defecto">
+                <field name="name"/>
+                <field name="orden_seleccion" optional="show"/>
+                <field name="user_id"/>
+                <field name="proposito"/>
+                <field name="tipo"/>
+                <field name="metodo_conexion"/>
+                <field name="ip"/>
+                <field name="puerto"/>
+                <field name="por_defecto"/>
+                <field name="activa"/>
+                <field name="estado_conexion" widget="badge"
+                       decoration-success="estado_conexion == 'en_linea'"
+                       decoration-danger="estado_conexion == 'sin_conexion'"
+                       decoration-warning="estado_conexion == 'error'"
+                       decoration-muted="estado_conexion == 'desconocido'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ae360_impresora_form" model="ir.ui.view">
+        <field name="name">ae360.impresora.form</field>
+        <field name="model">ae360.impresora</field>
+        <field name="arch" type="xml">
+            <form string="Impresora AE360">
+                <header>
+                    <button
+                        name="action_probar_conexion"
+                        type="object"
+                        string="Probar conexión"
+                        class="btn-primary"
+                        icon="fa-plug"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ej. Epson facturas"/></h1>
+                    </div>
+                    <group>
+                        <group string="Comportamiento">
+                            <field name="proposito"/>
+                            <field name="tipo"/>
+                            <field name="metodo_conexion"/>
+                            <field name="por_defecto"/>
+                            <field name="orden_seleccion"/>
+                            <field name="activa"/>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="impresora_agente_id"
+                                   domain="[('sync_enabled', '=', True), ('client_id.company_id', '=', company_id)]"
+                                   options="{'no_create': True}"
+                                   placeholder="Opcional: cola en PC con agente AE360"/>
+                        </group>
+                        <group string="Conexión TCP">
+                            <field name="ip" placeholder="172.16.12.87"
+                                   invisible="metodo_conexion not in ('tcp_raw',) or impresora_agente_id"/>
+                            <field name="puerto" placeholder="9100"
+                                   invisible="metodo_conexion not in ('tcp_raw',) or impresora_agente_id"/>
+                            <field name="timeout"/>
+                        </group>
+                    </group>
+
+                    <group string="Configuración SMB" col="2"
+                           invisible="metodo_conexion != 'smb'">
+                        <group>
+                            <field name="smb_servidor"/>
+                            <field name="smb_compartir"/>
+                        </group>
+                        <group>
+                            <field name="smb_usuario"/>
+                            <field name="smb_password" password="True"/>
+                        </group>
+                    </group>
+
+                    <group string="Configuración CUPS" col="2"
+                           invisible="metodo_conexion != 'cups'">
+                        <group>
+                            <field name="cups_cola"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+
+                    <group string="Configuración LPD" col="2"
+                           invisible="metodo_conexion != 'lpd'">
+                        <group>
+                            <field name="lpd_servidor"/>
+                            <field name="lpd_cola"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+
+                    <group string="Configuración HTTP" col="2"
+                           invisible="metodo_conexion != 'http'">
+                        <group>
+                            <field name="http_url"/>
+                            <field name="http_metodo"/>
+                            <field name="http_content_type"/>
+                        </group>
+                        <group>
+                            <field name="http_usuario"/>
+                            <field name="http_password" password="True"/>
+                        </group>
+                        <group colspan="2">
+                            <field name="http_headers"/>
+                        </group>
+                    </group>
+
+                    <group string="Configuración Serial" col="2"
+                           invisible="metodo_conexion != 'serial'">
+                        <group>
+                            <field name="serial_puerto"/>
+                            <field name="serial_baudrate"/>
+                        </group>
+                        <group>
+                            <field name="serial_bytesize"/>
+                            <field name="serial_parity"/>
+                            <field name="serial_stopbits"/>
+                            <field name="serial_timeout"/>
+                        </group>
+                    </group>
+
+                    <group string="Configuración USB" col="2"
+                           invisible="metodo_conexion != 'usb'">
+                        <group>
+                            <field name="usb_vendor"/>
+                            <field name="usb_product"/>
+                        </group>
+                        <group>
+                            <field name="usb_interface"/>
+                            <field name="usb_timeout"/>
+                        </group>
+                    </group>
+
+                    <group string="Fallback de métodos (misma impresora)" col="2">
+                        <group>
+                            <field name="fallback_habilitado"/>
+                        </group>
+                        <group>
+                            <field name="fallback_secuencia"
+                                   invisible="not fallback_habilitado"
+                                   widget="many2many_tags"/>
+                        </group>
+                    </group>
+
+                    <group string="Estado de conexión" col="2">
+                        <group>
+                            <field
+                                name="estado_conexion"
+                                widget="badge"
+                                decoration-success="estado_conexion == 'en_linea'"
+                                decoration-danger="estado_conexion == 'sin_conexion'"
+                                decoration-warning="estado_conexion == 'error'"
+                                decoration-muted="estado_conexion == 'desconocido'"
+                            />
+                            <field name="ultima_prueba"/>
+                        </group>
+                        <group>
+                            <field name="resultado_prueba" nolabel="1" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Historial de pruebas" colspan="2">
+                        <field name="historial_pruebas" nolabel="1" colspan="2">
+                            <list>
+                                <field name="fecha"/>
+                                <field name="exitoso" widget="boolean_toggle" readonly="1"/>
+                                <field name="mensaje"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <div class="alert alert-info" role="alert">
+                        El servidor Odoo se conecta directamente a la impresora por TCP. La impresora debe ser
+                        alcanzable desde la red del servidor. No se usan dependencias externas (ni `python-escpos`,
+                        ni Zebra Browser Print).
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ae360_impresora_search" model="ir.ui.view">
+        <field name="name">ae360.impresora.search</field>
+        <field name="model">ae360.impresora</field>
+        <field name="arch" type="xml">
+            <search string="Impresoras AE360">
+                <field name="name"/>
+                <field name="ip"/>
+                <field name="metodo_conexion"/>
+                <filter name="filtro_activas" string="Activas" domain="[('activa', '=', True)]"/>
+                <filter name="filtro_facturas" string="Facturas" domain="[('proposito', '=', 'facturas')]"/>
+                <filter name="filtro_etiquetas" string="Etiquetas" domain="[('proposito', '=', 'etiquetas')]"/>
+                <separator/>
+                <filter name="filtro_tcp" string="TCP RAW" domain="[('metodo_conexion', '=', 'tcp_raw')]"/>
+                <filter name="filtro_smb" string="SMB/CIFS" domain="[('metodo_conexion', '=', 'smb')]"/>
+                <filter name="filtro_cups" string="CUPS" domain="[('metodo_conexion', '=', 'cups')]"/>
+                <filter name="filtro_http" string="HTTP" domain="[('metodo_conexion', '=', 'http')]"/>
+                <filter name="filtro_usb" string="USB" domain="[('metodo_conexion', '=', 'usb')]"/>
+                <separator/>
+                <filter name="agrupar_proposito" string="Agrupar por propósito" context="{'group_by': 'proposito'}"/>
+                <filter name="agrupar_tipo" string="Agrupar por tipo" context="{'group_by': 'tipo'}"/>
+                <filter name="agrupar_metodo" string="Agrupar por método" context="{'group_by': 'metodo_conexion'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ae360_impresora" model="ir.actions.act_window">
+        <field name="name">Impresoras AE360</field>
+        <field name="res_model">ae360.impresora</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ae360_impresora_search"/>
+        <field name="context">{"search_default_filtro_activas": 1}</field>
+        <field name="help">Impresoras AE360. Haga clic en "Detectar impresoras" para buscar impresoras en la red.</field>
+    </record>
+
+    <record id="action_ae360_impresora_detectar" model="ir.actions.act_window">
+        <field name="name">Detectar impresoras de red</field>
+        <field name="res_model">ae360.impresora.detectar.wizard</field>
+        <field name="binding_model_id" ref="model_ae360_impresora"/>
+        <field name="binding_view_types">list</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_ae360_impresora"
+        name="Impresoras AE360"
+        parent="ae360.menu_ae360_config_root"
+        action="action_ae360_impresora"
+        sequence="20"
+        groups="base.group_system"
+    />
+
+</odoo>

@@ -24,3 +24,12 @@ build/
 
 # Odoo local
 *.log
+
+# .NET (ae360_print_client_dotnet)
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Scripts locales con credenciales de entorno (no subir)
+scripts/

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_etiqueta_zpl">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="company" t-value="doc.company_id or doc.env.company"/>
+                <t t-set="dato_barcode" t-value="company._ae360_dato_para_barcode(doc)"/>
+                <t t-set="ancho_dots" t-value="int((company.ae360_etiqueta_ancho_mm or 50) * (int(company.ae360_etiqueta_dpi or 203) / 25.4))"/>
+                <t t-set="alto_dots" t-value="int((company.ae360_etiqueta_alto_mm or 30) * (int(company.ae360_etiqueta_dpi or 203) / 25.4))"/>
+
+                <div class="page" style="width: 50mm; height: 30mm; font-family: monospace; font-size: 9px; padding: 5mm;">
+                    <div style="text-align: center; font-weight: bold; font-size: 11px;">
+                        <t t-esc="company.ae360_nombre_comercial_ticket or company.name"/>
+                    </div>
+
+                    <t t-if="doc.default_code">
+                        <div style="text-align: center; margin-top: 5px;">
+                            <t t-esc="doc.default_code"/>
+                        </div>
+                    </t>
+
+                    <t t-if="doc.display_name">
+                        <div style="text-align: center; margin-top: 5px;">
+                            <t t-esc="doc.display_name[:40]"/>
+                        </div>
+                    </t>
+
+                    <t t-if="doc.description_sale">
+                        <div style="text-align: center; margin-top: 3px;">
+                            <t t-esc="doc.description_sale[:40]"/>
+                        </div>
+                    </t>
+
+                    <div style="text-align: center; margin-top: 8px;">
+                        <t t-if="company.ae360_etiqueta_simbologia == 'qr'">
+                            <div style="font-size: 8px;">[QR: <t t-esc="dato_barcode"/>]</div>
+                        </t>
+                        <t t-else="">
+                            <div style="font-size: 8px;">[<t t-esc="company.ae360_etiqueta_simbologia"/>: <t t-esc="dato_barcode"/>]</div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_etiqueta_zpl" model="ir.actions.report">
+        <field name="name">Etiqueta</field>
+        <field name="model">product.product</field>
+        <field name="report_name">ae360_print.report_etiqueta_zpl</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="attachment_use">False</field>
+    </record>
+
+</odoo>

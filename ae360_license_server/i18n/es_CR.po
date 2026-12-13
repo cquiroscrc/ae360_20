@@ -1,0 +1,10 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: AE360 License Server 19.0\n"
+"Language: es_CR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: ae360_license_server
+msgid "AE360 License Server"
+msgstr "Servidor de licencias AE360"

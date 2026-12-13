@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="metodo_tcp_raw" model="ae360.impresora.metodo_fallback">
+        <field name="name">TCP RAW</field>
+        <field name="code">tcp_raw</field>
+    </record>
+
+    <record id="metodo_smb" model="ae360.impresora.metodo_fallback">
+        <field name="name">SMB/CIFS</field>
+        <field name="code">smb</field>
+    </record>
+
+    <record id="metodo_cups" model="ae360.impresora.metodo_fallback">
+        <field name="name">CUPS</field>
+        <field name="code">cups</field>
+    </record>
+
+    <record id="metodo_lpd" model="ae360.impresora.metodo_fallback">
+        <field name="name">LPD</field>
+        <field name="code">lpd</field>
+    </record>
+
+    <record id="metodo_http" model="ae360.impresora.metodo_fallback">
+        <field name="name">HTTP</field>
+        <field name="code">http</field>
+    </record>
+
+    <record id="metodo_serial" model="ae360.impresora.metodo_fallback">
+        <field name="name">Serial</field>
+        <field name="code">serial</field>
+    </record>
+
+    <record id="metodo_usb" model="ae360.impresora.metodo_fallback">
+        <field name="name">USB</field>
+        <field name="code">usb</field>
+    </record>
+
+</odoo>

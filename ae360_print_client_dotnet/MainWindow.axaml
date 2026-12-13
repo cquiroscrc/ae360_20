@@ -1,0 +1,202 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AE360PrintClient"
+        mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="600"
+        x:Class="AE360PrintClient.MainWindow"
+        Title="AE360 Print Client"
+        Icon="/Assets/icon.ico"
+        Width="700" Height="600"
+        MinWidth="650" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        FontSize="12"
+        FontFamily="{StaticResource FuenteWindowsUi}">
+
+    <DockPanel LastChildFill="True">
+    <Border DockPanel.Dock="Bottom"
+            BorderBrush="#C0C0C0"
+            BorderThickness="0,1,0,0"
+            Background="#F0F0F0"
+            Padding="12,8,12,8">
+        <TextBlock x:Name="LblVersion"
+                   Text=""
+                   FontSize="11"
+                   Foreground="#505050"
+                   VerticalAlignment="Center"/>
+    </Border>
+    <TabControl x:Name="PestanaPrincipal"
+                Classes="PestanasEstiloWindows"
+                Margin="12,12,12,8"
+                TabStripPlacement="Top">
+        <!-- Fluent usa 48 px por defecto; Win32 / cuadros clásicos son ~22–28 px de tira. -->
+        <TabControl.Resources>
+            <x:Double x:Key="TabStripItemMinHeight">24</x:Double>
+            <x:Double x:Key="TabItemMinHeight">24</x:Double>
+        </TabControl.Resources>
+        <TabItem Header="Conexión">
+            <Grid Margin="10" RowDefinitions="Auto,Auto,*,Auto" MinHeight="0">
+                <TextBlock Grid.Row="0" Text="Configuración de conexión"
+                           FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                    <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,8">
+                        <TextBlock Text="URL de Odoo:" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtUrl" Watermark="https://odoo.example.com" MinHeight="32"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,8">
+                        <TextBlock Text="Nombre del Cliente:" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtName" Watermark="Cliente-PC01" MinHeight="32"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,8">
+                        <TextBlock Text="Usuario de Odoo (login):" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtLogin" Watermark="admin" MinHeight="32"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,8,0" VerticalAlignment="Top">
+                        <TextBlock Text="Puerto Polling:" FontSize="12" Margin="0,0,0,4"/>
+                        <NumericUpDown x:Name="NumPort" Minimum="1024" Maximum="65535"
+                                       Value="8765" FormatString="0"
+                                       MinHeight="36"
+                                       VerticalContentAlignment="Center"
+                                       FontSize="13"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Top">
+                        <CheckBox x:Name="ChkInicioConWindows"
+                                  Content="Iniciar con Windows"
+                                  FontSize="12"
+                                  IsThreeState="False"/>
+                        <TextBlock Text="Se guarda en el registro del usuario actual (HKCU Run). No requiere administrador."
+                                   FontSize="10"
+                                   Foreground="#605E5C"
+                                   Margin="22,4,0,0"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="280"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Fila *: lista acotada para que los botones no queden tapados -->
+                <Grid Grid.Row="2" RowDefinitions="Auto,*" MinHeight="0" Margin="0,10,0,6">
+                    <TextBlock Grid.Row="0" x:Name="LblStatus" Text="Sin iniciar" Foreground="#606060"
+                               FontSize="12" Margin="0,0,0,8" TextWrapping="Wrap"/>
+                    <Border Grid.Row="1"
+                            BorderBrush="#ADADAD" BorderThickness="1" CornerRadius="0" Padding="10,8"
+                            Background="White" VerticalAlignment="Top" MaxHeight="220" MinHeight="96">
+                        <Grid RowDefinitions="Auto,*" MinHeight="0">
+                            <TextBlock Grid.Row="0" Text="Marque las impresoras a sincronizar con Odoo (se guardan al marcarlas)."
+                                       FontSize="12" Margin="0,0,0,8" TextWrapping="Wrap" Foreground="#000000"/>
+                            <ListBox x:Name="LstPrinters" Grid.Row="1"
+                                     MinHeight="72" MaxHeight="168"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     Background="Transparent">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="local:PrinterItem">
+                                        <CheckBox Content="{Binding DisplayName}"
+                                                  IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                  Margin="0,2"
+                                                  HorizontalAlignment="Stretch"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Left"
+                            Spacing="10" Margin="0,8,0,0">
+                    <Button x:Name="BtnStart" Content="Iniciar"
+                            MinWidth="100" Height="28" Padding="12,4"
+                            Click="BtnStart_Click"/>
+                    <Button x:Name="BtnStop" Content="Detener"
+                            MinWidth="100" Height="28" Padding="12,4"
+                            IsEnabled="False"
+                            Click="BtnStop_Click"/>
+                    <Button x:Name="BtnRefresh" Content="Actualizar impresoras"
+                            MinWidth="140" Height="28" Padding="12,4"
+                            Click="BtnRefresh_Click"/>
+                    <Button x:Name="BtnViewLog" Content="Ver registro"
+                            MinWidth="100" Height="28" Padding="12,4"
+                            Click="BtnViewLog_Click"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Log de Eventos">
+            <Grid Margin="10" RowDefinitions="Auto,*,Auto">
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                    <Button x:Name="BtnRefreshLog" Content="Actualizar" Width="100" Height="30" Click="BtnRefreshLog_Click"/>
+                    <Button x:Name="BtnClearLog" Content="Limpiar Log" Width="100" Height="30" Click="BtnClearLog_Click"/>
+                    <TextBlock Text="Niveles:" VerticalAlignment="Center" FontSize="12"/>
+                    <CheckBox x:Name="ChkInfo" Content="INFO" IsChecked="True" Foreground="#107C10"/>
+                    <CheckBox x:Name="ChkError" Content="ERROR" IsChecked="True" Foreground="#C42B1C"/>
+                </StackPanel>
+
+                <Border Grid.Row="1" BorderBrush="#E5E5E5" BorderThickness="1" CornerRadius="8" Background="White">
+                <ListBox x:Name="LstLogEntries"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Background="Transparent" Padding="8">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="local:LogEntry">
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+                                <TextBlock Text="{Binding Timestamp}" Foreground="#605E5C"
+                                           FontFamily="Consolas,Monospace" FontSize="11"/>
+                                <TextBlock Text="{Binding Level}" FontWeight="Bold"
+                                           Foreground="{Binding LevelBrush}"
+                                           FontFamily="Consolas,Monospace" FontSize="11"/>
+                                <TextBox Text="{Binding Message}" Foreground="#201F1E"
+                                           FontFamily="Consolas,Monospace" FontSize="11"
+                                           TextWrapping="Wrap"
+                                           IsReadOnly="True" BorderThickness="0"
+                                           Background="Transparent" Padding="0"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                </Border>
+
+                <TextBlock Grid.Row="2" x:Name="LblLogStatus" Text="" Foreground="Gray"
+                           FontSize="11" Margin="0,6,0,0"/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Historial de Jobs">
+            <Grid Margin="10" RowDefinitions="*,Auto">
+                <Border Grid.Row="0" BorderBrush="#E5E5E5" BorderThickness="1" CornerRadius="8" Background="White">
+                <ListBox x:Name="LstJobs"
+                         DoubleTapped="LstJobs_DoubleTapped"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Background="Transparent" Padding="8">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="local:JobEntry">
+                            <StackPanel Orientation="Vertical" Spacing="2">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="{Binding ProcessedAtStr}" Foreground="#605E5C"
+                                               FontFamily="Consolas,Monospace" FontSize="11"/>
+                                    <TextBlock Text="{Binding JobTitle}" Foreground="#0067C0"
+                                               FontFamily="Consolas,Monospace" FontSize="11"/>
+                                    <TextBlock Text="{Binding PrinterName}" Foreground="#201F1E"
+                                               FontFamily="Consolas,Monospace" FontSize="11"/>
+                                    <TextBlock Text="{Binding Status}"
+                                               Foreground="{Binding StatusBrush}"
+                                               FontWeight="Bold"
+                                               FontFamily="Consolas,Monospace" FontSize="11"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding ResumenError}"
+                                           Foreground="#CA5010"
+                                           FontFamily="Consolas,Monospace" FontSize="10"
+                                           TextWrapping="Wrap"
+                                           MaxWidth="620"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                </Border>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,8,0,0">
+                    <Button x:Name="BtnClearJobs" Content="Limpiar Historial" Click="BtnClearJobs_Click"/>
+                    <TextBlock Text="(Doble clic en un job para ver detalles)" Foreground="Gray" FontSize="11" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+    </TabControl>
+    </DockPanel>
+</Window>

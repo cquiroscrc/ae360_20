@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ae360_impresion_wizard_form" model="ir.ui.view">
+        <field name="name">ae360.impresion.wizard.form</field>
+        <field name="model">ae360.impresion.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Impresión" create="0" edit="1">
+                <header>
+                    <button name="action_probar_conexion" type="object" string="Probar conexión" class="btn-secondary"/>
+                    <button name="action_imprimir" type="object" string="Impresión directa" class="btn-primary"
+                            title="Envía el trabajo a la cola configurada o al cliente .NET (PDF o RAW según el tipo de impresora), sin el cuadro Guardar del navegador."/>
+                    <button name="action_imprimir_navegador" type="object" string="Impresión nativa" class="btn-info"
+                            title="Informe estándar de Odoo: el navegador genera o descarga el PDF (puede mostrar Guardar o abrir el visor). No usa el cliente .NET."/>
+                    <button string="Cerrar" special="cancel" class="btn-link"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" invisible="1"/>
+                            <field name="proposito" invisible="1"/>
+                            <field name="impresora_id"
+                                   domain="[('activa', '=', True), ('company_id', '=', company_id)]"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="estado_conexion" widget="badge"
+                                   decoration-success="estado_conexion == 'en_linea'"
+                                   decoration-danger="estado_conexion == 'sin_conexion'"
+                                   decoration-info="estado_conexion == 'probando'"
+                                   decoration-warning="estado_conexion == 'error_contenido'"
+                                   decoration-muted="estado_conexion == 'desconocido'"/>
+                            <field name="bytes_enviados"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="product_template_id" invisible="proposito != 'etiquetas'"/>
+                        <field name="product_product_id" invisible="proposito != 'etiquetas'"/>
+                        <field name="move_id" invisible="proposito != 'facturas'"/>
+                    </group>
+
+                    <group string="Resultado">
+                        <field name="mensaje_resultado" nolabel="1" colspan="4"/>
+                    </group>
+
+                    <group string="Vista previa" invisible="proposito != 'etiquetas'">
+                        <field name="zpl_generado" nolabel="1" colspan="4"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ae360_impresion_wizard" model="ir.actions.act_window">
+        <field name="name">Impresión</field>
+        <field name="res_model">ae360.impresion.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ae360_impresion_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+
+</odoo>

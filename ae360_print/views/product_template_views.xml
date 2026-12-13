@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_template_form_view_ae360_print" model="ir.ui.view">
+        <field name="name">product.template.form.ae360.print</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Fuera del button_box: los oe_stat_button sobrantes pasan a "More". -->
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="ms-3 d-inline-flex align-items-center gap-1" groups="product.group_product_manager">
+                    <button
+                        name="action_ae360_imprimir_etiqueta_colilla"
+                        type="object"
+                        string="Imprimir etiqueta"
+                        class="btn btn-sm btn-primary"
+                        icon="fa-print"
+                    />
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

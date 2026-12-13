@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_move_form_ae360_print" model="ir.ui.view">
+        <field name="name">account.move.form.ae360.print</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Tras Confirm: si se añade al final del header, Odoo lo mete en "More". -->
+            <xpath expr="//header/button[@name='action_post' and contains(@invisible, &quot;move_type == 'entry'&quot;)]" position="after">
+                <button
+                    name="action_ae360_imprimir_ticket_termico"
+                    type="object"
+                    string="Imprimir directo" title="Impresión ESC/POS, rollo térmico o nativa mediante el asistente AE360"
+                    class="btn-secondary"
+                    invisible="state != 'posted' or move_type not in ('out_invoice', 'out_refund', 'in_invoice')"
+                    groups="account.group_account_invoice"
+                />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="ae360_print_log_view_tree" model="ir.ui.view">
+        <field name="name">ae360.print.log.tree</field>
+        <field name="model">ae360.print.log</field>
+        <field name="arch" type="xml">
+            <list string="Logs de Conexión" default_order="create_date desc" decoration-info="state=='info'" decoration-success="state=='success'" decoration-warning="state=='warning'" decoration-danger="state=='error'">
+                <field name="create_date" string="Fecha"/>
+                <field name="hostname"/>
+                <field name="user_id"/>
+                <field name="event_type"/>
+                <field name="state"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ae360_print_log_view_form" model="ir.ui.view">
+        <field name="name">ae360.print.log.form</field>
+        <field name="model">ae360.print.log</field>
+        <field name="arch" type="xml">
+            <form string="Log de Conexión">
+                <header>
+                    <button name="action_clean_logs_wizard" string="Limpiar Logs" type="object" class="btn-secondary" icon="fa-trash"/>
+                </header>
+                <group>
+                    <group>
+                        <field name="create_date" string="Fecha/Hora"/>
+                        <field name="client_id"/>
+                        <field name="hostname"/>
+                        <field name="user_id"/>
+                    </group>
+                    <group>
+                        <field name="event_type"/>
+                        <field name="state"/>
+                        <field name="ip_address"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="message"/>
+                </group>
+                <group>
+                    <group>
+                        <field name="request_data"/>
+                    </group>
+                    <group>
+                        <field name="response_data"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="ae360_print_log_view_search" model="ir.ui.view">
+        <field name="name">ae360.print.log.search</field>
+        <field name="model">ae360.print.log</field>
+        <field name="arch" type="xml">
+            <search string="Buscar logs">
+                <field name="hostname"/>
+                <field name="user_id"/>
+                <field name="message"/>
+                <filter string="Errores" name="filter_errors" domain="[('state', '=', 'error')]"/>
+                <filter string="Advertencias" name="filter_warnings" domain="[('state', '=', 'warning')]"/>
+                <filter string="Éxito" name="filter_success" domain="[('state', '=', 'success')]"/>
+                <separator/>
+                <filter string="Hoy" name="filter_today" domain="[('create_date', '>=', datetime.datetime.now().strftime('%Y-%m-%d'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ae360_print_log_action" model="ir.actions.act_window">
+        <field name="name">Mantenimiento de Logs</field>
+        <field name="res_model">ae360.print.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="ae360_print_log_view_search"/>
+        <field name="context">{'search_default_filter_today': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay logs registrados
+            </p>
+            <p>
+                Los logs de conexión se generarán automáticamente cuando los clientes se comuniquen con el servidor.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="ae360_print_log_menu"
+              name="Mantenimiento de Logs"
+              parent="menu_ae360_print_client_root"
+              action="ae360_print_log_action"
+              sequence="30"/>
+
+</odoo>

@@ -18,12 +18,23 @@ Detalle del flujo (fork, PR, agentes): [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Módulos
 
+Cada carpeta en la raíz del repo es un addon de Odoo (o cliente asociado).
+
 | Directorio | Descripción |
 |------------|-------------|
 | `ae360_kernel` | Políticas base (ocultar componentes internos en Apps). |
 | `ae360` | Instalador y panel de configuración AE360. |
 | `ae360_fe` | Facturación electrónica Costa Rica. |
 | `ae360_fe_reception` | Recepción de comprobantes FE. |
+| `ae360_fe_pos` | FE en punto de venta. |
+| `ae360_cash_register` | Caja registradora AE360. |
+| `ae360_print` / `ae360_print_client` | Impresión local y agente cliente. |
+| `ae360_print_client_dotnet` | Cliente de impresión .NET (Avalonia). |
+| `ae360_product_image_admin` | Administrador de imágenes de producto. |
+| `ae360_simple_expense` | Gastos simples. |
+| `ae360_license` / `ae360_license_server` | Licenciamiento (cliente y servidor). |
+
+En despliegues **Odoo 20**, los cuatro módulos FE/kernel/ae360/recepción que están en Valley llevan manifiesto `20.0.*`; el resto puede seguir en serie `19.0` hasta completar el porte — revisar `__manifest__.py` antes de instalar.
 
 ## Instalación
 

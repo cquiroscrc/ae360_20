@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vista formulario: Wizard de detección -->
+    <record id="view_ae360_impresora_detectar_wizard_form" model="ir.ui.view">
+        <field name="name">ae360.impresora.detectar.wizard.form</field>
+        <field name="model">ae360.impresora.detectar.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Detectar Impresoras de Red">
+                <group>
+                    <group>
+                        <field name="empresa_id"/>
+                    </group>
+                    <separator string="Rango de IP a escanear"/>
+                    <group>
+                        <field name="rango_ip_inicio"/>
+                        <field name="rango_ip_fin"/>
+                    </group>
+                    <separator string="Puertos y configuración"/>
+                    <group>
+                        <field name="puertos"/>
+                        <field name="timeout"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_detectar" string="Detectar" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción de ventana para el wizard de detección -->
+    <record id="action_ae360_impresora_detectar" model="ir.actions.act_window">
+        <field name="name">Detectar impresoras de red</field>
+        <field name="res_model">ae360.impresora.detectar.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Vista formulario: Wizard de agregar impresoras detectadas -->
+    <record id="view_ae360_impresora_detectar_wizard_add_form" model="ir.ui.view">
+        <field name="name">ae360.impresora.detectar.wizard.add.form</field>
+        <field name="model">ae360.impresora.detectar.wizard.add</field>
+        <field name="arch" type="xml">
+            <form string="Impresoras Detectadas">
+                <group>
+                    <field name="impresoras" colspan="2" nolabel="1"/>
+                    <field name="cantidad"/>
+                    <field name="impresoras_ids" colspan="2" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_agregar_impresoras" string="Agregar impresoras" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción de ventana para el wizard de agregar -->
+    <record id="action_ae360_impresora_detectar_add" model="ir.actions.act_window">
+        <field name="name">Agregar impresoras detectadas</field>
+        <field name="res_model">ae360.impresora.detectar.wizard.add</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

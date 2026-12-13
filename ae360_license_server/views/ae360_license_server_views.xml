@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ae360_license_contract_list" model="ir.ui.view">
+        <field name="name">ae360.license.contract.list</field>
+        <field name="model">ae360.license.contract</field>
+        <field name="arch" type="xml">
+            <list string="Contratos AE360">
+                <field name="contract_ref"/>
+                <field name="customer_name"/>
+                <field name="status"/>
+                <field name="product_license_type"/>
+                <field name="maintenance_active"/>
+                <field name="maintenance_until"/>
+                <field name="support_plan"/>
+                <field name="bound_base_url"/>
+                <field name="last_issued_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ae360_license_contract_form" model="ir.ui.view">
+        <field name="name">ae360.license.contract.form</field>
+        <field name="model">ae360.license.contract</field>
+        <field name="arch" type="xml">
+            <form string="Contrato de licencia AE360">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="contract_ref"/>
+                            <field name="customer_name"/>
+                            <field name="customer_email"/>
+                            <field name="status"/>
+                            <field name="product_license_type"/>
+                        </group>
+                        <group>
+                            <field name="maintenance_active"/>
+                            <field name="maintenance_until"/>
+                            <field name="support_plan"/>
+                            <field name="last_request_at" readonly="1"/>
+                            <field name="last_issued_at" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="bound_database_uuid"/>
+                            <field name="bound_base_url"/>
+                            <field name="company_vat"/>
+                        </group>
+                        <group>
+                            <div class="alert alert-info" role="alert">
+                                El payload emitido separa licencia del producto y mantenimiento. El vencimiento del mantenimiento sirve para soporte, renovaciones y acompanamiento comercial, no para apagar el producto automaticamente.
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Funciones contratadas">
+                        <field name="feature_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="code"/>
+                                <field name="name"/>
+                                <field name="enabled"/>
+                                <field name="valid_until"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group>
+                        <field name="notes" placeholder="Notas internas del contrato"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ae360_license_contracts" model="ir.actions.act_window">
+        <field name="name">Contratos de licencia AE360</field>
+        <field name="res_model">ae360.license.contract</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="res_config_settings_view_form_ae360_license_server" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ae360.license.server</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="AE360 License Server" data-string="AE360 License Server" name="ae360_license_server" groups="base.group_system">
+                    <block title="API de licencias" name="ae360_license_server_api">
+                        <setting string="API Key de emision">
+                            <field name="ae360_license_server_api_key" password="True"/>
+                        </setting>
+                        <setting string="Llave privada Ed25519">
+                            <field name="ae360_license_server_private_key" widget="text"/>
+                        </setting>
+                        <setting string="Llave publica Ed25519">
+                            <field name="ae360_license_server_public_key" widget="text" readonly="1"/>
+                        </setting>
+                        <setting string="Generar llaves">
+                            <button name="action_generate_license_keys" type="object" string="Generar llaves" class="btn btn-secondary"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_ae360_license_server_root" name="AE360 Licencias" sequence="95" groups="base.group_system"/>
+    <menuitem id="menu_ae360_license_server_contracts" name="Contratos" parent="menu_ae360_license_server_root" action="action_ae360_license_contracts" sequence="10" groups="base.group_system"/>
+
+</odoo>

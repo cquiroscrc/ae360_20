@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_ae360_pagina_compilacion_cliente" model="ir.actions.act_url">
+        <field name="name">Compilar / descargar cliente Windows</field>
+        <field name="url">/ae360_print/client/pagina_compilacion</field>
+        <field name="target">self</field>
+    </record>
+
+    <menuitem id="menu_ae360_print_client_compilar"
+              name="Compilar / descargar cliente"
+              parent="menu_ae360_print_client_root"
+              action="action_ae360_pagina_compilacion_cliente"
+              sequence="5"/>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ae360_print_client_download_template" xml:space="preserve">
+        <t t-call="web.html_container">
+            <t t-set="title">Descargar AE360 Print Client</t>
+            <div class="container my-3">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">AE360 Print Client</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">Cliente de impresión para Windows</p>
+                        <a href="/ae360_print/client/download/windows" class="btn btn-success btn-lg">
+                            <i class="fa fa-download"/> Descargar para Windows
+                        </a>
+                        <hr/>
+                        <h5>Instrucciones:</h5>
+                        <ol>
+                            <li>Descargue el ejecutable usando el botón superior</li>
+                            <li>Ejecute <code>AE360PrintClient.exe</code> en su PC con Windows</li>
+                            <li>Configure la URL de Odoo y sus impresoras</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

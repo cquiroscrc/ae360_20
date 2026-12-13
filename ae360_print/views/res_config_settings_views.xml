@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_ae360_print" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ae360.print</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="ae360.res_config_settings_view_form_ae360"/>
+        <field name="priority" eval="44"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='ae360_ajustes']" position="inside">
+                <div class="d-none" name="ae360_print_placeholder"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

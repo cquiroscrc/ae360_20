@@ -1,0 +1,450 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* ae360_print
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-30 00:00+0000\n"
+"PO-Revision-Date: 2026-04-30 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ae360_print
+#: model:ir.model,name:ae360_print.model_ae360_impresora
+msgid "AE360 Impresora"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model,name:ae360_print.model_ae360_impresion_wizard
+msgid "Asistente de impresión AE360"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresora__activa
+msgid "Activa"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_res_company__ae360_etiqueta_alto_barcode_dots
+msgid "Alto barcode (dots)"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_res_company__ae360_etiqueta_alto_mm
+msgid "Alto etiqueta (mm)"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_res_company__ae360_etiqueta_ancho_mm
+msgid "Ancho etiqueta (mm)"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresora__company_id
+msgid "Compañía"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_res_company__ae360_etiqueta_dato_origen
+msgid "Dato del barcode"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresora__ip
+msgid "Dirección IP"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresion_wizard__estado_conexion
+msgid "Estado"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresion_wizard__move_id
+msgid "Documento"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresora__name
+msgid "Nombre"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_res_company__ae360_nombre_comercial_ticket
+msgid "Nombre comercial en ticket y etiquetas"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresora__por_defecto
+msgid "Por defecto"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresora__proposito
+msgid "Propósito"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresion_wizard__proposito
+msgid "Propósito"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresora__puerto
+msgid "Puerto"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_res_company__ae360_etiqueta_dpi
+msgid "Resolución impresora"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresion_wizard__mensaje_resultado
+msgid "Resultado"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_res_company__ae360_etiqueta_simbologia
+msgid "Simbología etiqueta"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresora__timeout
+msgid "Tiempo de espera (seg)"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresora__tipo
+msgid "Tipo"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresion_wizard__bytes_enviados
+msgid "Bytes enviados"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresion_wizard__zpl_generado
+msgid "ZPL generado"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresion_wizard__product_template_id
+msgid "Producto"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresion_wizard__product_product_id
+msgid "Variante"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_ae360_impresion_wizard__impresora_id
+msgid "Impresora"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresion.wizard,estado_conexion:0
+msgid "En línea"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresion.wizard,estado_conexion:0
+msgid "Error de contenido"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresion.wizard,estado_conexion:0
+msgid "Probando"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresion.wizard,estado_conexion:0
+msgid "Sin conexión"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresion.wizard,estado_conexion:0
+msgid "Sin probar"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresora,proposito:0
+#: selection:ae360.impresion.wizard,proposito:0
+msgid "Facturas / tickets"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresora,proposito:0
+#: selection:ae360.impresion.wizard,proposito:0
+msgid "Etiquetas / colillas"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresora,tipo:0
+msgid "ESC/POS por red (Epson y compatibles)"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresora,tipo:0
+msgid "ZPL por red (Zebra)"
+msgstr ""
+
+#. module: ae360_print
+#: selection:ae360.impresora,tipo:0
+msgid "PDF QWeb / CUPS (no implementado)"
+msgstr ""
+
+#. module: ae360_print
+#: selection:res.company,ae360_etiqueta_simbologia:0
+msgid "Sin código de barras"
+msgstr ""
+
+#. module: ae360_print
+#: selection:res.company,ae360_etiqueta_simbologia:0
+msgid "Code 128"
+msgstr ""
+
+#. module: ae360_print
+#: selection:res.company,ae360_etiqueta_simbologia:0
+msgid "EAN-13"
+msgstr ""
+
+#. module: ae360_print
+#: selection:res.company,ae360_etiqueta_simbologia:0
+msgid "QR"
+msgstr ""
+
+#. module: ae360_print
+#: selection:res.company,ae360_etiqueta_dato_origen:0
+msgid "Referencia interna (default_code)"
+msgstr ""
+
+#. module: ae360_print
+#: selection:res.company,ae360_etiqueta_dato_origen:0
+msgid "Código de barras (barcode)"
+msgstr ""
+
+#. module: ae360_print
+#: selection:res.company,ae360_etiqueta_dato_origen:0
+msgid "Automático (EAN-13 si es válido, si no referencia)"
+msgstr ""
+
+#. module: ae360_print
+#: selection:res.company,ae360_etiqueta_dpi:0
+msgid "203 dpi (8 dots/mm)"
+msgstr ""
+
+#. module: ae360_print
+#: selection:res.company,ae360_etiqueta_dpi:0
+msgid "300 dpi (12 dots/mm)"
+msgstr ""
+
+#. module: ae360_print
+#: model:ir.model.fields,field_description:ae360_print.field_account_move__ae360_ultima_impresion_ticket
+msgid "Última impresión ticket térmico"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/ae360_impresora.py:0
+#, python-format
+msgid "El nombre de la impresora debe ser único por compañía."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/ae360_impresora.py:0
+#, python-format
+msgid ""
+"Ya existe otra impresora marcada como «por defecto» para %(proposito)s en "
+"%(compania)s: %(otra)s.\n"
+"Solo puede haber una activa con esa marca."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/ae360_impresora.py:0
+#, python-format
+msgid ""
+"No hay ninguna impresora AE360 activa para %(proposito)s en %(compania)s.\n"
+"Configúrela en Ajustes → AE360 Impresión → Impresoras."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/ae360_impresora.py:0
+#, python-format
+msgid ""
+"La dirección IP «%(ip)s» no es válida.\n"
+"Use el formato IPv4 (ej. 192.168.1.100) o IPv6."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/utils/impresora_red.py:0
+#, python-format
+msgid "La impresora no tiene IP configurada."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/utils/impresora_red.py:0
+#, python-format
+msgid ""
+"La impresora %(ip)s:%(puerto)s rechazó la conexión.\n"
+"Verifique que esté encendida y en red."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/utils/impresora_red.py:0
+#, python-format
+msgid "Tiempo de espera agotado conectando a %(ip)s:%(puerto)s (%(seg)s seg)."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/utils/impresora_red.py:0
+#, python-format
+msgid ""
+"No se pudo enviar a la impresora %(ip)s:%(puerto)s.\n"
+"Detalle: %(detalle)s"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/utils/impresora_red.py:0
+#, python-format
+msgid "Conexión OK con %(ip)s:%(puerto)s."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/utils/impresora_red.py:0
+#, python-format
+msgid ""
+"No se pudo conectar a %(ip)s:%(puerto)s.\n"
+"%(error)s"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/drivers.py:0
+#, python-format
+msgid "No se recibió ninguna impresora para enviar el trabajo."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/drivers.py:0
+#, python-format
+msgid "La impresora «%(nombre)s» tiene un tipo no soportado: %(tipo)s."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/drivers.py:0
+#, python-format
+msgid "El driver ESC/POS espera bytes (use ConstructorEscpos)."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/drivers.py:0
+#, python-format
+msgid "El driver ZPL espera texto ZPL o bytes."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/drivers.py:0
+#, python-format
+msgid ""
+"El driver PDF/CUPS aún no está implementado. Añada o configure una "
+"impresora de tipo «ESC/POS por red» o «ZPL por red»."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/account_move.py:0
+#, python-format
+msgid "Este tipo de documento no está soportado para ticket térmico."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/account_move.py:0
+#, python-format
+msgid "Cliente:"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/account_move.py:0
+#, python-format
+msgid "Fecha documento: %(fecha)s"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/account_move.py:0
+#, python-format
+msgid "TOTAL %(simbolo)s %(monto)s"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/models/account_move.py:0
+#, python-format
+msgid "Muchas gracias por su compra"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid "Impresión"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid "Este asistente no tiene un producto asociado."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid "No se generó ZPL para imprimir."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid "Este asistente no tiene un documento asociado."
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid "Propósito no soportado: %s"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid "Error al generar contenido:\n%s"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid "Error de conexión al imprimir:\n%s"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid "Error al imprimir:\n%s"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid "Error inesperado al imprimir:\n%s"
+msgstr ""
+
+#. module: ae360_print
+#: code:addons/ae360_print/wizards/ae360_impresion_wizard.py:0
+#, python-format
+msgid ""
+"Enviado correctamente a %(nombre)s (%(ip)s:%(puerto)s).\n"
+"Bytes: %(bytes)s"
+msgstr ""

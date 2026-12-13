@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="ae360_impresora_comp_rule" model="ir.rule">
+        <field name="name">AE360 Impresora: multi-compañía</field>
+        <field name="model_id" ref="model_ae360_impresora"/>
+        <field name="domain_force">[('company_id', 'in', user.company_ids.ids)]</field>
+    </record>
+
+    <record id="ae360_print_client_user_rule" model="ir.rule">
+        <field name="name">AE360 Print Client: user scope</field>
+        <field name="model_id" ref="model_ae360_print_client"/>
+        <field name="domain_force">['|', ('user_id', '=', user.id), ('user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="ae360_print_client_admin_rule" model="ir.rule">
+        <field name="name">AE360 Print Client: admin all</field>
+        <field name="model_id" ref="model_ae360_print_client"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+    <record id="ae360_print_client_printer_user_rule" model="ir.rule">
+        <field name="name">AE360 Print Client Printer: user scope</field>
+        <field name="model_id" ref="model_ae360_print_client_printer"/>
+        <field name="domain_force">['|', ('client_id.user_id', '=', user.id), ('client_id.user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="ae360_print_client_printer_admin_rule" model="ir.rule">
+        <field name="name">AE360 Print Client Printer: admin all</field>
+        <field name="model_id" ref="model_ae360_print_client_printer"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+    <record id="ae360_print_job_user_rule" model="ir.rule">
+        <field name="name">AE360 Print Job: user scope</field>
+        <field name="model_id" ref="model_ae360_print_job"/>
+        <field name="domain_force">['|', ('client_id.user_id', '=', user.id), ('client_id.user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="ae360_print_job_admin_rule" model="ir.rule">
+        <field name="name">AE360 Print Job: admin all</field>
+        <field name="model_id" ref="model_ae360_print_job"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+    <record id="ae360_print_log_user_rule" model="ir.rule">
+        <field name="name">AE360 Print Log: user scope</field>
+        <field name="model_id" ref="model_ae360_print_log"/>
+        <field name="domain_force">['|', ('client_id.user_id', '=', user.id), ('client_id.user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="ae360_print_log_admin_rule" model="ir.rule">
+        <field name="name">AE360 Print Log: admin all</field>
+        <field name="model_id" ref="model_ae360_print_log"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+
+    <record id="ae360_print_default_user_rule" model="ir.rule">
+        <field name="name">AE360 Print Default: user/company scope</field>
+        <field name="model_id" ref="model_ae360_print_default"/>
+        <field name="domain_force">['&amp;', ('company_id', 'in', user.company_ids.ids), '|', ('user_id', '=', user.id), ('user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="ae360_print_default_admin_rule" model="ir.rule">
+        <field name="name">AE360 Print Default: admin all</field>
+        <field name="model_id" ref="model_ae360_print_default"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+</odoo>

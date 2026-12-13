@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- No se crean impresoras de ejemplo: IP, propósito y compañía son datos
+         del entorno. Cada instalación configura las suyas en Impresión AE360. -->
+</odoo>

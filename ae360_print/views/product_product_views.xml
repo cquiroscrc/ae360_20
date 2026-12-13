@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_product_form_view_ae360_print" model="ir.ui.view">
+        <field name="name">product.product.form.ae360.print</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <header>
+                    <button
+                        name="action_ae360_imprimir_etiqueta_variante"
+                        type="object"
+                        string="Imprimir etiqueta"
+                        class="btn btn-sm btn-primary"
+                        icon="fa-print"
+                        groups="product.group_product_manager"
+                    />
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

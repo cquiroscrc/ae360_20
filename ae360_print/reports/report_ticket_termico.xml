@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_ticket_termico">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="ticket" t-value="doc._ae360_datos_ticket_layout()"/>
+                <t t-set="mm_ticket" t-value="int(ticket.get('ancho_papel_mm') or 80)"/>
+                <t t-set="fuente_ticket" t-value="'8px' if ticket.get('es_ticket_estrecho') else '9px'"/>
+                <div class="page" t-attf-style="width: {{ mm_ticket }}mm; max-width: {{ mm_ticket }}mm; margin: 0 auto; font-family: DejaVu Sans Mono, Courier New, monospace; font-size: {{ fuente_ticket }}; color: #000;">
+
+                    <div class="ae360-sec-cab" style="text-align: center; padding-bottom: 6px;">
+                        <div style="font-weight: bold; font-size: 11px; letter-spacing: 0.5px;">
+                            <t t-esc="ticket['cabecera']['tipo_ejemplar']"/>
+                        </div>
+                        <div style="font-weight: bold; font-size: 15px; margin-top: 4px;">
+                            <t t-esc="ticket['cabecera']['nombre_comercial']"/>
+                        </div>
+                        <div style="margin-top: 4px; font-size: 10px;">
+                            <t t-if="ticket['cabecera'].get('razon_es_manual')">
+                                <t t-esc="ticket['cabecera']['linea_empresa'] or '—'"/>
+                            </t>
+                            <t t-else="">
+                                <div t-if="ticket['cabecera'].get('nombre_legal')">
+                                    <t t-esc="ticket['cabecera']['nombre_legal']"/>
+                                </div>
+                                <div t-if="ticket['cabecera'].get('tax_id')">
+                                    <t t-esc="'NIT: %s' % ticket['cabecera']['tax_id']"/>
+                                </div>
+                                <t t-if="not ticket['cabecera'].get('nombre_legal') and not ticket['cabecera'].get('tax_id')">
+                                    <t t-esc="'—'"/>
+                                </t>
+                            </t>
+                        </div>
+                        <div style="font-weight: bold; font-size: 18px; margin-top: 10px;">
+                            <t t-esc="ticket['cabecera']['numero_documento']"/>
+                        </div>
+                        <div style="margin-top: 4px; font-size: 9px; text-align: left;">
+                            <div><t t-esc="'Fecha: %s' % ticket['cabecera']['fecha']"/></div>
+                            <div><t t-esc="'Hora: %s' % ticket['cabecera']['hora']"/></div>
+                        </div>
+                    </div>
+
+                    <div class="ae360-sep" style="border-top: 2px solid #000; margin: 6px 0;"></div>
+
+                    <div class="ae360-sec-cli" style="text-align: left;">
+                        <div>
+                            <strong>Nombre:</strong> <t t-esc="ticket['cliente']['nombre'] or '—'"/>
+                        </div>
+                        <div>
+                            <strong>NIT:</strong> <t t-esc="ticket['cliente']['vat'] or '—'"/>
+                        </div>
+                        <div>
+                            <strong>Correo:</strong> <t t-esc="ticket['cliente']['email'] or '—'"/>
+                        </div>
+                        <div>
+                            <strong>Medio de pago:</strong> <t t-esc="ticket['cliente']['medio_pago'] or '—'"/>
+                        </div>
+                        <div>
+                            <strong>Plazo:</strong> <t t-esc="ticket['cliente']['termino_pago'] or '—'"/>
+                        </div>
+                        <div>
+                            <strong>Cliente:</strong> <t t-esc="ticket['cliente']['referencia'] or '—'"/>
+                        </div>
+                        <div>
+                            <strong>Vendedor:</strong> <t t-esc="ticket['cliente']['vendedor'] or '—'"/>
+                        </div>
+                    </div>
+
+                    <div class="ae360-sep" style="border-top: 2px solid #000; margin: 8px 0 4px 0;"></div>
+
+                    <table class="ae360-lineas" style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+                        <thead>
+                            <tr>
+                                <t t-if="ticket.get('es_ticket_estrecho')">
+                                    <th style="width: 14%; text-align: center; border-bottom: 1px solid #000; padding: 2px 0;">Cant</th>
+                                    <th style="width: 38%; text-align: left; border-bottom: 1px solid #000; padding: 2px 4px 2px 0;">Desc.</th>
+                                    <th style="width: 22%; text-align: right; border-bottom: 1px solid #000; padding: 2px 0;">P.U.</th>
+                                    <th style="width: 26%; text-align: right; border-bottom: 1px solid #000; padding: 2px 0;">Total</th>
+                                </t>
+                                <t t-else="">
+                                    <th style="width: 11%; text-align: center; border-bottom: 1px solid #000; padding: 2px 0;">Cant</th>
+                                    <th style="width: 44%; text-align: left; border-bottom: 1px solid #000; padding: 2px 4px 2px 0;">Descripción</th>
+                                    <th style="width: 22%; text-align: right; border-bottom: 1px solid #000; padding: 2px 0;">P.U.</th>
+                                    <th style="width: 23%; text-align: right; border-bottom: 1px solid #000; padding: 2px 0;">Total</th>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="ticket['lineas']" t-as="fila">
+                                <tr>
+                                    <td style="text-align: center; vertical-align: top; padding: 3px 0;">
+                                        <t t-esc="fila['cantidad']"/>
+                                    </td>
+                                    <td style="text-align: left; vertical-align: top; padding: 3px 4px 3px 0; word-wrap: break-word;">
+                                        <t t-esc="fila['descripcion']"/>
+                                        <t t-if="fila['referencia']">
+                                            <div style="font-size: 8px; margin-top: 2px;"><t t-esc="fila['referencia']"/></div>
+                                        </t>
+                                    </td>
+                                    <td style="text-align: right; vertical-align: top; white-space: nowrap; padding: 3px 0;">
+                                        <t t-esc="fila['precio_unitario']"/>
+                                    </td>
+                                    <td style="text-align: right; vertical-align: top; white-space: nowrap; padding: 3px 0;">
+                                        <t t-esc="fila['subtotal']"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <div class="ae360-sep" style="border-top: 2px solid #000; margin: 8px 0 4px 0;"></div>
+
+                    <table class="ae360-totales" style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+                        <colgroup>
+                            <col style="width: 72%;"/>
+                            <col style="width: 28%;"/>
+                        </colgroup>
+                        <tr>
+                            <td style="text-align: right; vertical-align: baseline; padding: 2px 6px 2px 0; white-space: nowrap; overflow: hidden;">SUBTOTAL:</td>
+                            <td style="text-align: right; vertical-align: baseline; white-space: nowrap; padding: 2px 0; font-variant-numeric: tabular-nums;">
+                                <t t-esc="ticket['totales']['subtotal']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: right; vertical-align: baseline; padding: 2px 6px 2px 0; white-space: nowrap; overflow: hidden;">DESCUENTO:</td>
+                            <td style="text-align: right; vertical-align: baseline; white-space: nowrap; padding: 2px 0; font-variant-numeric: tabular-nums;">
+                                <t t-esc="ticket['totales']['descuento']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: right; vertical-align: baseline; padding: 2px 6px 2px 0; white-space: nowrap; overflow: hidden;">IMPUESTO:</td>
+                            <td style="text-align: right; vertical-align: baseline; white-space: nowrap; padding: 2px 0; font-variant-numeric: tabular-nums;">
+                                <t t-esc="ticket['totales']['impuesto']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: right; vertical-align: baseline; padding: 2px 6px 2px 0; white-space: nowrap; overflow: hidden;">EXONERACIÓN:</td>
+                            <td style="text-align: right; vertical-align: baseline; white-space: nowrap; padding: 2px 0; font-variant-numeric: tabular-nums;">
+                                <t t-esc="ticket['totales']['exoneracion']"/>
+                            </td>
+                        </tr>
+                        <tr style="border-top: 2px solid #000;">
+                            <td style="text-align: right; vertical-align: baseline; font-weight: bold; font-size: 16px; white-space: nowrap; padding: 10px 6px 2px 0; overflow: hidden;">TOTAL</td>
+                            <td style="text-align: right; vertical-align: baseline; font-weight: bold; font-size: 16px; white-space: nowrap; padding: 10px 0 2px 0; font-variant-numeric: tabular-nums;">
+                                <t t-esc="ticket['totales']['total']"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div class="ae360-legal" style="border-top: 2px dashed #333; margin-top: 10px; padding-top: 8px; font-size: 8px; line-height: 1.35;">
+                        <strong>Texto legal:</strong>
+                        <div style="margin-top: 4px; text-align: left; word-break: break-word;">
+                            <t t-if="ticket.get('texto_legal_html')">
+                                <t t-out="ticket['texto_legal_html']"/>
+                            </t>
+                            <t t-else="">
+                                <t t-esc="'—'"/>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 8px; font-weight: bold;">
+                        <t t-esc="ticket['pie']"/>
+                    </div>
+
+                    <t t-if="ticket['fe']">
+                        <div class="ae360-sep" style="border-top: 2px solid #000; margin: 10px 0 6px 0;"></div>
+                        <div style="text-align: left; font-size: 8px;">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Factura electrónica:</div>
+                            <div>
+                                <strong>Consecutivo FE:</strong> <t t-esc="ticket['fe']['consecutivo'] or '—'"/>
+                            </div>
+                            <div style="margin-top: 4px;">
+                                <strong>Clave:</strong><br/>
+                                <span style="word-break: break-all;"><t t-esc="ticket['fe']['clave'] or '—'"/></span>
+                            </div>
+                        </div>
+                        <div t-if="ticket['fe'].get('qr_src')" style="text-align: center; margin-top: 10px;">
+                            <img t-att-src="ticket['fe']['qr_src']" style="width: 46mm; height: 46mm;" alt="QR"/>
+                        </div>
+                    </t>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_ticket_58mm" model="report.paperformat">
+        <field name="name">Ticket térmico 58mm</field>
+        <field name="default">False</field>
+        <field name="format">custom</field>
+        <field name="page_width">58</field>
+        <field name="page_height">290</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">3</field>
+        <field name="margin_bottom">3</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="paperformat_ticket_80mm" model="report.paperformat">
+        <field name="name">Ticket térmico 80mm</field>
+        <field name="default">True</field>
+        <field name="format">custom</field>
+        <field name="page_width">80</field>
+        <field name="page_height">290</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">3</field>
+        <field name="margin_bottom">3</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">3</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_ticket_termico" model="ir.actions.report">
+        <field name="name">Ticket térmico</field>
+        <field name="model">account.move</field>
+        <field name="report_name">ae360_print.report_ticket_termico</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="paperformat_id" ref="ae360_print.paperformat_ticket_80mm"/>
+        <field name="attachment_use">False</field>
+    </record>
+
+</odoo>

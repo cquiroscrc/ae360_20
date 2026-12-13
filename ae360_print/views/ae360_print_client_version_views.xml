@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ae360_print_client_version_list" model="ir.ui.view">
+        <field name="name">ae360.print.client.version.list</field>
+        <field name="model">ae360.print.client.version</field>
+        <field name="arch" type="xml">
+            <list string="Versiones del cliente" decoration-success="state == 'published'" decoration-warning="state == 'deprecated'">
+                <field name="version"/>
+                <field name="release_date"/>
+                <field name="state"/>
+                <field name="download_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ae360_print_client_version_form" model="ir.ui.view">
+        <field name="name">ae360.print.client.version.form</field>
+        <field name="model">ae360.print.client.version</field>
+        <field name="arch" type="xml">
+            <form string="Versión del cliente">
+                <header>
+                    <button name="action_publish" type="object" string="Publicar" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_deprecate" type="object" string="Obsoleto" class="btn-warning" invisible="state != 'published'"/>
+                    <button name="action_download_windows" type="object" string="Descargar Windows" class="btn-success" invisible="not windows_file"/>
+                    <button name="action_download_linux" type="object" string="Descargar Linux" invisible="not linux_file"/>
+                    <button name="action_download_macos" type="object" string="Descargar macOS" invisible="not macos_file"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Información">
+                            <field name="name"/>
+                            <field name="version"/>
+                            <field name="release_date"/>
+                            <field name="state"/>
+                            <field name="notes"/>
+                        </group>
+                        <group string="Estadísticas">
+                            <field name="download_count" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+
+                    <group string="Archivos ejecutables">
+                        <group string="Windows">
+                            <field name="windows_file" widget="binary" filename="windows_filename"/>
+                            <field name="windows_filename" invisible="1"/>
+                            <field name="windows_size" readonly="1"/>
+                        </group>
+                        <group string="Linux">
+                            <field name="linux_file" widget="binary" filename="linux_filename"/>
+                            <field name="linux_filename" invisible="1"/>
+                            <field name="linux_size" readonly="1"/>
+                        </group>
+                        <group string="macOS">
+                            <field name="macos_file" widget="binary" filename="macos_filename"/>
+                            <field name="macos_filename" invisible="1"/>
+                            <field name="macos_size" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ae360_print_client_version" model="ir.actions.act_window">
+        <field name="name">Gestionar versiones</field>
+        <field name="res_model">ae360.print.client.version</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_download_latest_windows" model="ir.actions.server">
+        <field name="name">Descargar cliente Windows</field>
+        <field name="model_id" ref="model_ae360_print_client_version"/>
+        <field name="binding_model_id" ref="model_ae360_print_client_version"/>
+        <field name="state">code</field>
+        <field name="code">action = env['ae360.print.client.version'].action_download_latest_windows()</field>
+    </record>
+
+    <record id="action_download_latest_linux" model="ir.actions.server">
+        <field name="name">Descargar cliente Linux</field>
+        <field name="model_id" ref="model_ae360_print_client_version"/>
+        <field name="binding_model_id" ref="model_ae360_print_client_version"/>
+        <field name="state">code</field>
+        <field name="code">action = env['ae360.print.client.version'].action_download_latest_linux()</field>
+    </record>
+
+    <record id="action_download_latest_macos" model="ir.actions.server">
+        <field name="name">Descargar cliente macOS</field>
+        <field name="model_id" ref="model_ae360_print_client_version"/>
+        <field name="binding_model_id" ref="model_ae360_print_client_version"/>
+        <field name="state">code</field>
+        <field name="code">action = env['ae360.print.client.version'].action_download_latest_macos()</field>
+    </record>
+
+</odoo>

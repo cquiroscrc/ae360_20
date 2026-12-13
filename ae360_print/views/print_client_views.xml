@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ae360_print_client_tree" model="ir.ui.view">
+        <field name="name">ae360.print.client.tree</field>
+        <field name="model">ae360.print.client</field>
+        <field name="arch" type="xml">
+            <list string="Clientes" decoration-success="state=='active'" decoration-warning="state=='disconnected'">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="hostname"/>
+                <field name="ip_address"/>
+                <field name="state"/>
+                <field name="last_ping"/>
+                <field name="is_online"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ae360_print_client_form" model="ir.ui.view">
+        <field name="name">ae360.print.client.form</field>
+        <field name="model">ae360.print.client</field>
+        <field name="arch" type="xml">
+            <form string="Cliente">
+                <header>
+                    <button name="action_compile_and_upload" type="object"
+                            string="Compilar ejecutable Windows"
+                            class="btn-primary"
+                            help="Ejecuta dotnet publish en el servidor y genera AE360PrintClient.exe (sin crear versiones en Odoo)."/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="user_id"/>
+                        <field name="hostname"/>
+                        <field name="ip_address"/>
+                        <field name="company_id"/>
+                    </group>
+                    <group>
+                        <field name="last_ping"/>
+                        <field name="is_online"/>
+                        <field name="total_jobs"/>
+                    </group>
+                    <notebook>
+                        <page string="Impresoras detectadas (agente)" name="printers">
+                            <field name="printer_ids" nolabel="1" colspan="4">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="printer_type"/>
+                                    <field name="is_default"/>
+                                    <field name="order"/>
+                                    <field name="sync_enabled"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ae360_print_client_search" model="ir.ui.view">
+        <field name="name">ae360.print.client.search</field>
+        <field name="model">ae360.print.client</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Clientes">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="hostname"/>
+                <filter string="Activos" name="filter_active" domain="[('state', '=', 'active')]"/>
+                <filter string="Inactivos" name="filter_inactive" domain="[('state', '=', 'inactive')]"/>
+                <filter string="Desconectados" name="filter_disconnected" domain="[('state', '=', 'disconnected')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ae360_print_client_printer_tree" model="ir.ui.view">
+        <field name="name">ae360.print.client.printer.tree</field>
+        <field name="model">ae360.print.client.printer</field>
+        <field name="arch" type="xml">
+            <list string="Impresoras por Cliente">
+                <field name="client_id"/>
+                <field name="user_id"/>
+                <field name="name"/>
+                <field name="printer_type"/>
+                <field name="is_default"/>
+                <field name="order"/>
+                <field name="sync_enabled" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ae360_print_client_printer_form" model="ir.ui.view">
+        <field name="name">ae360.print.client.printer.form</field>
+        <field name="model">ae360.print.client.printer</field>
+        <field name="arch" type="xml">
+            <form string="Impresora por Cliente">
+                <sheet>
+                    <group>
+                        <field name="client_id"/>
+                        <field name="user_id"/>
+                        <field name="name"/>
+                        <field name="printer_type"/>
+                        <field name="is_default"/>
+                        <field name="order"/>
+                <field name="sync_enabled" widget="boolean_toggle"/>
+                        <field name="driver"/>
+                        <field name="state"/>
+                        <field name="jobs_printed"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ae360_print_client" model="ir.actions.act_window">
+        <field name="name">Clientes</field>
+        <field name="res_model">ae360.print.client</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ae360_print_client_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay clientes de impresión registrados.
+            </p>
+            <p>
+                Las estaciones de Windows con AE360PrintClient se registrarán
+                automáticamente al conectarse.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_ae360_print_client_printer" model="ir.actions.act_window">
+        <field name="name">Impresoras</field>
+        <field name="res_model">ae360.print.client.printer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_ae360_print_client_root"
+              name="Print Client"
+              parent="ae360.menu_ae360_config_root"
+              sequence="20"/>
+
+    <menuitem id="menu_ae360_print_client"
+              name="Clientes"
+              parent="menu_ae360_print_client_root"
+              action="action_ae360_print_client"
+              sequence="10"/>
+
+    <menuitem id="menu_ae360_print_client_printer"
+              name="Impresoras"
+              parent="menu_ae360_print_client_root"
+              action="action_ae360_print_client_printer"
+              sequence="20"/>
+</odoo>
