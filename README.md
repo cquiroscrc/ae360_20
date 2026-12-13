@@ -30,9 +30,9 @@ Cada carpeta en la raíz del repo es un addon de Odoo (o cliente asociado).
 | `ae360_print_client_dotnet` | Cliente de impresión .NET (Avalonia). |
 | `ae360_license` / `ae360_license_server` | Licenciamiento (cliente y servidor). |
 
-En el clon de Valley, **ae360**, **kernel**, **ae360_fe** y **recepción** están en serie `20.0.*`; **print** y **licencias** pueden seguir en `19.0` hasta portarlos — revisar `__manifest__.py` antes de instalar.
+Todos los addons Odoo del repo declaran serie **`20.0.*`** y usan `security/ir.access.csv` (formato Odoo 20). El cliente `ae360_print_client_dotnet` es código fuente: no se versionan carpetas `bin/` ni `obj/`.
 
-Otros addons AE360 (caja, POS FE, imágenes, gastos, etc.) deben copiarse completos a `/home/ae360` antes del próximo sync; las carpetas vacías no se suben al repo.
+Otros addons AE360 (caja, POS FE, imágenes, gastos, etc.) deben copiarse completos a `/home/ae360` antes del próximo sync; luego portar a `20.0` y ejecutar `scripts/sync-to-github-source.sh`.
 
 ## Instalación
 

@@ -1,0 +1,25 @@
+id,name,model_id,group_id/id,operation,domain
+access_ae360_impresora_user,ae360.impresora user,ae360.impresora,base.group_user,r,
+access_ae360_impresora_admin,ae360.impresora admin,ae360.impresora,base.group_system,crud,
+access_ae360_impresion_wizard_user,ae360.impresion.wizard user,ae360.impresion.wizard,base.group_user,crud,
+access_ae360_impresora_log_user,ae360.impresora.log_prueba user,ae360.impresora.log_prueba,base.group_user,r,
+access_ae360_impresora_log_admin,ae360.impresora.log_prueba admin,ae360.impresora.log_prueba,base.group_system,crud,
+access_ae360_metodo_fallback_user,ae360.impresora.metodo_fallback user,ae360.impresora.metodo_fallback,base.group_user,r,
+access_ae360_metodo_fallback_admin,ae360.impresora.metodo_fallback admin,ae360.impresora.metodo_fallback,base.group_system,crud,
+access_ae360_print_client_user,ae360.print.client user,ae360.print.client,base.group_user,cru,"['|', ('user_id', '=', user.id), ('user_id', '=', False)]"
+access_ae360_print_client_admin,ae360.print.client admin,ae360.print.client,base.group_system,crud,
+access_ae360_print_client_printer_user,ae360.print.client.printer user,ae360.print.client.printer,base.group_user,cru,"['|', ('client_id.user_id', '=', user.id), ('client_id.user_id', '=', False)]"
+access_ae360_print_client_printer_admin,ae360.print.client.printer admin,ae360.print.client.printer,base.group_system,crud,
+access_ae360_print_job_user,ae360.print.job user,ae360.print.job,base.group_user,cru,"['|', ('client_id.user_id', '=', user.id), ('client_id.user_id', '=', False)]"
+access_ae360_print_job_admin,ae360.print.job admin,ae360.print.job,base.group_system,crud,
+access_ae360_print_client_version_user,ae360.print.client.version user,ae360.print.client.version,base.group_user,cru,
+access_ae360_print_client_version_admin,ae360.print.client.version admin,ae360.print.client.version,base.group_system,crud,
+access_ae360_impresora_detectar_wizard_user,ae360.impresora.detectar.wizard user,ae360.impresora.detectar.wizard,base.group_user,crud,
+access_ae360_impresora_detectar_wizard_add_user,ae360.impresora.detectar.wizard.add user,ae360.impresora.detectar.wizard.add,base.group_user,crud,
+access_ae360_print_log_user,ae360.print.log user,ae360.print.log,base.group_user,r,"['|', ('client_id.user_id', '=', user.id), ('client_id.user_id', '=', False)]"
+access_ae360_print_log_admin,ae360.print.log admin,ae360.print.log,base.group_system,crud,
+access_ae360_print_log_wizard_user,ae360.print.log.wizard user,ae360.print.log.wizard,base.group_user,cru,
+access_ae360_print_client_download_wizard_user,ae360.print.client.download.wizard user,ae360.print.client.download.wizard,base.group_user,cru,
+access_ae360_print_default_user,ae360.print.default user,ae360.print.default,base.group_user,cru,"['&', ('company_id', 'in', company_ids), '|', ('user_id', '=', user.id), ('user_id', '=', False)]"
+access_ae360_print_default_admin,ae360.print.default admin,ae360.print.default,base.group_system,crud,
+rule_ae360_impresora_company,AE360 Impresora multi-company,ae360.impresora,,crud,"[('company_id', 'in', company_ids)]"

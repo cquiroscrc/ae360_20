@@ -5,7 +5,7 @@
             <field name="name">AE360 FE</field>
             <field name="tag">fe_cr.Dashboard</field>
             <!-- Copia la versión del manifest al actualizar el módulo (fallback si ir.module.module no es legible) -->
-            <field name="context">{'ae360_fe_version': '19.0.1.0.25'}</field>
+            <field name="context">{'ae360_fe_version': '20.0.1.0.25'}</field>
         </record>
 
         <record id="action_fe_facturas" model="ir.actions.act_window">

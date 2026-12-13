@@ -2,7 +2,7 @@
 {
     "name": "AE360 - Impresión",
     "summary": "Impresión directa al equipo Windows (cliente agente) y envío TCP sin driver interno en Odoo (ESC/POS, ZPL)",
-    "version": "19.0.2.8.1",
+    "version": "20.0.2.8.1",
     "author": "AE360",
     "website": "https://ae360.pro",
     "category": "Hidden",
@@ -14,8 +14,7 @@
         "product",
     ],
     "data": [
-        "security/ir.model.access.csv",
-        "security/ae360_impresora_security.xml",
+        "security/ir.access.csv",
         "data/ae360_impresora_data.xml",
         "data/ae360_metodos_fallback.xml",
         "views/ae360_impresora_views.xml",
@@ -29,11 +28,9 @@
         "views/ae360_print_client_version_views.xml",
         "views/ae360_print_client_download_views.xml",
         "views/ae360_print_log_views.xml",
+        "views/ae360_print_client_download_template.xml",
         "reports/report_ticket_termico.xml",
         "reports/report_etiqueta_zpl.xml",
-    ],
-    "qweb": [
-        "views/ae360_print_client_download_template.xml",
     ],
     "installable": True,
     "application": False,

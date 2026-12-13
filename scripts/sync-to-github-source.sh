@@ -16,6 +16,8 @@ for m in "${MODULES[@]}"; do
   if [[ -d "$HOME_AE360/$m" ]]; then
     rsync -a --delete \
       --exclude '__pycache__' --exclude '*.pyc' \
+      --exclude 'security/ir.access.csv' \
+      --exclude 'security/ae360_impresora_security.xml' \
       "$HOME_AE360/$m/" "$REPO/$m/"
   fi
 done

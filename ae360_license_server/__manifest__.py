@@ -5,7 +5,7 @@
     "author": "AE360",
     "website": "https://ae360.pro",
     "category": "Hidden",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.1",
     "license": "LGPL-3",
     "depends": [
         "ae360",
@@ -15,7 +15,7 @@
         "python": ["cryptography"],
     },
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/ae360_license_server_views.xml",
     ],
     "installable": True,

@@ -29,11 +29,17 @@ venv_*/
 # Odoo local
 *.log
 
-# .NET (ae360_print_client_dotnet)
+# .NET (ae360_print_client_dotnet) — solo fuente en git
 **/bin/
 **/obj/
 *.user
 *.suo
+*.dll
+*.exe
+*.pdb
+*.deps.json
+publish/
+**/dist/
 
 # Scripts locales con credenciales (no subir desde /home/ae360)
 scripts/importar_doc_electronico.py

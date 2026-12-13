@@ -11,7 +11,7 @@
     "author": "AE360",
     "website": "https://ae360.pro",
     "category": "Hidden",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.1",
     "license": "LGPL-3",
     "depends": ["ae360", "base"],
     "data": [],
