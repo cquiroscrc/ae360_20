@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- Compras / recepción (proveedores) -->
+    <menuitem
+        id="menu_ae360_fe_nav_compras_hub"
+        name="Compras / recepción"
+        parent="ae360_fe.menu_ae360_fe_app_raiz"
+        sequence="35"
+    />
+    <menuitem
+        id="menu_ae360_fe_nav_recepcion"
+        name="Recepción comprobantes"
+        parent="menu_ae360_fe_nav_compras_hub"
+        action="action_fe_reception"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_ae360_fe_nav_subir_xml"
+        name="Subir XML (manual)"
+        parent="menu_ae360_fe_nav_compras_hub"
+        action="action_fe_upload_xml"
+        sequence="20"
+    />
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Pull automático de Hacienda cada 10 minutos -->
+    <record id="cron_fe_reception_pull" model="ir.cron">
+        <field name="name">FE CR — Pull documentos recibidos de Hacienda</field>
+        <field name="model_id" ref="ae360_fe.model_ae360_fe_reception_cron_bridge"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_pull_hacienda()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Alertas de vencimiento — corre diariamente a las 8 AM -->
+    <record id="cron_fe_reception_alertas" model="ir.cron">
+        <field name="name">FE CR — Alertas de vencimiento de comprobantes recibidos</field>
+        <field name="model_id" ref="ae360_fe.model_ae360_fe_reception_cron_bridge"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_alertas_vencimiento()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="cron_fe_reception_auto_response" model="ir.cron">
+        <field name="name">FE CR — Auto-respuesta de comprobantes recibidos</field>
+        <field name="model_id" ref="ae360_fe.model_ae360_fe_reception_cron_bridge"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_auto_responder()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+</odoo>

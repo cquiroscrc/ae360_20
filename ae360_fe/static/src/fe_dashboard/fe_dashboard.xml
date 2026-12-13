@@ -1,0 +1,2483 @@
+<templates xml:space="preserve">
+    <t t-name="ae360_fe.FEDashboard">
+        <div class="o_fe_dashboard o_fe_dashboard_raiz o_fe_dashboard_columna container-fluid p-4 d-flex flex-column"
+             role="region"
+             aria-label="Resumen facturación electrónica"
+             t-att-aria-busy="this.state.loading ? 'true' : 'false'">
+
+            <div t-if="this.state.interfazFeCatalogosBloqueada"
+                 class="alert alert-warning mb-3 o_fe_dashboard_alerta_catalogos" role="alert">
+                <div>
+                    <strong t-esc="this.ui.catalogosPendientes"/>
+                    <span class="ms-1" t-esc="this.state.mensajeBloqueoCatalogosFe"/>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-dark"
+                        t-on-click="() => this.abrirAsistenteInicializacionCatalogos()">
+                    <t t-esc="this.ui.initCatalogos"/>
+                </button>
+            </div>
+
+            <section class="o_fe_dashboard_cabecera" aria-label="Filtros y acciones del dashboard">
+                <div class="o_fe_dashboard_fila_superior o_fe_dashboard_fila_superior--compacta">
+                    <span class="o_fe_dashboard_version" t-if="this.state.versionModulo" t-esc="this.etiquetaVersionPie()"/>
+                    <div class="o_fe_dashboard_barra_herramientas">
+                        <div class="o_fe_dashboard_grupo_fecha o_fe_dashboard_grupo_fecha--inline"
+                             t-on-keydown="(ev) => this.alPulsarTeclaFechaDashboard(ev)">
+                            <label class="o_fe_dashboard_etiqueta_fecha mb-0" for="o_fe_dashboard_input_fecha_desde" t-esc="this.ui.desde"/>
+                            <input id="o_fe_dashboard_input_fecha_desde" type="date"
+                                   class="form-control form-control-sm o_fe_dashboard_selector_fecha"
+                                   t-att-value="this.state.fechaDesde"
+                                   t-on-change="(ev) => this.alCambiarFechaDashboardDesde(ev)"/>
+                            <label class="o_fe_dashboard_etiqueta_fecha mb-0 ms-2" for="o_fe_dashboard_input_fecha_hasta" t-esc="this.ui.hasta"/>
+                            <input id="o_fe_dashboard_input_fecha_hasta" type="date"
+                                   class="form-control form-control-sm o_fe_dashboard_selector_fecha"
+                                   t-att-value="this.state.fechaHasta"
+                                   t-on-change="(ev) => this.alCambiarFechaDashboardHasta(ev)"/>
+                            <button type="button"
+                                    class="btn btn-primary btn-sm o_fe_dashboard_boton_buscar_fecha"
+                                    t-att-disabled="this.state.loading"
+                                    t-on-click="() => this.buscarPorFechasDashboard()">
+                                <i class="fa fa-search me-1"/> <t t-esc="this.ui.buscar"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <nav t-if="this.state.mostrarMenuInterno" class="o_fe_dashboard_menu_modulo mb-3"
+                 aria-label="Accesos del módulo AE360 FE">
+                <span class="o_fe_dashboard_menu_etiqueta" t-esc="this.ui.modulo"/>
+                <div class="o_fe_dashboard_menu_lista">
+                    <span class="o_fe_dashboard_pill o_fe_dashboard_pill_activo" title="Vista actual" aria-current="page" t-esc="this.ui.panel"/>
+                    <button type="button" class="o_fe_dashboard_pill" t-on-click="() => this.abrirFacturas()"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada" t-esc="this.ui.facturas"/>
+                    <button t-if="this.state.puedeConfiguracionFe" type="button" class="o_fe_dashboard_pill"
+                            t-on-click="() => this.irASeccionConfigFe()"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada" t-esc="this.ui.configuracion"/>
+                    <button t-if="this.state.puedeConfiguracionFe" type="button" class="o_fe_dashboard_pill"
+                            t-on-click="() => this.irASeccionEmisorFe()"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada" t-esc="this.ui.emisor"/>
+                    <button t-if="this.state.recepcionInstalado and this.state.puedeConfiguracionFe" type="button"
+                            class="o_fe_dashboard_pill" t-on-click="() => this.irASeccionRecepcionAuto()"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada" t-esc="this.ui.reception"/>
+                </div>
+            </nav>
+
+            <main class="o_fe_dashboard_cuerpo flex-grow-1 w-100 d-flex flex-column o_fe_dashboard_cuerpo_flex">
+
+                <t t-if="this.state.loading">
+                    <div class="d-flex justify-content-center align-items-center py-4 o_fe_dashboard_cargando"
+                         role="status" aria-live="polite" aria-busy="true">
+                        <div class="spinner-border text-primary" aria-hidden="true"></div>
+                        <span class="visually-hidden" t-esc="this.ui.cargando"/>
+                    </div>
+                </t>
+
+                <t t-if="this.obtenerDatosListos()">
+                    <nav class="o_fe_tabs_bar mb-3" role="tablist" aria-label="Secciones del panel FE">
+                                            <button type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('panel') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('panel')">
+                        <i class="fa fa-dashboard me-1"/><t t-esc="this.ui.panel"/>
+                    </button>
+                                            <button type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('errores') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('errores')">
+                        <i class="fa fa-exclamation-circle me-1"/><t t-esc="this.ui.errores"/>
+                    </button>
+                                            <button type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('colas') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('colas')">
+                        <i class="fa fa-tasks me-1"/><t t-esc="this.ui.colas"/>
+                    </button>
+                                            <button t-if="this.state.puedeConfiguracionFe" type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('consecutivos') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('consecutivos')">
+                        <i class="fa fa-list-ol me-1"/><t t-esc="this.ui.consecutivos"/>
+                    </button>
+                                            <button t-if="this.state.puedeConfiguracionFe" type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('config_fe') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('config_fe')">
+                        <i class="fa fa-cog me-1"/><t t-esc="this.ui.configuracion"/>
+                    </button>
+                                            <button t-if="this.state.puedeConfiguracionFe" type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('credenciales_fe') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('credenciales_fe')">
+                        <i class="fa fa-key me-1"/><t t-esc="this.ui.credenciales"/>
+                    </button>
+                                            <button t-if="this.state.puedeConfiguracionFe" type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('emisor_fe') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('emisor_fe')">
+                        <i class="fa fa-building me-1"/><t t-esc="this.ui.emisor"/>
+                    </button>
+                                            <button t-if="this.state.recepcionInstalado and this.state.puedeConfiguracionFe" type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('recepcion_auto') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('recepcion_auto')">
+                        <i class="fa fa-inbox me-1"/><t t-esc="this.ui.reception"/>
+                    </button>
+                                            <button type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('registro_envios') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('registro_envios')">
+                        <i class="fa fa-paper-plane-o me-1"/><t t-esc="this.ui.registroEnvios"/>
+                    </button>
+                                            <button type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('registro_recepciones') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('registro_recepciones')">
+                        <i class="fa fa-inbox me-1"/><t t-esc="this.ui.registroRecepciones"/>
+                    </button>
+                                            <button t-if="this.state.puedeConfiguracionFe" type="button" role="tab" class="o_fe_tab_btn"
+                            t-att-class="this.esPestanaActiva('catalogos') ? 'o_fe_tab_btn--activa' : ''"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada"
+                            t-on-click="() => this.activarPestana('catalogos')">
+                        <i class="fa fa-book me-1"/><t t-esc="this.ui.catalogos"/>
+                    </button>
+                    </nav>
+
+                    <div class="o_fe_dashboard_pestanas_cuerpo">
+
+                <!-- ═══════════════════════════════ PESTAÑA: PANEL ══ -->
+                <div t-att-class="this.esPestanaActiva('panel') ? '' : 'd-none'">
+                    <t t-if="this.state.alertas and this.state.alertas.length &gt; 0">
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <t t-foreach="this.state.alertas" t-as="alerta" t-key="alerta.accion">
+                                    <div t-attf-class="alert alert-{alerta.tipo} d-flex align-items-center justify-content-between py-2 mb-2">
+                                        <span>
+                                            <i t-attf-class="fa {alerta.tipo === 'warning' ? 'fa-exclamation-circle' : 'fa-times-circle'} me-2"/>
+                                            <t t-esc="alerta.mensaje"/>
+                                        </span>
+                                        <button type="button" class="btn btn-sm btn-outline-primary ms-3"
+                                                t-on-click="() => this.abrirAlertaDashboard(alerta)">Ver →</button>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_enviadas" style="--kpi-color: #60a5fa;">
+                                <div class="card-body">
+                                    <p class="text-muted small mb-1">Enviadas (envío FE)</p>
+                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero" t-esc="this.state.kpis.enviadas_hoy"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_aceptadas" style="--kpi-color: #34d399;">
+                                <div class="card-body">
+                                    <p class="text-muted small mb-1">Aceptadas</p>
+                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero text-success" t-esc="this.state.kpis.aceptadas_hoy"/>
+                                    <div class="progress mt-1" style="height:4px;">
+                                        <div class="progress-bar bg-success"
+                                             t-attf-style="width: {this.state.kpis.tasa_aceptacion}%"/>
+                                    </div>
+                                    <small class="text-muted" t-esc="this.state.kpis.tasa_aceptacion + '%'"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_contingencia" style="--kpi-color: #fbbf24;">
+                                <div class="card-body">
+                                    <p class="text-muted small mb-1">Contingencia</p>
+                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero"
+                                        t-attf-class="{this.state.kpis.contingencia &gt; 0 ? 'text-warning' : ''}"
+                                        t-esc="this.state.kpis.contingencia"/>
+                                    <small class="text-muted">pendientes reenvío</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_rechazadas" style="--kpi-color: #f87171;">
+                                <div class="card-body">
+                                    <p class="text-muted small mb-1">Rechazadas</p>
+                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero"
+                                        t-attf-class="{this.state.kpis.rechazadas &gt; 0 ? 'text-danger' : ''}"
+                                        t-esc="this.state.kpis.rechazadas"/>
+                                    <small class="text-muted">requieren corrección</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_procesando" style="--kpi-color: #38bdf8;">
+                                <div class="card-body">
+                                    <p class="text-muted small mb-1">Procesando</p>
+                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero text-info"
+                                        t-esc="this.state.kpis.pendientes || 0"/>
+                                    <small class="text-muted">esperando Hacienda</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_tasa" style="--kpi-color: #a78bfa;">
+                                <div class="card-body">
+                                    <p class="text-muted small mb-1">Tasa aceptación</p>
+                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero"
+                                        t-esc="this.state.kpis.tasa_aceptacion + '%'"/>
+                                    <small class="text-muted">fecha consulta</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm mb-4" t-if="this.state.puedeConfiguracionFe">
+                        <div class="card-header border-bottom o_fe_dashboard_card_cabecera">
+                            <h6 class="mb-0">Estado de servicios Hacienda</h6>
+                        </div>
+                        <div class="card-body">
+                            <t t-if="this.state.estadoHacienda.texto_aviso">
+                                <div class="alert alert-warning py-2 small mb-3" t-esc="this.state.estadoHacienda.texto_aviso"/>
+                            </t>
+                            <t t-if="!this.state.estadoHacienda.entornos or this.state.estadoHacienda.entornos.length === 0">
+                                <p class="text-muted small mb-0">Sin datos de monitoreo aún. Actualice el cron o espere la próxima sonda.</p>
+                            </t>
+                            <t t-else="">
+                                <t t-call="ae360_fe.FEDashboardBarraFiltros" t-call-context="this">
+                                    <t t-set="tablaFiltro" t-value="'hacienda'"/>
+                                    <t t-set="totalRegistrosTabla" t-value="this.state.estadoHacienda.entornos.length"/>
+                                </t>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-hover mb-0">
+                                        <thead class="o_fe_dashboard_thead">
+                                            <tr>
+                                                <th>Entorno</th>
+                                                <th>Estado</th>
+                                                <th>Login ATV</th>
+                                                <th>API</th>
+                                                <th>Actualización</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-if="this.entornosHaciendaFiltrados().length === 0">
+                                                <tr>
+                                                    <td colspan="5" class="text-center text-muted py-3"
+                                                        t-esc="this.mensajeVacioTablaFiltrada('hacienda', this.state.estadoHacienda.entornos.length, 'Sin entornos.')"/>
+                                                </tr>
+                                            </t>
+                                            <t t-foreach="this.entornosHaciendaFiltrados()" t-as="ent" t-key="ent.clave">
+                                                <tr>
+                                                    <td t-esc="ent.nombre"/>
+                                                    <td>
+                                                        <span t-attf-class="badge {ent.estado === 'OK' ? 'text-bg-success' : 'text-bg-danger'}"
+                                                              t-esc="ent.estado"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-attf-class="badge {ent.login_atv and ent.login_atv.ok ? 'text-bg-success' : 'text-bg-secondary'}">
+                                                            <t t-if="ent.login_atv and ent.login_atv.ok">OK</t>
+                                                            <t t-else="">—</t>
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <span t-attf-class="badge {ent.api_comprobantes and ent.api_comprobantes.ok ? 'text-bg-success' : 'text-bg-secondary'}">
+                                                            <t t-if="ent.api_comprobantes and ent.api_comprobantes.ok">OK</t>
+                                                            <t t-else="">—</t>
+                                                        </span>
+                                                    </td>
+                                                    <td class="small text-muted" t-esc="ent.ultima_actualizacion"/>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm mb-4" t-if="this.state.puedeConfiguracionFe">
+                        <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <div>
+                                <h6 class="mb-1">Prueba de conexión con Hacienda</h6>
+                                <p class="small text-muted mb-0">Valida OAuth2, recepción y comprobantes con las credenciales guardadas.</p>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-outline-secondary btn-sm"
+                                        t-on-click="() => this.ejecutarPruebaConexionFe({ abrirModal: true })">
+                                    <i class="fa fa-plug me-1"/>Validar conexión
+                                </button>
+                                <button type="button" class="btn btn-link btn-sm"
+                                        t-if="this.state.pruebaHaciendaResultado"
+                                        t-on-click="() => this.abrirModalPruebaConexionResultado()">
+                                    Ver detalle completo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════════════════ PESTAÑA: ERRORES ══ -->
+                <div t-att-class="this.esPestanaActiva('errores') ? '' : 'd-none'">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header border-bottom o_fe_dashboard_card_cabecera">
+                            <h6 class="mb-0">Resumen de errores (últimos 7 días)</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <t t-call="ae360_fe.FEDashboardBarraFiltros" t-call-context="this">
+                                <t t-set="tablaFiltro" t-value="'errores_resumen'"/>
+                                <t t-set="totalRegistrosTabla" t-value="(this.state.erroresResumen || []).length"/>
+                            </t>
+                            <table class="table table-sm table-hover mb-0">
+                                <thead class="o_fe_dashboard_thead">
+                                    <tr>
+                                        <th class="text-end">Cant.</th>
+                                        <th>Estado</th>
+                                        <th>Mensaje</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="this.erroresResumenFiltrados().length === 0">
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted py-3"
+                                                t-esc="this.mensajeVacioTablaFiltrada('errores_resumen', (this.state.erroresResumen || []).length, 'Sin errores recientes.')"/>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="this.erroresResumenFiltrados()" t-as="res" t-key="res_index">
+                                        <tr>
+                                            <td class="text-end fw-medium" t-esc="res.cantidad"/>
+                                            <td><span t-att-class="this.estadoClass(res.estado)" t-esc="this.estadoLabel(res.estado)"/></td>
+                                            <td class="small" t-esc="res.mensaje"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card border-0 shadow-sm o_fe_dashboard_tarjeta_tabla">
+                        <div class="card-header border-bottom o_fe_dashboard_card_cabecera">
+                            <h6 class="mb-0">Rechazados por Hacienda (25)</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <t t-call="ae360_fe.FEDashboardBarraFiltros" t-call-context="this">
+                                <t t-set="tablaFiltro" t-value="'errores'"/>
+                                <t t-set="totalRegistrosTabla" t-value="(this.state.erroresFrecuentes || []).length"/>
+                            </t>
+                            <table class="table table-hover table-sm mb-0">
+                                <thead class="o_fe_dashboard_thead">
+                                    <tr>
+                                        <th>Documento</th>
+                                        <th>Consecutivo</th>
+                                        <th>Clave</th>
+                                        <th>Receptor</th>
+                                        <th>Estado</th>
+                                        <th>Mensaje Hacienda</th>
+                                        <th class="text-end"/>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="this.erroresFrecuentesFiltrados().length === 0">
+                                        <tr>
+                                            <td colspan="7" class="text-center text-muted py-4"
+                                                t-esc="this.mensajeVacioTablaFiltrada('errores', (this.state.erroresFrecuentes || []).length, 'No hay rechazos de Hacienda.')"/>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="this.erroresFrecuentesFiltrados()" t-as="err" t-key="err.move_id || err_index">
+                                        <tr>
+                                            <td>
+                                                <button type="button"
+                                                        class="btn btn-link btn-sm p-0 align-baseline"
+                                                        t-att-disabled="!err.move_id"
+                                                        t-on-click="() => this.abrirFacturaCola(err.move_id)"
+                                                        t-esc="err.name"/>
+                                            </td>
+                                            <td class="small font-monospace" t-esc="err.consecutivo or '—'"/>
+                                            <td class="small font-monospace text-break" style="max-width:12rem" t-esc="err.clave or '—'"/>
+                                            <td t-esc="err.partner"/>
+                                            <td><span t-att-class="this.estadoClass(err.estado)" t-esc="this.estadoLabel(err.estado)"/></td>
+                                            <td class="small text-muted" t-esc="err.mensaje"/>
+                                            <td class="text-end text-nowrap">
+                                                <button type="button"
+                                                        class="btn btn-outline-info btn-sm me-1"
+                                                        title="Ver archivos FE"
+                                                        t-if="err.tiene_archivos_fe"
+                                                        t-att-disabled="!err.move_id"
+                                                        t-on-click="() => this.abrirModalDocumentosEnviados(err.move_id, err.consecutivo or err.name, 'respuesta_hacienda')">
+                                                    <i class="fa fa-folder-open"/>
+                                                </button>
+                                                <button type="button"
+                                                        class="btn btn-outline-secondary btn-sm"
+                                                        title="Abrir factura"
+                                                        t-att-disabled="!err.move_id"
+                                                        t-on-click="() => this.abrirFacturaCola(err.move_id)">
+                                                    <i class="fa fa-external-link"/>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════════════════ PESTAÑA: COLAS ══ -->
+                <div t-att-class="this.esPestanaActiva('colas') ? '' : 'd-none'">
+                    <div class="alert alert-info d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3" role="status">
+                        <div class="small">
+                            <strong>Envío automático:</strong>
+                            <t t-if="this.state.estadoColas.cronEmision.activo">
+                                el planificador revisa ventas pagadas sin envío
+                                <t t-if="this.state.estadoColas.cronEmision.intervaloTexto">
+                                    cada <t t-esc="this.state.estadoColas.cronEmision.intervaloTexto"/>.
+                                </t>
+                                <t t-if="this.state.estadoColas.cronEmision.proximaEjecucion">
+                                    Próxima ejecución: <t t-esc="this.state.estadoColas.cronEmision.proximaEjecucion"/>.
+                                </t>
+                            </t>
+                            <t t-else="">
+                                el planificador de emisión automática está inactivo; use el botón de envío manual.
+                            </t>
+                            Los fallos locales (CIIU, certificado, etc.) quedan aquí como <em>pendiente</em> con el mensaje en la fila.
+                            Use <strong>Enviar</strong> tras corregir la configuración.
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    t-on-click="() => this.reintentarContingencia()"
+                                    t-att-disabled="this.state.colaProcesando or this.state.kpis.contingencia === 0">
+                                <i class="fa fa-refresh me-1"/> <t t-esc="this.ui.reintentarContingencia"/>
+                            </button>
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    t-att-disabled="this.state.colaProcesando or !this.state.estadoColas.pendiente"
+                                    t-on-click="() => this.procesarColaPendientesAhora()">
+                                <i class="fa fa-paper-plane me-1"/>
+                                <t t-if="this.state.colaProcesando">Enviando…</t>
+                                <t t-else="">Procesar pendientes ahora</t>
+                            </button>
+                            <button type="button"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    t-on-click="() => this.abrirPendientesEnvio()">
+                                Lista completa
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card"><div class="card-body">
+                                <p class="text-muted small mb-1">Pendiente</p>
+                                <h3 class="mb-0" t-esc="this.state.estadoColas.pendiente"/>
+                            </div></div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card"><div class="card-body">
+                                <p class="text-muted small mb-1">En cola</p>
+                                <h3 class="mb-0" t-esc="this.state.estadoColas.en_cola"/>
+                            </div></div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card"><div class="card-body">
+                                <p class="text-muted small mb-1">Enviado</p>
+                                <h3 class="mb-0" t-esc="this.state.estadoColas.enviado"/>
+                            </div></div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card"><div class="card-body">
+                                <p class="text-muted small mb-1">Procesando</p>
+                                <h3 class="mb-0" t-esc="this.state.estadoColas.procesando"/>
+                            </div></div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card"><div class="card-body">
+                                <p class="text-muted small mb-1">Contingencia</p>
+                                <h3 class="mb-0" t-esc="this.state.estadoColas.contingencia"/>
+                            </div></div>
+                        </div>
+                        <div class="col-6 col-md-4 col-xl-2">
+                            <div class="card h-100 o_fe_kpi_card"><div class="card-body">
+                                <p class="text-muted small mb-1">Error</p>
+                                <h3 class="mb-0" t-esc="this.state.estadoColas.error"/>
+                            </div></div>
+                        </div>
+                    </div>
+                    <div class="card border-0 shadow-sm o_fe_dashboard_tarjeta_tabla">
+                        <div class="card-header border-bottom o_fe_dashboard_card_cabecera d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <h6 class="mb-0">Documentos en cola / procesamiento</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <t t-call="ae360_fe.FEDashboardBarraFiltros" t-call-context="this">
+                                <t t-set="tablaFiltro" t-value="'colas'"/>
+                                <t t-set="totalRegistrosTabla" t-value="(this.state.estadoColas.items || []).length"/>
+                            </t>
+                            <table class="table table-hover table-sm mb-0">
+                                <thead class="o_fe_dashboard_thead">
+                                    <tr>
+                                        <th>Documento</th>
+                                        <th>Consecutivo</th>
+                                        <th>Clave</th>
+                                        <th>Receptor</th>
+                                        <th>Estado</th>
+                                        <th class="o_fe_col_mensaje">Mensaje</th>
+                                        <th class="text-end">Monto</th>
+                                        <th>Fecha</th>
+                                        <th class="text-end">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="this.itemsColaFiltrados().length === 0">
+                                        <tr>
+                                            <td colspan="9" class="text-center text-muted py-4"
+                                                t-esc="this.mensajeVacioTablaFiltrada('colas', (this.state.estadoColas.items || []).length, 'No hay documentos en cola.')"/>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="this.itemsColaFiltrados()" t-as="item" t-key="item.move_id || item_index">
+                                        <tr>
+                                            <td>
+                                                <button type="button"
+                                                        class="btn btn-link btn-sm p-0 align-baseline"
+                                                        t-att-disabled="!item.move_id"
+                                                        t-on-click="() => this.abrirFacturaCola(item.move_id)"
+                                                        t-esc="item.name"/>
+                                            </td>
+                                            <td class="small font-monospace" t-esc="item.consecutivo or '—'"/>
+                                            <td class="small font-monospace text-break" style="max-width:10rem" t-esc="item.clave or '—'"/>
+                                            <td t-esc="item.partner"/>
+                                            <td><span t-att-class="this.estadoClass(item.estado)" t-esc="this.estadoLabel(item.estado)"/></td>
+                                            <td class="o_fe_celda_mensaje">
+                                                <div class="input-group input-group-sm">
+                                                    <textarea class="form-control font-monospace o_fe_mensaje_copiable o_fe_formatted_xml_area"
+                                                              rows="2" readonly="readonly"
+                                                              t-att-value="item.mensaje or ''"/>
+                                                    <button type="button"
+                                                            class="btn btn-outline-secondary"
+                                                            title="Copiar mensaje"
+                                                            t-att-disabled="!item.mensaje"
+                                                            t-on-click="() => this.copiarDesdeTextarea()">
+                                                        <i class="fa fa-copy"/>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                            <td class="text-end" t-esc="item.monto"/>
+                                            <td class="small text-muted" t-esc="item.fecha"/>
+                                            <td class="text-end text-nowrap">
+                                                <button type="button"
+                                                        class="btn btn-outline-info btn-sm me-1"
+                                                        title="Ver PDF, XML y respuesta Hacienda"
+                                                        t-if="item.tiene_archivos_fe"
+                                                        t-att-disabled="!item.move_id"
+                                                        t-on-click="() => this.abrirModalDocumentosEnviados(item.move_id, item.consecutivo or item.name, 'pdf')">
+                                                    <i class="fa fa-folder-open"/> Ver comprobante
+                                                </button>
+                                                <button type="button"
+                                                        class="btn btn-primary btn-sm me-1"
+                                                        title="Enviar a Hacienda (seguimiento paso a paso)"
+                                                        t-att-disabled="this.state.colaProcesando or !item.puede_enviar_manual or !item.move_id"
+                                                        t-on-click="() => this.abrirModalEmision(item.move_id, item.name)">
+                                                    <i class="fa fa-paper-plane"/> Enviar
+                                                </button>
+                                                <button type="button"
+                                                        class="btn btn-outline-secondary btn-sm"
+                                                        title="Abrir factura"
+                                                        t-att-disabled="!item.move_id"
+                                                        t-on-click="() => this.abrirFacturaCola(item.move_id)">
+                                                    <i class="fa fa-external-link"/>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ═══════════════════════════════ PESTAÑA: CONSECUTIVOS ══ -->
+                <div t-if="this.state.puedeConfiguracionFe" t-att-class="this.esPestanaActiva('consecutivos') ? '' : 'd-none'">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h6 class="o_fe_seccion_titulo mb-0" t-esc="this.ui.consecutivosTitulo"/>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm"
+                                    t-on-click="() => this.cargarConsecutivosDashboard()">
+                                <i class="fa fa-refresh me-1"/><t t-esc="this.ui.actualizar"/>
+                            </button>
+                            <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.abrirModalSucursal()">
+                                <i class="fa fa-plus me-1"/>Agregar sucursal
+                            </button>
+                        </div>
+                    </div>
+                    <div t-if="this.state.consecutivosCargando" class="text-muted mb-3">
+                        <i class="fa fa-spinner fa-spin me-1"/><t t-esc="this.ui.cargandoConsecutivos"/>
+                    </div>
+                    <t t-if="!this.state.consecutivosCargando">
+                        <ul class="o_fe_arbol_consecutivos list-unstyled mb-0">
+                            <li t-foreach="this.state.consecutivosSucursales" t-as="suc" t-key="suc.id"
+                                class="o_fe_arbol_nodo o_fe_arbol_nodo--sucursal">
+                                <div class="o_fe_arbol_fila">
+                                    <button type="button" class="btn btn-link p-0 o_fe_arbol_toggle"
+                                            t-on-click="() => this.alternarArbolSucursal(suc.id)"
+                                            t-att-aria-expanded="this.estaSucursalArbolExpandida(suc.id) ? 'true' : 'false'">
+                                        <i t-att-class="this.estaSucursalArbolExpandida(suc.id) ? 'fa fa-caret-down' : 'fa fa-caret-right'"/>
+                                    </button>
+                                    <button type="button" class="btn btn-link p-0 o_fe_arbol_etiqueta"
+                                            t-on-click="() => this.alternarArbolSucursal(suc.id)">
+                                        <i class="fa fa-building me-1"/>
+                                        <code t-esc="suc.numero_txt"/>
+                                        <span t-esc="suc.name"/>
+                                    </button>
+                                    <span t-if="suc.es_default" class="badge text-bg-primary">Predeterminada</span>
+                                    <span class="o_fe_arbol_acciones">
+                                        <button t-if="!suc.es_default" type="button" class="btn btn-outline-secondary btn-sm"
+                                                t-on-click.stop="() => this.marcarDefaultSucursalConsecutivos(suc.id)">
+                                            Usar por defecto
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                                                title="Editar sucursal"
+                                                t-on-click.stop="() => this.abrirModalEditarSucursal(suc)">
+                                            <i class="fa fa-pencil"/>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-primary btn-sm"
+                                                title="Agregar caja"
+                                                t-on-click.stop="() => this.abrirModalCaja(suc.id)">
+                                            <i class="fa fa-plus me-1"/>Caja
+                                        </button>
+                                        <button t-if="!suc.es_default" type="button" class="btn btn-outline-danger btn-sm"
+                                                title="Archivar sucursal"
+                                                t-on-click.stop="() => this.archivarSucursalConsecutivos(suc.id)">
+                                            <i class="fa fa-archive"/>
+                                        </button>
+                                    </span>
+                                </div>
+                                <ul t-if="this.estaSucursalArbolExpandida(suc.id)" class="o_fe_arbol_hijos list-unstyled mb-0">
+                                    <li t-foreach="this.cajasDeSucursalConsecutivos(suc.id)" t-as="caja" t-key="caja.id"
+                                        class="o_fe_arbol_nodo o_fe_arbol_nodo--caja">
+                                        <div class="o_fe_arbol_fila">
+                                            <button type="button" class="btn btn-link p-0 o_fe_arbol_toggle"
+                                                    t-on-click="() => this.alternarArbolCaja(caja.id)"
+                                                    t-att-aria-expanded="this.estaCajaArbolExpandida(caja.id) ? 'true' : 'false'">
+                                                <i t-att-class="this.estaCajaArbolExpandida(caja.id) ? 'fa fa-caret-down' : 'fa fa-caret-right'"/>
+                                            </button>
+                                            <button type="button" class="btn btn-link p-0 o_fe_arbol_etiqueta"
+                                                    t-on-click="() => this.alternarArbolCaja(caja.id)">
+                                                <i class="fa fa-desktop me-1"/>
+                                                <code t-esc="caja.numero_txt"/>
+                                                <span t-esc="caja.name"/>
+                                            </button>
+                                            <span t-if="caja.es_default" class="badge text-bg-secondary">Predeterminada</span>
+                                            <span class="o_fe_arbol_acciones">
+                                                <button t-if="!caja.es_default" type="button" class="btn btn-outline-secondary btn-sm"
+                                                        t-on-click.stop="() => this.marcarDefaultCajaConsecutivos(caja.id)">
+                                                    Usar por defecto
+                                                </button>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm"
+                                                        title="Editar caja"
+                                                        t-on-click.stop="() => this.abrirModalEditarCaja(caja)">
+                                                    <i class="fa fa-pencil"/>
+                                                </button>
+                                                <button t-if="!caja.es_default" type="button" class="btn btn-outline-danger btn-sm"
+                                                        title="Archivar caja"
+                                                        t-on-click.stop="() => this.archivarCajaConsecutivos(caja.id)">
+                                                    <i class="fa fa-archive"/>
+                                                </button>
+                                            </span>
+                                        </div>
+                                        <div t-if="this.estaCajaArbolExpandida(caja.id)" class="o_fe_arbol_hoja">
+                                            <div class="table-responsive">
+                                                <table class="table table-sm table-hover align-middle mb-0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Tipo</th>
+                                                            <th>Nombre</th>
+                                                            <th class="text-end">Próximo</th>
+                                                            <th>Cómo quedaría</th>
+                                                            <th/>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr t-foreach="this.filasDeCajaConsecutivos(caja.id)" t-as="seq" t-key="seq.id">
+                                                            <td t-esc="seq.tipo"/>
+                                                            <td t-esc="seq.name"/>
+                                                            <td class="text-end" style="width:8rem">
+                                                                <input type="number" min="1" class="form-control form-control-sm text-end"
+                                                                       t-att-value="seq.number_next"
+                                                                       t-on-change="(ev) => this.alCambiarProximoConsecutivo(seq, ev)"/>
+                                                            </td>
+                                                            <td>
+                                                                <code class="o_fe_consecutivo_preview" t-esc="seq.consecutivo_visual"/>
+                                                            </td>
+                                                            <td class="text-end" style="width:6rem">
+                                                                <button type="button" class="btn btn-primary btn-sm"
+                                                                        t-att-disabled="this.state.consecutivosGuardandoId === seq.id"
+                                                                        t-on-click="() => this.guardarConsecutivoFila(seq)">
+                                                                    Guardar
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <div t-if="!this.state.consecutivosSucursales.length" class="text-muted">
+                            No hay sucursales.
+                        </div>
+                    </t>
+                </div>
+
+
+
+                <!-- ═══════════════════════════════ PESTAÑA: CONFIGURACIÓN ══ -->
+                <div t-if="this.state.puedeConfiguracionFe" t-att-class="this.esPestanaActiva('config_fe') ? '' : 'd-none'">
+                    <div class="card border-0 shadow-sm o_fe_dashboard_tarjeta_panel_config">
+                        <div class="card-header border-bottom py-3 o_fe_dashboard_cabecera_con_acciones">
+                            <div class="o_fe_dashboard_cabecera_titulo_fila">
+                                <h5 class="mb-0"><i class="fa fa-cog me-2"/><t t-esc="this.ui.configFeTitulo"/></h5>
+                                <div class="o_fe_dashboard_cabecera_acciones o_fe_dashboard_cabecera_acciones--config" t-if="this.state.panelConfigCargado">
+                                    <button t-if="this.state.esAdministrador" type="button" class="btn btn-outline-light btn-sm"
+                                            t-on-click="() => this.abrirInstaladorComponentes()"
+                                            title="Instalar o actualizar módulos AE360">
+                                        <i class="fa fa-cubes me-1"/> <t t-esc="this.ui.instalador"/>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-light btn-sm"
+                                            t-if="this.state.panelConfig.muestra_catalogos_admin"
+                                            t-on-click="() => this.abrirAsistenteSincronizacionXsd()">
+                                        <i class="fa fa-code me-1"/>XSD
+                                    </button>
+                                    <button type="button" class="btn btn-outline-light btn-sm"
+                                            t-if="this.state.panelConfig.muestra_catalogos_admin"
+                                            t-on-click="() => this.abrirAsistenteSincronizacionCiiu()">CIIU</button>
+                                    <button type="button" class="btn btn-outline-light btn-sm"
+                                            t-if="this.state.panelConfig.muestra_catalogos_admin"
+                                            t-on-click="() => this.abrirAsistenteSincronizacionFormaFarmaceutica()">Formas</button>
+                                    <button type="button" class="btn btn-outline-light btn-sm"
+                                            t-if="this.state.panelConfig.muestra_catalogos_admin"
+                                            t-on-click="() => this.abrirRepararVistasCabys()">CABYS</button>
+                                    <button type="button" class="btn btn-primary btn-sm"
+                                            t-on-click="() => this.guardarPanelConfig()"
+                                            t-att-disabled="this.state.panelConfigGuardando">
+                                        <t t-if="this.state.panelConfigGuardando">Guardando…</t>
+                                        <t t-else="">Guardar configuración</t>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="small mb-0 mt-2 o_fe_dashboard_cabecera_subtitulo">Habilitación, ambiente y URLs de sincronización de catálogos (administrador).</p>
+                        </div>
+                        <div class="card-body">
+                            <t t-if="!this.state.panelConfigCargado">
+                                <div class="d-flex align-items-center gap-2 text-muted">
+                                    <div class="spinner-border spinner-border-sm" role="status"/>
+                                    <span>Cargando…</span>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="o_fe_dashboard_config_columnas">
+                                    <div class="o_fe_dashboard_seccion_form">
+                                        <h6 class="o_fe_dashboard_seccion_titulo" t-esc="this.ui.configHabilitacion"/>
+                                        <div class="o_fe_dashboard_config_fila_principal">
+                                            <div class="o_fe_dashboard_form_campo">
+                                                <label class="form-label small mb-1" for="fe_cfg_habilitado">Facturación electrónica</label>
+                                                <div class="form-check form-switch o_fe_dashboard_control_con_texto">
+                                                    <input id="fe_cfg_habilitado" class="form-check-input" type="checkbox"
+                                                           t-att-checked="this.state.panelConfig.l10n_cr_fe_habilitado"
+                                                           t-on-change="(ev) => this.alCambiarPanelHabilitado(ev)"/>
+                                                    <label class="form-check-label" for="fe_cfg_habilitado">Habilitada</label>
+                                                </div>
+                                            </div>
+                                            <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--ambiente">
+                                                <label class="form-label small mb-1" for="fe_cfg_ambiente">Ambiente Hacienda</label>
+                                                <select id="fe_cfg_ambiente" class="form-select form-select-sm o_fe_dashboard_select_ambiente"
+                                                        t-att-value="this.state.panelConfig.l10n_cr_fe_ambiente"
+                                                        t-on-change="(ev) => this.alCambiarPanelAmbiente(ev)">
+                                                    <option value="staging">Pruebas (sandbox)</option>
+                                                    <option value="produccion">Producción</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <t t-if="this.state.panelConfig.muestra_catalogos_admin">
+                                        <div class="o_fe_dashboard_seccion_form">
+                                            <h6 class="o_fe_dashboard_seccion_titulo" t-esc="this.ui.syncUbicaciones"/>
+                                            <div class="o_fe_dashboard_config_fila_sync">
+                                                <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--numero">
+                                                    <label class="form-label small mb-1" for="fe_cfg_timeout_ubic">Timeout (s)</label>
+                                                    <input id="fe_cfg_timeout_ubic" type="number" min="30" class="form-control form-control-sm"
+                                                           t-att-value="this.state.panelConfig.ae360_fe_ubicacion_cr_sync_timeout"
+                                                           t-on-change="(ev) => this.alCambiarPanelTimeoutUbicacion(ev)"/>
+                                                </div>
+                                                <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--check">
+                                                    <label class="form-label small mb-1" for="fe_cfg_sync_ubic">Cron de ubicaciones CR</label>
+                                                    <div class="form-check o_fe_dashboard_control_con_texto">
+                                                        <input id="fe_cfg_sync_ubic" class="form-check-input" type="checkbox"
+                                                               t-att-checked="this.state.panelConfig.ae360_fe_ubicacion_cr_sync_enabled"
+                                                               t-on-change="(ev) => this.alCambiarPanelSyncUbicacion(ev)"/>
+                                                        <label class="form-check-label" for="fe_cfg_sync_ubic">Sincronización automática</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <t t-if="this.state.panelConfig.muestra_catalogos_admin">
+                                    <div class="o_fe_dashboard_seccion_form">
+                                        <h6 class="o_fe_dashboard_seccion_titulo" t-esc="this.ui.fuentesCatalogo"/>
+                                        <div class="o_fe_dashboard_grid_catalogos_urls">
+                                            <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--url">
+                                                <label class="form-label small mb-1" for="fe_cfg_url_cabys">URL catálogo CABYS</label>
+                                                <input id="fe_cfg_url_cabys" type="url" class="form-control form-control-sm o_fe_dashboard_input_url"
+                                                       t-att-value="this.state.panelConfig.ae360_fe_cabys_source_url"
+                                                       t-att-title="this.state.panelConfig.ae360_fe_cabys_source_url"
+                                                       t-on-input="(ev) => this.alCambiarPanelUrlCabys(ev)"/>
+                                            </div>
+                                            <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--url">
+                                                <label class="form-label small mb-1" for="fe_cfg_url_ubic">URL codificación ubicaciones CR</label>
+                                                <input id="fe_cfg_url_ubic" type="url" class="form-control form-control-sm o_fe_dashboard_input_url"
+                                                       t-att-value="this.state.panelConfig.ae360_fe_ubicacion_cr_codificacion_url"
+                                                       t-att-title="this.state.panelConfig.ae360_fe_ubicacion_cr_codificacion_url"
+                                                       t-on-input="(ev) => this.alCambiarPanelUrlUbicacion(ev)"/>
+                                            </div>
+                                            <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--url">
+                                                <label class="form-label small mb-1" for="fe_cfg_url_ciiu">URL correspondencia CIIU</label>
+                                                <input id="fe_cfg_url_ciiu" type="url" class="form-control form-control-sm o_fe_dashboard_input_url"
+                                                       t-att-value="this.state.panelConfig.ae360_fe_ciiu_correspondencia_url"
+                                                       t-att-title="this.state.panelConfig.ae360_fe_ciiu_correspondencia_url"
+                                                       t-on-input="(ev) => this.alCambiarPanelUrlCiiu(ev)"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════ PESTAÑA: CREDENCIALES ══ -->
+                <div t-if="this.state.puedeConfiguracionFe" t-att-class="this.esPestanaActiva('credenciales_fe') ? '' : 'd-none'">
+                    <div class="card border-0 shadow-sm o_fe_dashboard_tarjeta_panel_config">
+                        <div class="card-header border-bottom py-3 o_fe_dashboard_cabecera_con_acciones">
+                            <div class="o_fe_dashboard_cabecera_titulo_fila">
+                                <h5 class="mb-0"><i class="fa fa-key me-2"/><t t-esc="this.ui.credencialesAtv"/></h5>
+                                <div class="o_fe_dashboard_cabecera_acciones" t-if="this.state.panelConfigCargado">
+                                    <button type="button" class="btn btn-primary btn-sm"
+                                            t-on-click="() => this.guardarPanelCredenciales()"
+                                            t-att-disabled="this.state.panelConfigGuardando">
+                                        <t t-if="this.state.panelConfigGuardando">Guardando…</t>
+                                        <t t-else="">Guardar credenciales</t>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-light btn-sm"
+                                            t-on-click="() => this.ejecutarPruebaConexionFe({ abrirModal: true })">
+                                        <i class="fa fa-plug me-1"/>Probar conexión
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="small mb-0 mt-2 o_fe_dashboard_cabecera_subtitulo">Usuario, contraseña y cookie WAF para la compañía activa.</p>
+                        </div>
+                        <div class="card-body">
+                            <t t-if="!this.state.panelConfigCargado">
+                                <div class="spinner-border spinner-border-sm" role="status"/>
+                            </t>
+                            <t t-else="">
+                                <div class="o_fe_dashboard_emisor_grid">
+                                    <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--medio">
+                                        <label class="form-label small mb-1" for="fe_cred_usuario">Usuario ATV</label>
+                                        <input id="fe_cred_usuario" type="text" class="form-control form-control-sm"
+                                               t-att-value="this.state.panelConfig.l10n_cr_fe_usuario_atv"
+                                               t-on-input="(ev) => this.alCambiarPanelUsuarioAtv(ev)"/>
+                                    </div>
+                                    <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--medio" t-if="this.state.esAdministrador or this.state.panelConfig.muestra_contrasena_atv_en_panel">
+                                        <label class="form-label small mb-1" for="fe_cred_pass">Contraseña ATV</label>
+                                        <input id="fe_cred_pass" type="password" autocomplete="new-password"
+                                               class="form-control form-control-sm"
+                                               t-att-value="this.state.panelConfig.l10n_cr_fe_contrasena_atv"
+                                               t-on-input="(ev) => this.alCambiarPanelContrasenaAtv(ev)"/>
+                                        <div class="form-text" t-if="this.state.panelConfig.hay_contrasena_atv_guardada and !this.state.panelConfig.l10n_cr_fe_contrasena_atv">
+                                            Hay contraseña guardada (no se muestra).
+                                        </div>
+                                    </div>
+                                    <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--ancho" t-if="this.state.esAdministrador">
+                                        <label class="form-label small mb-1" for="fe_cred_waf">Cookie WAF (encabezado completo)</label>
+                                        <textarea id="fe_cred_waf" rows="3" class="form-control form-control-sm font-monospace"
+                                                  t-att-value="this.state.panelConfig.l10n_cr_fe_waf_cookie"
+                                                  t-on-input="(ev) => this.alCambiarPanelWafCookie(ev)"/>
+                                        <div class="form-text" t-if="this.state.panelConfig.hay_cookie_waf_guardada">Cookie WAF guardada en servidor.</div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════ PESTAÑA: EMISOR ══ -->
+                <div t-if="this.state.puedeConfiguracionFe" t-att-class="this.esPestanaActiva('emisor_fe') ? '' : 'd-none'">
+                    <div class="card border-0 shadow-sm o_fe_dashboard_tarjeta_panel_config">
+                        <div class="card-header border-bottom py-3 o_fe_dashboard_cabecera_con_acciones">
+                            <div class="o_fe_dashboard_cabecera_titulo_fila">
+                                <h5 class="mb-0"><i class="fa fa-building me-2"/>Emisor (compañía activa)</h5>
+                                <div class="o_fe_dashboard_cabecera_acciones" t-if="this.state.panelConfigCargado">
+                                    <button type="button" class="btn btn-primary btn-sm"
+                                            t-on-click="() => this.guardarPanelEmisor()"
+                                            t-att-disabled="this.state.panelConfigGuardando">
+                                        <t t-if="this.state.panelConfigGuardando">Guardando…</t>
+                                        <t t-else="">Guardar emisor</t>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-light btn-sm"
+                                            t-if="this.state.esAdministrador"
+                                            t-att-disabled="this.state.procesandoInspeccionCertificado"
+                                            t-on-click="() => this.validarCertificadoP12Panel()">
+                                        <t t-if="this.state.procesandoInspeccionCertificado">Validando…</t>
+                                        <t t-else=""><i class="fa fa-check-circle me-1"/>Validar certificado</t>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="small mb-0 mt-2 o_fe_dashboard_cabecera_subtitulo">País, datos fiscales, ubicación, certificado .p12 y parámetros de conexión.</p>
+                        </div>
+                        <div class="card-body">
+                            <t t-if="!this.state.panelConfigCargado">
+                                <div class="d-flex align-items-center gap-2 text-muted">
+                                    <div class="spinner-border spinner-border-sm" role="status"/>
+                                    <span>Cargando…</span>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="o_fe_dashboard_seccion_form">
+                                    <h6 class="o_fe_dashboard_seccion_titulo">Identificación y país</h6>
+                                    <div class="o_fe_dashboard_emisor_grid o_fe_dashboard_emisor_grid--identificacion">
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--corto">
+                                            <label class="form-label small mb-1" for="fe_emisor_pais">País</label>
+                                            <select id="fe_emisor_pais" class="form-select form-select-sm" t-on-change="(ev) => this.alCambiarEmisorPais(ev)">
+                                                <option value="">—</option>
+                                                <t t-foreach="this.state.panelConfig.lista_paises" t-as="pais" t-key="pais.id">
+                                                    <option t-att-value="pais.id" t-esc="pais.name"
+                                                            t-att-selected="this.state.panelConfig.country_id === pais.id"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--corto">
+                                            <label class="form-label small mb-1" for="fe_emisor_tipo_ced">Tipo de cédula</label>
+                                            <select id="fe_emisor_tipo_ced" class="form-select form-select-sm"
+                                                    t-att-value="this.state.panelConfig.l10n_cr_fe_cedula_tipo"
+                                                    t-on-change="(ev) => this.alCambiarEmisorCedulaTipo(ev)">
+                                                <t t-foreach="this.state.panelConfig.lista_tipo_identificacion_cr" t-as="tipo" t-key="tipo.codigo">
+                                                    <option t-att-value="tipo.codigo" t-esc="tipo.etiqueta"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--vat">
+                                            <label class="form-label small mb-1" for="fe_emisor_vat">NIF / cédula</label>
+                                            <input id="fe_emisor_vat" type="text" class="form-control form-control-sm"
+                                                   t-att-value="this.state.panelConfig.vat" t-on-input="(ev) => this.alCambiarEmisorVat(ev)"/>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--numero">
+                                            <label class="form-label small mb-1" for="fe_emisor_suc">Sucursal (3 dígitos)</label>
+                                            <select id="fe_emisor_suc" class="form-select form-select-sm"
+                                                    t-att-value="this.state.panelConfig.l10n_cr_fe_sucursal_id or ''"
+                                                    t-on-change="(ev) => this.alCambiarEmisorSucursalId(ev)">
+                                                <option value="">—</option>
+                                                <t t-foreach="this.state.panelConfig.lista_sucursales_fe or []" t-as="suc" t-key="suc.id">
+                                                    <option t-att-value="suc.id" t-esc="suc.display"
+                                                            t-att-selected="this.state.panelConfig.l10n_cr_fe_sucursal_id === suc.id"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--numero">
+                                            <label class="form-label small mb-1" for="fe_emisor_term">Caja (5 dígitos)</label>
+                                            <select id="fe_emisor_term" class="form-select form-select-sm"
+                                                    t-att-value="this.state.panelConfig.l10n_cr_fe_caja_id or ''"
+                                                    t-on-change="(ev) => this.alCambiarEmisorCajaId(ev)">
+                                                <option value="">—</option>
+                                                <t t-foreach="this.cajasEmisorFiltradas()" t-as="caja" t-key="caja.id">
+                                                    <option t-att-value="caja.id" t-esc="caja.display"
+                                                            t-att-selected="this.state.panelConfig.l10n_cr_fe_caja_id === caja.id"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--corto" t-if="this.state.esAdministrador">
+                                            <label class="form-label small mb-1" for="fe_emisor_situacion_global">
+                                                Situación global FE
+                                            </label>
+                                            <select id="fe_emisor_situacion_global" class="form-select form-select-sm"
+                                                    t-att-value="this.state.panelConfig.l10n_cr_fe_situacion_comprobante_global || ''"
+                                                    t-on-change="(ev) => this.alCambiarEmisorSituacionGlobal(ev)">
+                                                <option value="">Sin forzar (usar factura)</option>
+                                                <option value="1">1 - Normal</option>
+                                                <option value="2">2 - Contingencia (bloquea factura)</option>
+                                                <option value="3">3 - Sin internet (bloquea factura)</option>
+                                            </select>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--ciiu">
+                                            <label class="form-label small mb-1" t-esc="this.fePanelM2oStrings.ciiu"/>
+                                            <div class="o_fe_dashboard_m2o">
+                                                <Many2One t-props="this.propsEmisorCiiuMany2one"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_fe_dashboard_seccion_form">
+                                    <h6 class="o_fe_dashboard_seccion_titulo">Ubicación (catálogo Hacienda)</h6>
+                                    <div class="o_fe_dashboard_emisor_grid o_fe_dashboard_emisor_grid--ubicacion">
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--ubicacion">
+                                            <label class="form-label small mb-1" t-esc="this.fePanelM2oStrings.provincia"/>
+                                            <div class="o_fe_dashboard_m2o"><Many2One t-props="this.propsEmisorUbicacionProvinciaMany2one"/></div>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--ubicacion">
+                                            <label class="form-label small mb-1" t-esc="this.fePanelM2oStrings.canton"/>
+                                            <div class="o_fe_dashboard_m2o"><Many2One t-props="this.propsEmisorUbicacionCantonMany2one"/></div>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--ubicacion">
+                                            <label class="form-label small mb-1" t-esc="this.fePanelM2oStrings.distrito"/>
+                                            <div class="o_fe_dashboard_m2o"><Many2One t-props="this.propsEmisorUbicacionDistritoMany2one"/></div>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--ubicacion">
+                                            <label class="form-label small mb-1" t-esc="this.fePanelM2oStrings.barrio"/>
+                                            <div class="o_fe_dashboard_m2o"><Many2One t-props="this.propsEmisorUbicacionBarrioMany2one"/></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_fe_dashboard_seccion_form">
+                                    <h6 class="o_fe_dashboard_seccion_titulo">Conexión</h6>
+                                    <div class="o_fe_dashboard_emisor_grid o_fe_dashboard_emisor_grid--conexion o_fe_dashboard_emisor_grid--fila_compacta">
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--numero">
+                                            <label class="form-label small mb-1">Timeout (seg)</label>
+                                            <input type="number" min="1" class="form-control form-control-sm"
+                                                   t-att-value="this.state.panelConfig.l10n_cr_fe_timeout"
+                                                   t-on-change="(ev) => this.alCambiarEmisorTimeout(ev)"/>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--numero">
+                                            <label class="form-label small mb-1">Reintentos</label>
+                                            <input type="number" min="0" class="form-control form-control-sm"
+                                                   t-att-value="this.state.panelConfig.l10n_cr_fe_max_reintentos"
+                                                   t-on-change="(ev) => this.alCambiarEmisorReintentos(ev)"/>
+                                        </div>
+                                        <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--check">
+                                            <div class="form-check o_fe_dashboard_control_con_texto">
+                                                <input id="fe_emisor_xsd" class="form-check-input" type="checkbox"
+                                                       t-att-checked="this.state.panelConfig.l10n_cr_fe_validar_xml_xsd"
+                                                       t-on-change="(ev) => this.alCambiarEmisorValidarXsd(ev)"/>
+                                                <label class="form-check-label small" for="fe_emisor_xsd">Validar XML contra XSD v4.4</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <t t-if="this.state.esAdministrador">
+                                    <div class="o_fe_dashboard_seccion_form">
+                                        <h6 class="o_fe_dashboard_seccion_titulo">Certificado digital (.p12)</h6>
+                                        <div class="o_fe_dashboard_emisor_grid">
+                                            <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--ancho">
+                                                <label class="form-label small mb-1">Archivo .p12</label>
+                                                <input type="file" accept=".p12,.pfx" class="form-control form-control-sm"
+                                                       t-on-change="(ev) => this.alSeleccionarCertificadoP12(ev)"/>
+                                                <p class="form-text small mb-0" t-att-class="this.claseTextoArchivoP12EnServidor()"
+                                                   t-esc="this.etiquetaArchivoP12EnServidor()"/>
+                                            </div>
+                                            <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--medio">
+                                                <label class="form-label small mb-1">Nombre referencia</label>
+                                                <input type="text" class="form-control form-control-sm"
+                                                       t-att-value="this.state.panelConfig.l10n_cr_fe_certificado_fname"
+                                                       t-on-input="(ev) => this.alCambiarEmisorNombreCert(ev)"/>
+                                            </div>
+                                            <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--medio">
+                                                <label class="form-label small mb-1">PIN del certificado</label>
+                                                <input type="password" autocomplete="off" class="form-control form-control-sm"
+                                                       t-att-value="this.state.panelConfig.l10n_cr_fe_pin_certificado"
+                                                       t-on-input="(ev) => this.alCambiarEmisorPinCert(ev)"/>
+                                                <p class="form-text small mb-0"
+                                                   t-esc="this.state.panelConfig.hay_pin_certificado_guardada ? this.feCertPinUi.hintSaved : this.feCertPinUi.hintNoPin"/>
+                                            </div>
+                                            <div class="o_fe_dashboard_form_campo o_fe_dashboard_form_campo--check">
+                                                <div class="form-check o_fe_dashboard_control_con_texto">
+                                                    <input id="fe_emisor_limpiar_cert" class="form-check-input" type="checkbox"
+                                                           t-att-checked="this.state.panelConfig.l10n_cr_fe_certificado_limpiar"
+                                                           t-on-change="(ev) => this.alCambiarEmisorLimpiarCert(ev)"/>
+                                                    <label class="form-check-label small" for="fe_emisor_limpiar_cert">Quitar certificado al guardar</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <t t-if="this.state.ultimaInspeccionCertificadoDatos">
+                                            <div t-attf-class="alert py-2 small mb-0 mt-2 {this.state.ultimaInspeccionCertificadoDatos.ok ? 'alert-success' : 'alert-danger'}"
+                                                 t-esc="this.state.ultimaInspeccionCertificadoDatos.mensaje or this.state.ultimaInspeccionCertificadoDatos.asunto"/>
+                                        </t>
+                                    </div>
+                                </t>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ═══════════════════════════════ PESTAÑA: RECEPTION ══ -->
+                <div t-if="this.state.recepcionInstalado and this.state.puedeConfiguracionFe" t-att-class="this.esPestanaActiva('recepcion_auto') ? '' : 'd-none'">
+                    <div class="card border-0 shadow-sm o_fe_dashboard_tarjeta_panel_config">
+                                <div class="card-header border-bottom py-3 o_fe_dashboard_cabecera_con_acciones">
+                                    <div class="o_fe_dashboard_cabecera_titulo_fila">
+                                        <h5 class="mb-0"><i class="fa fa-inbox me-2"/>Reception</h5>
+                                        <div class="o_fe_dashboard_cabecera_acciones"
+                                             t-if="this.esPestanaReceptionActiva('automatica') and this.state.panelRecepcionCargado">
+                                            <button type="button" class="btn btn-primary btn-sm"
+                                                    t-on-click="() => this.guardarPanelRecepcion()"
+                                                    t-att-disabled="this.state.panelRecepcionGuardando">
+                                                <t t-if="this.state.panelRecepcionGuardando">Guardando…</t>
+                                                <t t-else="">Guardar recepción</t>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <p class="small mb-0 mt-2 o_fe_dashboard_cabecera_subtitulo">
+                                        Operación de comprobantes recibidos y reglas de respuesta automática por compañía.
+                                    </p>
+                                </div>
+                                <div class="card-body">
+                                    <nav class="o_fe_tabs_bar mb-3" role="tablist" aria-label="Subsecciones de recepción">
+                                        <button type="button" role="tab" class="o_fe_tab_btn"
+                                                t-att-class="this.esPestanaReceptionActiva('grid') ? 'o_fe_tab_btn--activa' : ''"
+                                                t-on-click="() => this.activarPestanaReception('grid')">
+                                            <i class="fa fa-list me-1"/>Grid
+                                        </button>
+                                        <button type="button" role="tab" class="o_fe_tab_btn"
+                                                t-att-class="this.esPestanaReceptionActiva('automatica') ? 'o_fe_tab_btn--activa' : ''"
+                                                t-on-click="() => this.activarPestanaReception('automatica')">
+                                            <i class="fa fa-cogs me-1"/>Automática
+                                        </button>
+                                    </nav>
+
+                                    <div t-att-class="this.esPestanaReceptionActiva('grid') ? '' : 'd-none'">
+                                        <div class="row g-3">
+                                            <div class="col-12 col-md-6 col-xl-4">
+                                                <div class="card border-0 shadow-sm o_fe_tarjeta_acceso">
+                                                    <div class="card-body d-flex flex-column py-2">
+                                                        <h6 class="card-title mb-2"><i class="fa fa-inbox me-1"/>Comprobantes recibidos</h6>
+                                                        <p class="text-muted small mb-2">Abrir el grid de recepción y respuesta a Hacienda.</p>
+                                                        <button type="button" class="btn btn-primary btn-sm align-self-start" t-on-click="() => this.abrirRecepcion()">
+                                                            Abrir grid
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-6 col-xl-4">
+                                                <div class="card border-0 shadow-sm o_fe_tarjeta_acceso">
+                                                    <div class="card-body d-flex flex-column py-2">
+                                                        <h6 class="card-title mb-2"><i class="fa fa-upload me-1"/>Subir XML</h6>
+                                                        <p class="text-muted small mb-2">Carga manual de comprobantes XML de proveedor.</p>
+                                                        <button type="button" class="btn btn-primary btn-sm align-self-start" t-on-click="() => this.abrirSubirXml()">
+                                                            Abrir asistente
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div t-att-class="this.esPestanaReceptionActiva('automatica') ? '' : 'd-none'">
+                                        <t t-if="!this.state.panelRecepcionCargado">
+                                            <div class="d-flex align-items-center gap-2 text-muted">
+                                                <div class="spinner-border spinner-border-sm" role="status">
+                                                    <span class="visually-hidden">Cargando…</span>
+                                                </div>
+                                                <span>Cargando ajustes de recepción…</span>
+                                            </div>
+                                        </t>
+                                        <t t-else="">
+                                            <div class="mb-3">
+                                                <div class="form-check form-switch o_fe_dashboard_control_con_texto">
+                                                    <input id="fe_recep_auto_enabled" class="form-check-input" type="checkbox"
+                                                           t-att-checked="this.state.panelRecepcion.l10n_ae360_fe_reception_auto_enabled"
+                                                           t-on-change="(ev) => this.alCambiarRecepcionAutoHabilitado(ev)"/>
+                                                    <label class="form-check-label" for="fe_recep_auto_enabled">
+                                                        Respuesta automática de recepción
+                                                    </label>
+                                                </div>
+                                                <div class="form-text">
+                                                    Permite aceptar o rechazar comprobantes recibidos según reglas por compañía y proveedor.
+                                                </div>
+                                            </div>
+                                            <div class="row g-3" t-att-class="this.state.panelRecepcion.l10n_ae360_fe_reception_auto_enabled ? '' : 'opacity-50'">
+                                                <div class="col-12 col-md-6 col-xl-5">
+                                                    <label class="form-label small mb-1" for="fe_recep_politica">Política por defecto</label>
+                                                    <select id="fe_recep_politica" class="form-select form-select-sm o_fe_dashboard_select_ambiente"
+                                                            t-att-value="this.state.panelRecepcion.l10n_ae360_fe_reception_auto_default_policy"
+                                                            t-on-change="(ev) => this.alCambiarRecepcionPolitica(ev)"
+                                                            t-att-disabled="!this.state.panelRecepcion.l10n_ae360_fe_reception_auto_enabled">
+                                                        <option value="manual">Manual</option>
+                                                        <option value="accept">Aceptar</option>
+                                                        <option value="accept_partial">Aceptar parcialmente</option>
+                                                        <option value="reject">Rechazar</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-12 col-md-6 col-xl-4">
+                                                    <label class="form-label small mb-1" for="fe_recep_monto">Monto máximo CRC</label>
+                                                    <input id="fe_recep_monto" type="number" step="0.01" min="0" class="form-control form-control-sm"
+                                                           t-att-value="this.state.panelRecepcion.l10n_ae360_fe_reception_auto_max_amount_crc"
+                                                           t-on-change="(ev) => this.alCambiarRecepcionMontoMax(ev)"
+                                                           t-att-disabled="!this.state.panelRecepcion.l10n_ae360_fe_reception_auto_enabled"/>
+                                                    <div class="form-text">0 = sin tope por monto.</div>
+                                                </div>
+                                                <div class="col-12 col-xl-3 d-flex align-items-end">
+                                                    <div class="form-check o_fe_dashboard_control_con_texto">
+                                                        <input id="fe_recep_solo_mapeados" class="form-check-input" type="checkbox"
+                                                               t-att-checked="this.state.panelRecepcion.l10n_ae360_fe_reception_auto_only_mapped_partner"
+                                                               t-on-change="(ev) => this.alCambiarRecepcionSoloMapeados(ev)"
+                                                               t-att-disabled="!this.state.panelRecepcion.l10n_ae360_fe_reception_auto_enabled"/>
+                                                        <label class="form-check-label" for="fe_recep_solo_mapeados">
+                                                            Solo proveedores mapeados
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row g-3 mt-2 pt-3 border-top" t-if="this.state.panelRecepcion.l10n_cr_fe_habilitado and this.state.panelRecepcion.l10n_ae360_fe_reception_auto_enabled">
+                                                <div class="col-12">
+                                                    <h6 class="text-muted small text-uppercase mb-1">Motivos automáticos</h6>
+                                                    <p class="small text-muted mb-0">Se usan por defecto cuando el proveedor no tenga un motivo específico.</p>
+                                                </div>
+                                                <div class="col-12 col-lg-4">
+                                                    <label class="form-label small" for="fe_recep_motivo_acept">Motivo aceptación</label>
+                                                    <input id="fe_recep_motivo_acept" type="text" class="form-control form-control-sm o_fe_dashboard_input_url"
+                                                           t-att-value="this.state.panelRecepcion.l10n_ae360_fe_reception_auto_reason_accept"
+                                                           t-on-input="(ev) => this.alCambiarRecepcionMotivoAceptacion(ev)"/>
+                                                </div>
+                                                <div class="col-12 col-lg-4">
+                                                    <label class="form-label small" for="fe_recep_motivo_parcial">Motivo aceptación parcial</label>
+                                                    <input id="fe_recep_motivo_parcial" type="text" class="form-control form-control-sm o_fe_dashboard_input_url"
+                                                           t-att-value="this.state.panelRecepcion.l10n_ae360_fe_reception_auto_reason_partial"
+                                                           t-on-input="(ev) => this.alCambiarRecepcionMotivoParcial(ev)"/>
+                                                </div>
+                                                <div class="col-12 col-lg-4">
+                                                    <label class="form-label small" for="fe_recep_motivo_rechazo">Motivo rechazo</label>
+                                                    <input id="fe_recep_motivo_rechazo" type="text" class="form-control form-control-sm o_fe_dashboard_input_url"
+                                                           t-att-value="this.state.panelRecepcion.l10n_ae360_fe_reception_auto_reason_reject"
+                                                           t-on-input="(ev) => this.alCambiarRecepcionMotivoRechazo(ev)"/>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════ PESTAÑA: REGISTRO ENVÍOS ══ -->
+                <div t-att-class="this.esPestanaActiva('registro_envios') ? 'o_fe_registro_envios_panel' : 'd-none o_fe_registro_envios_panel'">
+                    <div class="card border-0 shadow-sm o_fe_dashboard_tarjeta_tabla o_fe_registro_envios_card">
+                        <div class="card-header border-bottom o_fe_dashboard_card_cabecera">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <small class="text-muted" t-if="this.state.ultimosEnviadosNota" t-esc="this.state.ultimosEnviadosNota"/>
+                            </div>
+                        </div>
+                        <div class="card-body p-0 o_fe_registro_envios_cuerpo">
+                            <t t-call="ae360_fe.FEDashboardBarraFiltros" t-call-context="this">
+                                <t t-set="tablaFiltro" t-value="'enviados'"/>
+                                <t t-set="totalRegistrosTabla" t-value="this.state.ultimosEnviados.length"/>
+                            </t>
+                            <div class="table-responsive o_fe_registro_envios_tabla_wrap">
+                            <table class="table table-hover table-sm mb-0 o_fe_dashboard_tabla_comprobantes o_fe_dashboard_tabla_envios">
+                                <thead class="o_fe_dashboard_thead">
+                                    <tr>
+                                        <t t-foreach="this.columnasFiltroEnviados()" t-as="col" t-key="`th-${col.campo}`">
+                                            <th t-att-class="col.clase || ''">
+                                                <t t-if="this.columnaEnviadosEsOrdenable(col)">
+                                                    <button type="button"
+                                                            class="o_fe_th_orden"
+                                                            t-att-title="`Ordenar por ${col.titulo}`"
+                                                            t-on-click="() => this.ordenarEnviadosPor(col.campo)">
+                                                        <span t-esc="col.titulo"/>
+                                                        <span class="o_fe_th_flechas" aria-hidden="true">
+                                                            <i t-att-class="this.claseFlechaOrdenEnviados(col.campo, 'asc')"/>
+                                                            <i t-att-class="this.claseFlechaOrdenEnviados(col.campo, 'desc')"/>
+                                                        </span>
+                                                    </button>
+                                                </t>
+                                                <t t-if="!this.columnaEnviadosEsOrdenable(col)">
+                                                    <span t-esc="col.titulo"/>
+                                                </t>
+                                            </th>
+                                        </t>
+                                    </tr>
+                                    <tr class="o_fe_filter_row">
+                                        <t t-foreach="this.columnasFiltroEnviados()" t-as="col" t-key="col.campo">
+                                            <th t-att-class="col.clase || ''">
+                                                <t t-if="col.tipo === 'text'">
+                                                    <div class="o_fe_filtro_columna_grupo">
+                                                        <select class="form-select form-select-sm o_fe_filtro_operador"
+                                                                t-att-aria-label="`Operador ${col.titulo}`"
+                                                                t-att-title="this.etiquetaOperadorFiltroColumna(col.campo)"
+                                                                t-att-value="this.operadorFiltroColumnaEnviados(col.campo)"
+                                                                t-on-change="(ev) => this.alCambiarOperadorFiltroColumnaEnviados(col.campo, ev)">
+                                                            <t t-foreach="this.operadoresFiltroColumna(col)" t-as="op" t-key="op.valor">
+                                                                <option t-att-value="op.valor" t-att-title="op.etiqueta" t-esc="op.corto"/>
+                                                            </t>
+                                                        </select>
+                                                        <input type="search"
+                                                               class="form-control form-control-sm o_fe_filtro_columna"
+                                                               t-att-placeholder="col.placeholder"
+                                                               t-att-aria-label="col.placeholder"
+                                                               t-att-value="this.filtroColumnaEnviados(col.campo)"
+                                                               t-on-input="(ev) => this.alCambiarFiltroColumnaEnviados(col.campo, ev)"/>
+                                                    </div>
+                                                </t>
+                                                <t t-if="col.tipo === 'bool'">
+                                                    <select class="form-select form-select-sm o_fe_filtro_columna"
+                                                            t-att-aria-label="col.placeholder"
+                                                            t-att-value="this.filtroColumnaEnviados(col.campo)"
+                                                            t-on-change="(ev) => this.alCambiarFiltroColumnaEnviados(col.campo, ev)">
+                                                        <option value="">Todos</option>
+                                                        <option value="si">Sí</option>
+                                                        <option value="no">No</option>
+                                                    </select>
+                                                </t>
+                                            </th>
+                                        </t>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="this.ultimosEnviadosFiltrados().length === 0">
+                                        <tr>
+                                            <td colspan="24" class="text-center text-muted py-4"
+                                                t-esc="this.mensajeVacioTablaFiltrada('enviados', this.state.ultimosEnviados.length, 'No hay comprobantes enviados para mostrar.')"/>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="this.ultimosEnviadosFiltrados()" t-as="move" t-key="`env-${move.id}`">
+                                        <tr>
+                                            <td>
+                                                <span class="fw-medium">
+                                                    <t t-esc="move.partner_id ? move.partner_id[1] : 'Sin receptor'"/>
+                                                </span>
+                                            </td>
+                                            <td class="text-muted small">
+                                                <t t-esc="this.formatFechaDocumento(move.invoice_date)"/>
+                                            </td>
+                                            <td class="text-muted small">
+                                                <t t-esc="this.formatFechaHora(move.l10n_cr_fe_fecha_envio)"/>
+                                            </td>
+                                            <td class="small">
+                                                <span class="o_fe_celda_factura" t-esc="move.name or '—'"/>
+                                            </td>
+                                            <td class="small font-monospace">
+                                                <span class="o_fe_celda_consecutivo" t-esc="move.l10n_cr_fe_consecutivo or '—'"/>
+                                            </td>
+                                            <td>
+                                                <span class="badge text-bg-light o_fe_celda_tipo"
+                                                      t-att-title="this.etiquetaTipoComprobanteEnviado(move)"
+                                                      t-esc="this.etiquetaTipoComprobanteEnviado(move)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalservgravados || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalservexentos || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalmercanciasgravadas || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalmercanciasexentas || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalgravado || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalexento || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalventa || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totaldescuentos || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalventaneta || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalimpuesto || 0)"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMontoSinMoneda(move.resumen_totalcomprobante || move.amount_total || 0)"/>
+                                            </td>
+                                            <td>
+                                                <span t-att-class="this.estadoClass(move.l10n_cr_fe_estado)"
+                                                      t-esc="this.estadoLabel(move.l10n_cr_fe_estado)"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <i t-att-class="move.contiene_error ? 'fa fa-times text-danger' : 'fa fa-check text-success'"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <i t-att-class="move.error_hacienda ? 'fa fa-times text-danger' : 'fa fa-check text-success'"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <i t-att-class="move.error_sistema ? 'fa fa-times text-danger' : 'fa fa-check text-success'"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <i t-att-class="move.enviado_ok ? 'fa fa-check text-success' : 'fa fa-times text-danger'"/>
+                                            </td>
+                                            <td class="small o_fe_celda_respuesta_hacienda">
+                                                <t t-set="respuestaPreview" t-value="respuestaHaciendaPreview(move)"/>
+                                                <t t-set="respuestaLineas" t-value="respuestaHaciendaLineas(move)"/>
+                                                <div class="o_fe_respuesta_hacienda_cell" t-att-title="respuestaPreview">
+                                                    <span class="o_fe_respuesta_hacienda_preview" t-esc="respuestaPreview"/>
+                                                    <div class="o_fe_respuesta_hacienda_hover" t-if="respuestaLineas.length">
+                                                        <div class="o_fe_respuesta_hacienda_hover_titulo">Resumen respuesta Hacienda</div>
+                                                        <ul class="o_fe_respuesta_hacienda_hover_lista mb-0">
+                                                            <t t-foreach="respuestaLineas" t-as="linea" t-key="`resp-${move.id}-${linea_index}`">
+                                                                <li t-esc="linea"/>
+                                                            </t>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <button type="button" class="btn btn-outline-info btn-sm"
+                                                        title="Ver PDF, XML envío y respuesta Hacienda"
+                                                        t-on-click="() => this.abrirModalDocumentosEnviados(move.id, move.l10n_cr_fe_consecutivo or move.name, move.tiene_xml_respuesta ? 'respuesta_hacienda' : 'pdf')">
+                                                    <i class="fa fa-folder-open"/> Ver comprobante
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot class="o_fe_dashboard_tfoot_envios">
+                                    <t t-set="resumenEnvios" t-value="this.resumenEnviadosFiltrados()"/>
+                                    <tr>
+                                        <td colspan="6" class="fw-semibold">
+                                            Totales (<t t-esc="resumenEnvios.documentos"/> documentos)
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_serv_gravados || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_serv_exentos || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_merc_gravadas || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_merc_exentas || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_gravado || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_exento || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_venta || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_descuentos || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_venta_neta || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_impuesto || 0)"/>
+                                        </td>
+                                        <td class="text-end fw-semibold">
+                                            <t t-esc="this.formatMontoSinMoneda(resumenEnvios.total_comprobante || 0)"/>
+                                        </td>
+                                            <td colspan="7" class="text-muted small"/>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════ PESTAÑA: REGISTRO RECEPCIONES ══ -->
+                <div t-att-class="this.esPestanaActiva('registro_recepciones') ? '' : 'd-none'">
+                    <div class="card border-0 shadow-sm o_fe_dashboard_tarjeta_tabla">
+                        <div class="card-header border-bottom o_fe_dashboard_card_cabecera">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <h6 class="mb-0 o_fe_dashboard_tabla_titulo">Registro de recepciones FE (aceptaciones/rechazos)</h6>
+                                <button type="button" class="btn btn-link btn-sm p-0 o_fe_dashboard_tabla_ver_todos" t-on-click="() => this.abrirRecepcion()">
+                                    Ver panel recepción →
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <t t-call="ae360_fe.FEDashboardBarraFiltros" t-call-context="this">
+                                <t t-set="tablaFiltro" t-value="'recibidos'"/>
+                                <t t-set="totalRegistrosTabla" t-value="this.state.ultimosRecibidos.length"/>
+                            </t>
+                            <table class="table table-hover table-sm mb-0 o_fe_dashboard_tabla_comprobantes">
+                                <thead class="o_fe_dashboard_thead">
+                                    <tr>
+                                        <th>Proveedor</th>
+                                        <th>Canal</th>
+                                        <th>Tipo</th>
+                                        <th class="text-end">Monto</th>
+                                        <th>Estado</th>
+                                        <th>Recepción</th>
+                                        <th>Respuesta</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="this.ultimosRecibidosFiltrados().length === 0">
+                                        <tr>
+                                            <td colspan="7" class="text-center text-muted py-4"
+                                                t-esc="this.mensajeVacioTablaFiltrada('recibidos', this.state.ultimosRecibidos.length, 'No hay comprobantes recibidos para mostrar.')"/>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="this.ultimosRecibidosFiltrados()" t-as="move" t-key="`rec-${move.id}`">
+                                        <tr>
+                                            <td>
+                                                <span class="fw-medium">
+                                                    <t t-esc="move.partner_id ? move.partner_id[1] : 'Sin proveedor'"/>
+                                                </span>
+                                                <br/>
+                                                <small class="text-muted" t-esc="move.clave || move.name"/>
+                                            </td>
+                                            <td>
+                                                <span class="badge text-bg-light" t-esc="move.canal_origen || '-'"/>
+                                            </td>
+                                            <td>
+                                                <span class="badge text-bg-light" t-esc="move.tipo_comprobante || '-'"/>
+                                            </td>
+                                            <td class="text-end fw-medium">
+                                                <t t-esc="this.formatMonto(move.amount_total, [false, move.currency_code || 'CRC'])"/>
+                                            </td>
+                                            <td>
+                                                <span t-att-class="this.estadoClass(move.estado || 'na')"
+                                                      t-esc="this.estadoLabel(move.estado || 'na')"/>
+                                            </td>
+                                            <td class="text-muted small">
+                                                <t t-esc="this.formatFecha(move.fecha_recepcion)"/>
+                                            </td>
+                                            <td class="text-muted small">
+                                                <t t-esc="move.mensaje_respuesta || this.formatFecha(move.fecha_respuesta)"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ═══════════════════════════════ PESTAÑA: CATÁLOGOS ══ -->
+                <div t-if="this.state.puedeConfiguracionFe" t-att-class="this.esPestanaActiva('catalogos') ? 'o_fe_catalogos_tab' : 'd-none'">
+                    <h6 class="o_fe_seccion_titulo mb-3" t-esc="this.ui.catalogosMantenimiento"/>
+                    <div class="row g-3 mb-4 align-items-start">
+
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="CABYS oficial (BCCR / Hacienda).">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-tags me-1"/>Catálogo CABYS
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('cabys')">
+                                            Abrir
+                                        </button>
+                                        <button t-if="this.state.puedeSincronizarFuentesExternas" type="button"
+                                                class="btn btn-outline-secondary btn-sm"
+                                                t-on-click="() => this.sincronizarCatalogoCabysDesdeDashboard()"
+                                                t-att-disabled="this.state.sincronizacionCabysEnCurso or this.state.sincronizacionUbicacionesEnCurso or this.state.sincronizacionCiiuEnCurso or this.state.sincronizacionXsdHaciendaEnCurso or this.state.sincronizacionFormaFarmaEnCurso">
+                                            <i class="fa fa-download me-1"/>Sincronizar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Catálogo formas farmacéuticas FE.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-medkit me-1"/>Formas farmacéuticas
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('forma_farmaceutica')">
+                                            Abrir
+                                        </button>
+                                        <button t-if="this.state.puedeSincronizarFuentesExternas" type="button"
+                                                class="btn btn-outline-secondary btn-sm"
+                                                t-on-click="() => this.sincronizarFormasFarmaceuticasDesdeDashboard()"
+                                                t-att-disabled="this.state.sincronizacionCabysEnCurso or this.state.sincronizacionUbicacionesEnCurso or this.state.sincronizacionCiiuEnCurso or this.state.sincronizacionXsdHaciendaEnCurso or this.state.sincronizacionFormaFarmaEnCurso">
+                                            <i class="fa fa-download me-1"/>Sincronizar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Unidades Nota 15.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-balance-scale me-1"/>Unidades medida FE
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('unidad_medida_fe')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Tipo código comercial Nota 12.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-barcode me-1"/>Códigos comerciales
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('tipo_codigo_comercial_fe')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Tipos de transacción Nota 22.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-exchange me-1"/>Tipos transacción
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('tipo_transaccion_fe')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Tipo documento otros cargos Nota 16.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-file-text-o me-1"/>Otros cargos
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('tipo_documento_otros_cargos_fe')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Códigos Hacienda.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-list me-1"/>Códigos catálogo FE
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('catalogo_codigo_fe')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Familias de catálogo FE.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-sitemap me-1"/>Familias catálogo
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('catalogo_familia_fe')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Correspondencia CIIU ATV.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-industry me-1"/>CIIU correspondencia
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('ciiu')">
+                                            Abrir
+                                        </button>
+                                        <button t-if="this.state.puedeSincronizarFuentesExternas" type="button"
+                                                class="btn btn-outline-secondary btn-sm"
+                                                t-on-click="() => this.sincronizarCorrespondenciaCiiuDesdeDashboard()"
+                                                t-att-disabled="this.state.sincronizacionCabysEnCurso or this.state.sincronizacionUbicacionesEnCurso or this.state.sincronizacionCiiuEnCurso or this.state.sincronizacionXsdHaciendaEnCurso or this.state.sincronizacionFormaFarmaEnCurso">
+                                            <i class="fa fa-download me-1"/>Sincronizar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Provincias territoriales.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-map-marker me-1"/>Provincias CR
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('provincia')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Cantones.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-map me-1"/>Cantones CR
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('canton')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Distritos.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-map-o me-1"/>Distritos CR
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('distrito')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Barrios.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-map-pin me-1"/>Barrios CR
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('barrio')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Impuestos de venta/compra.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-percent me-1"/>Impuestos
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('impuesto')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Plantillas de producto.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-cube me-1"/>Productos
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('producto')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso" title="Partners / contactos.">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2 d-flex align-items-center gap-2">
+                                        <span class="d-flex align-items-center flex-grow-1 min-w-0 text-truncate">
+                                            <i class="fa fa-address-book me-1"/>Contactos
+                                        </span>
+                                    </h6>
+                                    <div class="d-flex flex-wrap gap-2 align-self-start">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.abrirVentanaCatalogoFe('contacto')">
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-3">
+                            <div class="card border-0 shadow-sm o_fe_tarjeta_acceso">
+                                <div class="card-body d-flex flex-column py-2">
+                                    <h6 class="card-title mb-2"><i class="fa fa-wrench me-1"/>Reparar vistas CABYS</h6>
+                                    <button type="button" class="btn btn-primary btn-sm align-self-start"
+                                            t-on-click="() => this.abrirRepararVistasCabys()">Ejecutar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                    </div><!-- /.o_fe_dashboard_pestanas_cuerpo -->
+
+                <!-- Modal: resultado prueba conexión -->
+                <t t-if="this.state.modalPruebaConexionVisible and this.state.pruebaHaciendaResultado">
+                    <t t-set="prueba" t-value="this.state.pruebaHaciendaResultado"/>
+                    <div class="modal fade show d-block o_fe_prueba_conexion_modal" tabindex="-1" role="dialog"
+                         aria-modal="true" aria-labelledby="fe_prueba_conexion_modal_title">
+                        <div class="modal-backdrop fade show" t-on-click="() => this.cerrarModalPruebaConexion()"/>
+                        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="fe_prueba_conexion_modal_title"
+                                        t-esc="this.tituloModalPruebaConexionHacienda()"/>
+                                    <button type="button" class="btn-close" t-att-aria-label="this.etiquetaModalCerrar()"
+                                            t-on-click="() => this.cerrarModalPruebaConexion()"/>
+                                </div>
+                                <div class="modal-body o_fe_prueba_conexion_cuerpo">
+                                    <div t-att-class="'alert mb-3 ' + this.claseAlertaPruebaConexion(prueba)" role="status">
+                                        <p class="mb-0 fw-semibold" t-esc="this.resumenTextoPruebaHacienda(prueba)"/>
+                                        <p class="mb-0 mt-2 small" t-if="this.hintTextoPruebaHacienda(prueba)"
+                                           t-esc="this.hintTextoPruebaHacienda(prueba)"/>
+                                    </div>
+                                    <dl class="row g-2 mb-3 o_fe_prueba_conexion_resumen small">
+                                        <dt class="col-sm-4 col-md-3 mb-0" t-esc="this.etiquetaModalPruebaAmbiente()"/>
+                                        <dd class="col-sm-8 col-md-9 mb-0" t-esc="this.etiquetaAmbienteHacienda(prueba.ambiente)"/>
+                                        <dt class="col-sm-4 col-md-3 mb-0" t-esc="this.etiquetaModalPruebaTokenOAuth()"/>
+                                        <dd class="col-sm-8 col-md-9 mb-0" t-esc="this.etiquetaSiNo(prueba.oauth_token_ok)"/>
+                                        <t t-if="prueba.bloqueo_red">
+                                            <dt class="col-sm-4 col-md-3 mb-0" t-esc="this.etiquetaModalPruebaBloqueoWaf()"/>
+                                            <dd class="col-sm-8 col-md-9 mb-0 text-warning" t-esc="this.etiquetaModalPruebaBloqueoWafSospechado()"/>
+                                        </t>
+                                    </dl>
+                                    <h6 class="small text-uppercase text-muted mb-2" t-esc="this.etiquetaModalPasosPrueba()"/>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-bordered align-middle mb-0 o_fe_prueba_conexion_tabla">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" class="text-center" style="width:2.5rem">#</th>
+                                                    <th scope="col" t-esc="this.etiquetaModalColumnaPaso()"/>
+                                                    <th scope="col" class="text-center" style="width:4.5rem">HTTP</th>
+                                                    <th scope="col" class="text-center" style="width:5.5rem" t-esc="this.etiquetaModalColumnaEstado()"/>
+                                                    <th scope="col" t-esc="this.etiquetaModalColumnaDetalle()"/>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="prueba.pasos || []" t-as="paso" t-key="paso_index">
+                                                    <tr>
+                                                        <td class="text-center text-muted" t-esc="paso_index + 1"/>
+                                                        <td t-esc="this.tituloPasoPruebaHacienda(paso.key)"/>
+                                                        <td class="text-center font-monospace" t-esc="paso.http ?? '—'"/>
+                                                        <td class="text-center">
+                                                            <span class="badge" t-att-class="this.claseBadgeEstadoPasoPrueba(paso.exito)"
+                                                                  t-esc="this.etiquetaEstadoPasoPrueba(paso.exito)"/>
+                                                        </td>
+                                                        <td class="small">
+                                                            <span t-esc="this.detallePasoPruebaHacienda(paso)"/>
+                                                            <t t-if="paso.bloqueo_red">
+                                                                <span class="d-block text-warning mt-1" t-esc="this.textoModalBloqueoRedHtml()"/>
+                                                            </t>
+                                                            <t t-if="paso.html_waf">
+                                                                <button type="button" class="btn btn-link btn-sm p-0 mt-1"
+                                                                        t-on-click="() => this.abrirModalHtmlWafDesdePaso(paso)"
+                                                                        t-esc="this.etiquetaModalVerHtmlWaf()"/>
+                                                            </t>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button t-if="this.state.pruebaHaciendaWafHtml.length" type="button"
+                                            class="btn btn-outline-warning btn-sm"
+                                            t-on-click="() => this.abrirModalHtmlWafPrueba(0)"
+                                            t-esc="this.etiquetaModalVerHtmlWaf()"/>
+                                    <button type="button" class="btn btn-secondary btn-sm"
+                                            t-on-click="() => this.cerrarModalPruebaConexion()"
+                                            t-esc="this.etiquetaModalCerrar()"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Modal: agregar sucursal o caja FE -->
+                <t t-if="this.state.modalConsecutivo.visible">
+                    <div class="modal fade show d-block o_fe_consecutivo_modal" tabindex="-1" role="dialog"
+                         aria-modal="true" aria-labelledby="fe_consecutivo_modal_title">
+                        <div class="modal-backdrop fade show" t-on-click="() => this.cerrarModalConsecutivo()"/>
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="fe_consecutivo_modal_title">
+                                        <t t-if="this.state.modalConsecutivo.tipo === 'sucursal' and this.state.modalConsecutivo.modo === 'editar'">
+                                            Editar sucursal
+                                        </t>
+                                        <t t-elif="this.state.modalConsecutivo.tipo === 'sucursal'">
+                                            Agregar sucursal
+                                        </t>
+                                        <t t-elif="this.state.modalConsecutivo.modo === 'editar'">
+                                            Editar caja
+                                        </t>
+                                        <t t-else="">
+                                            Agregar caja
+                                        </t>
+                                    </h5>
+                                    <button type="button" class="btn-close" aria-label="Cerrar"
+                                            t-on-click="() => this.cerrarModalConsecutivo()"/>
+                                </div>
+                                <div class="modal-body">
+                                    <div t-if="this.state.modalConsecutivo.tipo === 'caja' and this.state.modalConsecutivo.modo === 'crear'" class="mb-3">
+                                        <label class="form-label small" for="fe_modal_caja_suc">Sucursal</label>
+                                        <select id="fe_modal_caja_suc" class="form-select form-select-sm"
+                                                t-att-value="this.state.modalConsecutivo.sucursal_id or ''"
+                                                t-on-change="(ev) => this.alCambiarModalConsecutivoSucursal(ev)">
+                                            <option value="">—</option>
+                                            <t t-foreach="this.state.consecutivosSucursales" t-as="suc" t-key="suc.id">
+                                                <option t-att-value="suc.id" t-esc="suc.display"
+                                                        t-att-selected="this.state.modalConsecutivo.sucursal_id === suc.id"/>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small" for="fe_modal_cons_nombre">Nombre</label>
+                                        <input id="fe_modal_cons_nombre" type="text" class="form-control form-control-sm"
+                                               t-att-value="this.state.modalConsecutivo.nombre"
+                                               t-on-input="(ev) => this.alCambiarModalConsecutivoNombre(ev)"
+                                               placeholder="Ej. Principal / Caja 1"/>
+                                    </div>
+                                    <div class="mb-0">
+                                        <label class="form-label small" for="fe_modal_cons_numero">
+                                            <t t-if="this.state.modalConsecutivo.tipo === 'sucursal'">Número de sucursal</t>
+                                            <t t-else="">Número de caja</t>
+                                        </label>
+                                        <input id="fe_modal_cons_numero" type="number" min="1" class="form-control form-control-sm"
+                                               t-att-value="this.state.modalConsecutivo.numero"
+                                               t-on-change="(ev) => this.alCambiarModalConsecutivoNumero(ev)"/>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary btn-sm"
+                                            t-on-click="() => this.cerrarModalConsecutivo()">Cancelar</button>
+                                    <button type="button" class="btn btn-primary btn-sm"
+                                            t-att-disabled="this.state.modalConsecutivo.guardando"
+                                            t-on-click="() => this.confirmarModalConsecutivo()">
+                                        <t t-if="this.state.modalConsecutivo.guardando">Guardando…</t>
+                                        <t t-elif="this.state.modalConsecutivo.modo === 'editar'">Guardar</t>
+                                        <t t-else="">Crear</t>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Modal: HTML WAF -->
+                <t t-if="this.state.modalHtmlWafVisible and this.state.pruebaHaciendaWafHtml.length">
+                    <t t-set="pasoWaf" t-value="this.pasoHtmlWafActual()"/>
+                    <div class="modal fade show d-block o_fe_waf_html_modal" tabindex="-1" role="dialog" aria-modal="true">
+                        <div class="modal-backdrop fade show" t-on-click="() => this.cerrarModalHtmlWafPrueba()"/>
+                        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">HTML WAF — prueba de conexión</h5>
+                                    <button type="button" class="btn-close" aria-label="Cerrar"
+                                            t-on-click="() => this.cerrarModalHtmlWafPrueba()"/>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                                        <label class="small mb-0">Paso</label>
+                                        <select class="form-select form-select-sm" style="max-width:28rem;"
+                                                t-att-value="this.state.pruebaHaciendaWafIndice"
+                                                t-on-change="(ev) => this.alCambiarPasoHtmlWaf(ev)">
+                                            <t t-foreach="this.state.pruebaHaciendaWafHtml" t-as="pw" t-key="pw_index">
+                                                <option t-att-value="pw_index"
+                                                        t-esc="this.etiquetaOpcionPasoWaf(pw, pw_index)"/>
+                                            </t>
+                                        </select>
+                                        <div class="btn-group btn-group-sm">
+                                            <button type="button" class="btn btn-outline-secondary"
+                                                    t-att-class="this.state.pruebaHaciendaVistaHtmlModo === 'preview' ? 'active' : ''"
+                                                    t-on-click="() => this.alternarVistaHtmlWaf('preview')">Vista previa</button>
+                                            <button type="button" class="btn btn-outline-secondary"
+                                                    t-att-class="this.state.pruebaHaciendaVistaHtmlModo === 'source' ? 'active' : ''"
+                                                    t-on-click="() => this.alternarVistaHtmlWaf('source')">Fuente</button>
+                                        </div>
+                                    </div>
+                                    <t t-if="this.state.pruebaHaciendaVistaHtmlModo === 'source'">
+                                        <pre class="o_fe_waf_html_pre border rounded p-2" t-esc="pasoWaf and pasoWaf.html"/>
+                                    </t>
+                                    <t t-else="">
+                                        <iframe class="o_fe_waf_html_iframe w-100 border rounded"
+                                                t-att-srcdoc="pasoWaf and pasoWaf.html"
+                                                sandbox=""/>
+                                    </t>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary btn-sm"
+                                            t-on-click="() => this.cerrarModalHtmlWafPrueba()">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Modal: emisión FE paso a paso -->
+                <t t-if="this.state.modalEmision.abierto">
+                    <div class="modal fade show d-block o_fe_emision_modal" tabindex="-1" role="dialog" aria-modal="true">
+                        <div class="modal-backdrop fade show" t-on-click="() => this.cerrarModalEmision()"/>
+                        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">
+                                        Emisión FE — <t t-esc="this.state.modalEmision.moveName"/>
+                                    </h5>
+                                    <button type="button" class="btn-close" aria-label="Cerrar"
+                                            t-att-disabled="this.state.modalEmision.cargando"
+                                            t-on-click="() => this.cerrarModalEmision()"/>
+                                </div>
+                                <div class="modal-body">
+                                    <t t-if="this.state.modalEmision.cargando and !this.state.modalEmision.terminado">
+                                        <div class="d-flex align-items-center gap-2 mb-3 text-muted">
+                                            <span class="spinner-border spinner-border-sm" role="status"/>
+                                            <span>Procesando en el servidor…</span>
+                                        </div>
+                                    </t>
+                                    <ul class="nav nav-tabs mb-3 o_fe_modal_tabs" t-if="this.state.modalEmision.terminado">
+                                        <li class="nav-item">
+                                            <button type="button"
+                                                    t-att-class="'nav-link' + (this.state.modalEmision.pestana === 'seguimiento' ? ' active' : '')"
+                                                    t-on-click="() => this.modalEmisionCambiarPestana('seguimiento')">
+                                                Pasos
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" t-if="this.state.modalEmision.tienePdf">
+                                            <button type="button"
+                                                    t-att-class="'nav-link' + (this.state.modalEmision.pestana === 'pdf' ? ' active' : '')"
+                                                    t-on-click="() => this.modalEmisionCambiarPestana('pdf')">
+                                                PDF
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" t-if="this.state.modalEmision.xmlEnvio">
+                                            <button type="button"
+                                                    t-att-class="'nav-link' + (this.state.modalEmision.pestana === 'xml_envio' ? ' active' : '')"
+                                                    t-on-click="() => this.modalEmisionCambiarPestana('xml_envio')">
+                                                XML envío
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" t-if="this.state.modalEmision.tieneRespuestaHacienda">
+                                            <button type="button"
+                                                    t-att-class="'nav-link' + (this.state.modalEmision.pestana === 'respuesta_hacienda' ? ' active' : '')"
+                                                    t-on-click="() => this.modalEmisionCambiarPestana('respuesta_hacienda')">
+                                                Respuesta Hacienda
+                                            </button>
+                                        </li>
+                                    </ul>
+                                    <div t-if="this.state.modalEmision.pestana === 'seguimiento' or this.state.modalEmision.cargando">
+                                        <ul class="list-group list-group-flush o_fe_emision_pasos">
+                                            <t t-foreach="this.state.modalEmision.pasos" t-as="paso" t-key="paso.id">
+                                                <li t-att-class="'list-group-item o_fe_paso o_fe_paso--' + (paso.state || 'pending')">
+                                                    <div class="d-flex gap-2 align-items-start">
+                                                        <i t-att-class="this.iconoPasoEmision(paso.state)" class="mt-1"/>
+                                                        <div class="flex-grow-1 min-w-0">
+                                                            <strong t-esc="paso.label"/>
+                                                            <t t-if="paso.message">
+                                                                <div class="input-group input-group-sm mt-2">
+                                                                    <textarea class="form-control font-monospace o_fe_mensaje_copiable o_fe_formatted_xml_area"
+                                                                              rows="3" readonly="readonly"
+                                                                              t-esc="paso.message"/>
+                                                                    <button type="button" class="btn btn-outline-secondary"
+                                                                            title="Copiar"
+                                                                            t-on-click="() => this.copiarDesdeTextarea()">
+                                                                        <i class="fa fa-copy"/>
+                                                                    </button>
+                                                                </div>
+                                                            </t>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            </t>
+                                        </ul>
+                                    </div>
+                                    <div t-if="this.state.modalEmision.terminado and this.state.modalEmision.pestana === 'pdf'">
+                                        <iframe t-if="this.state.modalEmision.pdfDataUrl"
+                                                class="o_fe_emision_pdf_iframe w-100 border rounded"
+                                                t-att-src="this.state.modalEmision.pdfDataUrl"
+                                                title="PDF factura electrónica"/>
+                                    </div>
+                                    <div t-if="this.state.modalEmision.terminado and this.state.modalEmision.pestana === 'xml_envio'">
+                                        <div class="input-group">
+                                            <textarea class="form-control font-monospace o_fe_mensaje_copiable o_fe_formatted_xml_area"
+                                                      rows="18" readonly="readonly"
+                                                      t-esc="this.state.modalEmision.xmlEnvioFormateado or this.state.modalEmision.xmlEnvio"/>
+                                            <button type="button" class="btn btn-outline-secondary"
+                                                    t-on-click="() => this.copiarDesdeTextarea()">
+                                                <i class="fa fa-copy"/> Copiar
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div t-if="this.state.modalEmision.terminado and this.state.modalEmision.pestana === 'respuesta_hacienda'">
+                                        <t t-call="ae360_fe.FEDashboardRespuestaHaciendaVista" t-call-context="this">
+                                            <t t-set="feVista" t-value="this.state.modalEmision"/>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <span class="text-muted small me-auto">Pulse Esc para cerrar</span>
+                                    <button type="button" class="btn btn-secondary"
+                                            t-att-disabled="this.state.modalEmision.cargando"
+                                            t-on-click="() => this.cerrarModalEmision()">
+                                        Cerrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Modal: archivos comprobante enviado (PDF / XML / respuesta) -->
+                <t t-if="this.state.modalDocumentos.abierto">
+                    <div class="modal fade show d-block o_fe_emision_modal o_fe_documentos_modal" tabindex="-1" role="dialog" aria-modal="true">
+                        <div class="modal-backdrop fade show" t-on-click="() => this.cerrarModalDocumentos()"/>
+                        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">
+                                        <t t-esc="this.state.modalDocumentos.moveNameFe or this.state.modalDocumentos.moveName"/> — comprobante FE
+                                    </h5>
+                                    <button type="button" class="btn-close" aria-label="Cerrar"
+                                            t-on-click="() => this.cerrarModalDocumentos()"/>
+                                </div>
+                                <div class="modal-body">
+                                    <t t-if="this.state.modalDocumentos.cargando">
+                                        <div class="d-flex align-items-center gap-2 text-muted">
+                                            <span class="spinner-border spinner-border-sm" role="status"/>
+                                            <span>Cargando archivos…</span>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <ul class="nav nav-tabs mb-3 o_fe_modal_tabs">
+                                            <li class="nav-item" t-if="this.state.modalDocumentos.tienePdf">
+                                                <button type="button"
+                                                        t-att-class="'nav-link' + (this.state.modalDocumentos.pestana === 'pdf' ? ' active' : '')"
+                                                        t-on-click="() => this.modalDocumentosCambiarPestana('pdf')">
+                                                    PDF
+                                                </button>
+                                            </li>
+                                            <li class="nav-item" t-if="this.state.modalDocumentos.tieneXmlEnvio">
+                                                <button type="button"
+                                                        t-att-class="'nav-link' + (this.state.modalDocumentos.pestana === 'xml_envio' ? ' active' : '')"
+                                                        t-on-click="() => this.modalDocumentosCambiarPestana('xml_envio')">
+                                                    XML envío
+                                                </button>
+                                            </li>
+                                            <li class="nav-item" t-if="this.state.modalDocumentos.tieneRespuestaHacienda">
+                                                <button type="button"
+                                                        t-att-class="'nav-link' + (this.state.modalDocumentos.pestana === 'respuesta_hacienda' ? ' active' : '')"
+                                                        t-on-click="() => this.modalDocumentosCambiarPestana('respuesta_hacienda')">
+                                                    Respuesta Hacienda
+                                                </button>
+                                            </li>
+                                        </ul>
+                                        <p class="text-muted" t-if="this.state.modalDocumentos.mensajeVacio"
+                                           t-esc="this.state.modalDocumentos.mensajeVacio"/>
+                                        <div t-if="this.state.modalDocumentos.pestana === 'pdf' and this.state.modalDocumentos.tienePdf">
+                                            <iframe class="o_fe_emision_pdf_iframe w-100 border rounded"
+                                                    t-att-src="this.state.modalDocumentos.pdfDataUrl"
+                                                    title="PDF factura electrónica"/>
+                                        </div>
+                                        <div t-if="this.state.modalDocumentos.pestana === 'xml_envio' and this.state.modalDocumentos.tieneXmlEnvio">
+                                            <div class="input-group">
+                                                <textarea class="form-control font-monospace o_fe_mensaje_copiable o_fe_formatted_xml_area"
+                                                          rows="18" readonly="readonly"
+                                                          t-esc="this.state.modalDocumentos.xmlEnvioFormateado or this.state.modalDocumentos.xmlEnvio"/>
+                                                <button type="button" class="btn btn-outline-secondary"
+                                                        t-on-click="() => this.copiarDesdeTextarea()">
+                                                    <i class="fa fa-copy"/> Copiar
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div t-if="this.state.modalDocumentos.pestana === 'respuesta_hacienda' and this.state.modalDocumentos.tieneRespuestaHacienda">
+                                            <t t-call="ae360_fe.FEDashboardRespuestaHaciendaVista" t-call-context="this">
+                                                <t t-set="feVista" t-value="this.state.modalDocumentos"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div class="modal-footer">
+                                    <span class="text-muted small me-auto">Pulse Esc para cerrar</span>
+                                    <button type="button" class="btn btn-secondary"
+                                            t-on-click="() => this.cerrarModalDocumentos()">
+                                        Cerrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                </t>
+            </main>
+
+        </div>
+    </t>
+
+    <!-- Vista unificada: XML de respuesta Hacienda + grid parseado -->
+    <t t-name="ae360_fe.FEDashboardRespuestaHaciendaVista">
+        <div class="o_fe_respuesta_hacienda_vista">
+            <t t-if="feVista.tieneXmlRespuesta">
+                <h6 class="o_fe_respuesta_hacienda_seccion small text-uppercase mb-2">XML / respuesta recibida</h6>
+                <div class="input-group mb-3">
+                    <textarea class="form-control font-monospace o_fe_mensaje_copiable o_fe_formatted_xml_area"
+                              rows="14" readonly="readonly"
+                              t-esc="feVista.xmlRespuestaFormateado or feVista.xmlRespuesta"/>
+                    <button type="button" class="btn btn-outline-secondary"
+                            t-on-click="() => this.copiarDesdeTextarea()">
+                        <i class="fa fa-copy"/> Copiar
+                    </button>
+                </div>
+            </t>
+            <t t-if="feVista.tieneRespuestaResumen">
+                <h6 class="o_fe_respuesta_hacienda_seccion small text-uppercase mb-2">Interpretación</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover mb-0 o_fe_respuesta_hacienda_grid">
+                        <thead>
+                            <tr>
+                                <th scope="col">Campo</th>
+                                <th scope="col">Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="feVista.respuestaResumen" t-as="fila" t-key="fila_index">
+                                <tr>
+                                    <td class="o_fe_respuesta_hacienda_campo" t-esc="fila.campo"/>
+                                    <td class="o_fe_respuesta_hacienda_valor" t-esc="fila.valor"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+            <p t-if="!feVista.tieneXmlRespuesta and !feVista.tieneRespuestaResumen"
+               class="text-muted mb-0">
+                No hay respuesta de Hacienda guardada para este comprobante.
+            </p>
+        </div>
+    </t>
+
+    <!-- Barra de búsqueda y filtros (estilo control panel Odoo) reutilizable en tablas del dashboard -->
+    <t t-name="ae360_fe.FEDashboardBarraFiltros">
+        <div class="o_fe_dashboard_barra_filtros border-bottom px-3 py-2" role="search">
+            <div class="o_fe_dashboard_barra_filtros_inner d-flex flex-wrap align-items-center gap-2">
+                <label t-if="this.muestraBusquedaGlobalTabla(tablaFiltro)" class="o_fe_dashboard_search_wrap mb-0">
+                    <span class="visually-hidden">Buscar</span>
+                    <i class="fa fa-search o_fe_dashboard_search_icon" aria-hidden="true"/>
+                    <input type="search"
+                           class="form-control form-control-sm o_fe_dashboard_search_input"
+                           placeholder="Buscar…"
+                           t-att-value="this.filtroTablaBusqueda(tablaFiltro)"
+                           t-on-input="(ev) => this.alCambiarFiltroTabla(tablaFiltro, ev)"
+                           autocomplete="off"/>
+                </label>
+                <div class="d-flex align-items-center gap-2 flex-wrap" role="group" aria-label="Filtros">
+                    <span class="o_fe_dashboard_filtros_etiqueta small">Filtros:</span>
+                    <details t-if="tablaFiltro === 'enviados'" class="o_fe_filtro_multi" t-on-toggle="() => this.alAlternarDropdownFiltro()">
+                        <summary class="o_fe_filtro_multi_resumen"
+                                 t-esc="this.etiquetaResumenFiltroMultiEnviados('estados', 'Estados', this.opcionesFiltroEstadoEnviadosMulti().length)"/>
+                        <div class="o_fe_filtro_multi_panel">
+                            <div class="o_fe_filtro_multi_encabezado">
+                                <span class="o_fe_filtro_multi_col_selector"/>
+                                <span>Estado</span><span>Docs</span><span>Total</span>
+                            </div>
+                            <div class="o_fe_filtro_multi_lista">
+                                <t t-foreach="this.opcionesFiltroEstadoEnviadosMulti()" t-as="optEstado" t-key="optEstado.valor">
+                                    <label class="o_fe_filtro_multi_item o_fe_filtro_multi_item--3col">
+                                        <input type="checkbox"
+                                               class="form-check-input"
+                                               t-att-checked="this.estadoEnviadoSeleccionado(optEstado.valor)"
+                                               t-on-change="(ev) => this.alternarEstadoEnviado(optEstado.valor, ev.target.checked)"/>
+                                        <span class="o_fe_filtro_multi_item_label" t-esc="optEstado.etiqueta"/>
+                                        <span class="o_fe_filtro_multi_item_docs" t-esc="optEstado.docs"/>
+                                        <span class="o_fe_filtro_multi_item_monto" t-esc="this.formatMonto(optEstado.monto || 0, [0, 'CRC'])"/>
+                                    </label>
+                                </t>
+                            </div>
+                        </div>
+                    </details>
+                    <select t-if="tablaFiltro !== 'enviados'" class="form-select form-select-sm" style="min-width: 12rem;"
+                            t-att-value="this.filtroTablaEstado(tablaFiltro)"
+                            t-on-change="(ev) => this.activarFiltroEstadoTabla(tablaFiltro, ev.target.value)">
+                        <t t-foreach="this.opcionesFiltroEstadoTabla(tablaFiltro)" t-as="opt" t-key="opt.valor">
+                            <option t-att-value="opt.valor" t-esc="opt.etiqueta"/>
+                        </t>
+                    </select>
+                    <details t-if="tablaFiltro === 'enviados'" class="o_fe_filtro_multi" t-on-toggle="() => this.alAlternarDropdownFiltro()">
+                        <summary class="o_fe_filtro_multi_resumen"
+                                 t-esc="this.etiquetaResumenFiltroMultiEnviados('operaciones', 'Operación', this.opcionesFiltroOperacionEnviadosMulti().length)"/>
+                        <div class="o_fe_filtro_multi_panel">
+                            <div class="o_fe_filtro_multi_encabezado">
+                                <span class="o_fe_filtro_multi_col_selector"/>
+                                <span>Operación</span><span>Docs</span><span>Total</span>
+                            </div>
+                            <div class="o_fe_filtro_multi_lista">
+                                <t t-foreach="this.opcionesFiltroOperacionEnviadosMulti()" t-as="optOperacion" t-key="optOperacion.valor">
+                                    <label class="o_fe_filtro_multi_item o_fe_filtro_multi_item--3col">
+                                        <input type="checkbox"
+                                               class="form-check-input"
+                                               t-att-checked="this.operacionEnviadoSeleccionada(optOperacion.valor)"
+                                               t-on-change="(ev) => this.alternarOperacionEnviado(optOperacion.valor, ev.target.checked)"/>
+                                        <span class="o_fe_filtro_multi_item_label" t-esc="optOperacion.etiqueta"/>
+                                        <span class="o_fe_filtro_multi_item_docs" t-esc="optOperacion.docs"/>
+                                        <span class="o_fe_filtro_multi_item_monto" t-esc="this.formatMonto(optOperacion.monto || 0, [0, 'CRC'])"/>
+                                    </label>
+                                </t>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="d-flex align-items-center gap-2" t-if="tablaFiltro === 'enviados' or tablaFiltro === 'recibidos'">
+                    <details t-if="tablaFiltro === 'enviados'" class="o_fe_filtro_partner_multi" t-on-toggle="() => this.alAlternarDropdownFiltro()">
+                        <summary class="o_fe_filtro_partner_multi_resumen">
+                            <span t-esc="this.etiquetaFiltroPartnersSeleccionados(tablaFiltro)"/>
+                            <span class="badge rounded-pill text-bg-secondary ms-1"
+                                  t-if="(this.filtroTablaExtra(tablaFiltro, 'partner_ids') || []).length"
+                                  t-esc="(this.filtroTablaExtra(tablaFiltro, 'partner_ids') || []).length"/>
+                        </summary>
+                        <div class="o_fe_filtro_partner_multi_panel">
+                            <input type="search" class="form-control form-control-sm mb-2"
+                                   placeholder="Buscar cliente..."
+                                   t-att-value="this.filtroTablaExtra(tablaFiltro, 'partner_busqueda')"
+                                   t-on-input="(ev) => this.alCambiarBusquedaPartnerTabla(tablaFiltro, ev)"/>
+                            <div class="o_fe_filtro_partner_multi_lista">
+                                <t t-foreach="this.opcionesFiltroPartnerTablaFiltradas(tablaFiltro)" t-as="optPartner" t-key="optPartner.valor">
+                                    <label class="o_fe_filtro_partner_multi_item">
+                                        <input type="checkbox"
+                                               class="form-check-input"
+                                               t-att-checked="this.partnerTablaSeleccionado(tablaFiltro, optPartner.valor)"
+                                               t-on-change="(ev) => this.alternarFiltroPartnerTabla(tablaFiltro, optPartner.valor, ev.target.checked)"/>
+                                        <span t-esc="optPartner.etiqueta"/>
+                                    </label>
+                                </t>
+                            </div>
+                            <div class="d-flex justify-content-end mt-2">
+                                <button type="button" class="btn btn-link btn-sm p-0"
+                                        t-on-click="() => this.limpiarFiltroPartnerTabla(tablaFiltro)">
+                                    Limpiar clientes
+                                </button>
+                            </div>
+                        </div>
+                    </details>
+                    <select t-if="tablaFiltro === 'recibidos'" class="form-select form-select-sm" style="min-width: 12rem;"
+                            t-att-value="this.filtroTablaExtra(tablaFiltro, 'partner')"
+                            t-on-change="(ev) => this.cambiarFiltroExtraTabla(tablaFiltro, 'partner', ev.target.value)">
+                        <option value="">Proveedor: Todos</option>
+                        <t t-foreach="this.opcionesFiltroPartnerTabla(tablaFiltro)" t-as="optPartner" t-key="optPartner.valor">
+                            <option t-att-value="optPartner.valor" t-esc="optPartner.etiqueta"/>
+                        </t>
+                    </select>
+                    <details t-if="tablaFiltro === 'enviados'" class="o_fe_filtro_multi" t-on-toggle="() => this.alAlternarDropdownFiltro()">
+                        <summary class="o_fe_filtro_multi_resumen"
+                                 t-esc="this.etiquetaResumenFiltroMultiEnviados('tipos', 'Tipo', this.opcionesFiltroTipoEnviadosMulti().length)"/>
+                        <div class="o_fe_filtro_multi_panel">
+                            <div class="o_fe_filtro_multi_encabezado">
+                                <span class="o_fe_filtro_multi_col_selector"/>
+                                <span>Tipo</span><span>Docs</span><span>Total</span>
+                            </div>
+                            <div class="o_fe_filtro_multi_lista">
+                                <t t-foreach="this.opcionesFiltroTipoEnviadosMulti()" t-as="optTipoMulti" t-key="optTipoMulti.valor">
+                                    <label class="o_fe_filtro_multi_item o_fe_filtro_multi_item--3col">
+                                        <input type="checkbox"
+                                               class="form-check-input"
+                                               t-att-checked="this.tipoEnviadoSeleccionado(optTipoMulti.valor)"
+                                               t-on-change="(ev) => this.alternarTipoEnviado(optTipoMulti.valor, ev.target.checked)"/>
+                                        <span class="o_fe_filtro_multi_item_label" t-esc="optTipoMulti.etiqueta"/>
+                                        <span class="o_fe_filtro_multi_item_docs" t-esc="optTipoMulti.docs"/>
+                                        <span class="o_fe_filtro_multi_item_monto" t-esc="this.formatMonto(optTipoMulti.monto || 0, [0, 'CRC'])"/>
+                                    </label>
+                                </t>
+                            </div>
+                        </div>
+                    </details>
+                    <select t-if="tablaFiltro !== 'enviados'" class="form-select form-select-sm" style="min-width: 10rem;"
+                            t-att-value="this.filtroTablaExtra(tablaFiltro, 'tipo')"
+                            t-on-change="(ev) => this.cambiarFiltroExtraTabla(tablaFiltro, 'tipo', ev.target.value)">
+                        <option value="">Tipo: Todos</option>
+                        <t t-foreach="this.opcionesFiltroTipoTabla(tablaFiltro)" t-as="optTipo" t-key="optTipo.valor">
+                            <option t-att-value="optTipo.valor" t-esc="optTipo.etiqueta"/>
+                        </t>
+                    </select>
+                    <select t-if="tablaFiltro === 'recibidos'" class="form-select form-select-sm" style="min-width: 8rem;"
+                            t-att-value="this.filtroTablaExtra(tablaFiltro, 'canal')"
+                            t-on-change="(ev) => this.cambiarFiltroExtraTabla(tablaFiltro, 'canal', ev.target.value)">
+                        <option value="">Canal: Todos</option>
+                        <t t-foreach="this.opcionesFiltroCanalRecepcion()" t-as="optCanal" t-key="optCanal.valor">
+                            <option t-att-value="optCanal.valor" t-esc="optCanal.etiqueta"/>
+                        </t>
+                    </select>
+                    <button type="button"
+                            class="btn btn-outline-secondary btn-sm text-nowrap"
+                            t-att-disabled="!this.filtroTablaActivo(tablaFiltro)"
+                            t-on-click="() => this.limpiarFiltroTabla(tablaFiltro)">
+                        <i class="fa fa-times me-1"/>Limpiar filtros
+                    </button>
+                </div>
+                <div class="o_fe_dashboard_filtros_meta ms-auto d-flex align-items-center gap-2 flex-shrink-0">
+                    <t t-if="tablaFiltro === 'enviados'">
+                        <t t-set="resumenEnviosFiltro" t-value="this.resumenEnviadosFiltrados()"/>
+                        <span class="o_fe_dashboard_filtro_kpi o_fe_dashboard_filtro_kpi--docs">
+                            <span class="o_fe_dashboard_filtro_kpi_label">Docs</span>
+                            <span class="o_fe_dashboard_filtro_kpi_valor" t-esc="resumenEnviosFiltro.documentos"/>
+                        </span>
+                        <span class="o_fe_dashboard_filtro_kpi o_fe_dashboard_filtro_kpi--total">
+                            <span class="o_fe_dashboard_filtro_kpi_label">Total</span>
+                            <span class="o_fe_dashboard_filtro_kpi_valor" t-esc="this.formatMonto(resumenEnviosFiltro.total_comprobante || 0, [0, 'CRC'])"/>
+                        </span>
+                    </t>
+                    <span class="o_fe_dashboard_filtros_conteo small"
+                          t-if="this.mensajeConteoFiltroTabla(tablaFiltro, totalRegistrosTabla)"
+                          t-esc="this.mensajeConteoFiltroTabla(tablaFiltro, totalRegistrosTabla)"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

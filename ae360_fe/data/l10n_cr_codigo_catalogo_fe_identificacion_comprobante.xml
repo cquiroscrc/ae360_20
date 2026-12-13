@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Tipos de identificación (emisor / receptor) — Nota 4 -->
+    <record id="cat_fe_tid_01" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_identificacion_cr"/>
+        <field name="codigo">01</field>
+        <field name="descripcion">Cédula física</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="cat_fe_tid_02" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_identificacion_cr"/>
+        <field name="codigo">02</field>
+        <field name="descripcion">Cédula jurídica</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="cat_fe_tid_03" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_identificacion_cr"/>
+        <field name="codigo">03</field>
+        <field name="descripcion">DIMEX</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="cat_fe_tid_04" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_identificacion_cr"/>
+        <field name="codigo">04</field>
+        <field name="descripcion">NITE</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="cat_fe_tid_05" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_identificacion_cr"/>
+        <field name="codigo">05</field>
+        <field name="descripcion">Extranjero no domiciliado</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="cat_fe_tid_06" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_identificacion_cr"/>
+        <field name="codigo">06</field>
+        <field name="descripcion">No contribuyente</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- Tipos de comprobante FE (clave/consecutivo) — secuencias ir.sequence fe.XX -->
+    <record id="cat_fe_tc_01" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_comprobante_fe"/>
+        <field name="codigo">01</field>
+        <field name="descripcion">Factura Electrónica</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="cat_fe_tc_02" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_comprobante_fe"/>
+        <field name="codigo">02</field>
+        <field name="descripcion">Nota de Débito</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="cat_fe_tc_03" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_comprobante_fe"/>
+        <field name="codigo">03</field>
+        <field name="descripcion">Nota de Crédito</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="cat_fe_tc_04" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_comprobante_fe"/>
+        <field name="codigo">04</field>
+        <field name="descripcion">Tiquete Electrónico</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="cat_fe_tc_05" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_comprobante_fe"/>
+        <field name="codigo">05</field>
+        <field name="descripcion">Mensaje Receptor - Aceptación</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="cat_fe_tc_06" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_comprobante_fe"/>
+        <field name="codigo">06</field>
+        <field name="descripcion">Mensaje Receptor - Aceptación Parcial</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="cat_fe_tc_07" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_comprobante_fe"/>
+        <field name="codigo">07</field>
+        <field name="descripcion">Mensaje Receptor - Rechazo</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="cat_fe_tc_08" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_comprobante_fe"/>
+        <field name="codigo">08</field>
+        <field name="descripcion">Factura Electrónica de Compra</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="cat_fe_tc_09" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_tipo_comprobante_fe"/>
+        <field name="codigo">09</field>
+        <field name="descripcion">Recibo Electrónico de Pago</field>
+        <field name="sequence">90</field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<templates xml:space="preserve">
+    <t t-name="ae360_fe.FeXmlViewer">
+        <div class="o_fe_xml_highlight_wrap">
+            <div class="d-flex justify-content-end mb-1" t-if="this.tieneContenido and this.props.onCopiar">
+                <button type="button" class="btn btn-outline-secondary btn-sm"
+                        t-on-click="() => this.copiarXml()">
+                    <i class="fa fa-copy"/> Copiar
+                </button>
+            </div>
+            <pre t-if="this.tieneContenido"
+                 class="o_fe_xml_highlight_pre font-monospace mb-0"
+                 tabindex="0"><code t-out="this.htmlResaltado"/></pre>
+            <p t-else="" class="text-muted small mb-0" t-esc="this.props.emptyMessage or 'Sin contenido XML.'"/>
+        </div>
+    </t>
+</templates>

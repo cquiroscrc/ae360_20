@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ae360_installer_wizard_form" model="ir.ui.view">
+        <field name="name">ae360.installer.wizard.form</field>
+        <field name="model">ae360.installer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Instalador de componentes AE360" create="0" delete="0">
+                <sheet class="pt-2 pb-3">
+                    <div class="oe_title">
+                        <h1>Instalador de componentes</h1>
+                        <p class="text-muted">
+                            Active o instale módulos AE360 (búsqueda avanzada, FE, recepción, etc.).
+                            Quienes administren el sistema pueden abrirlo desde el dashboard AE360 FE (botón Instalador de componentes).
+                        </p>
+                    </div>
+                    <separator string="Componentes AE360"/>
+                    <div class="row align-items-center mt8 mb8">
+                        <div class="col-lg-5 d-flex align-items-center gap-2">
+                            <field name="install_busqueda_avanzada" nolabel="1"/>
+                            <span>Búsqueda Avanzada (Paticas)</span>
+                        </div>
+                        <div class="col-lg-5 text-muted">
+                            Búsqueda híbrida por código/nombre con máscara legacy.
+                        </div>
+                        <div class="col-lg-2 text-end" invisible="busqueda_state == 'to_install'">
+                            <field name="busqueda_state" readonly="1" nolabel="1" widget="badge"
+                                   decoration-success="busqueda_state == 'installed'"
+                                   decoration-danger="busqueda_state == 'missing'"/>
+                        </div>
+                    </div>
+
+                    <div class="ms-4 ps-3 border-start" invisible="not install_busqueda_avanzada">
+                        <div class="row align-items-center mt8 mb8">
+                            <div class="col-lg-5 d-flex align-items-center gap-2">
+                                <field name="install_busqueda_avanzada_pos" nolabel="1"/>
+                                <span>Búsqueda Avanzada en POS</span>
+                            </div>
+                            <div class="col-lg-5 text-muted">
+                                Extensión opcional para Punto de Venta.
+                            </div>
+                            <div class="col-lg-2 text-end" invisible="busqueda_pos_state == 'to_install'">
+                                <field name="busqueda_pos_state" readonly="1" nolabel="1" widget="badge"
+                                       decoration-success="busqueda_pos_state == 'installed'"
+                                       decoration-danger="busqueda_pos_state == 'missing'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center mt8 mb8">
+                        <div class="col-lg-5 d-flex align-items-center gap-2">
+                            <field name="install_imagenes" nolabel="1"/>
+                            <span>Administrador de Imágenes</span>
+                        </div>
+                        <div class="col-lg-5 text-muted">
+                            Sincronización y carga masiva de imágenes de catálogo.
+                        </div>
+                        <div class="col-lg-2 text-end" invisible="imagenes_state == 'to_install'">
+                            <field name="imagenes_state" readonly="1" nolabel="1" widget="badge"
+                                   decoration-success="imagenes_state == 'installed'"
+                                   decoration-danger="imagenes_state == 'missing'"/>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center mt8 mb8">
+                        <div class="col-lg-5 d-flex align-items-center gap-2">
+                            <field name="install_impresion" nolabel="1"/>
+                            <span>Impresión AE360</span>
+                        </div>
+                        <div class="col-lg-5 text-muted">
+                            Extensiones de impresión y formatos AE360 (componente técnico).
+                        </div>
+                        <div class="col-lg-2 text-end" invisible="estado_impresion == 'to_install'">
+                            <field name="estado_impresion" readonly="1" nolabel="1" widget="badge"
+                                   decoration-success="estado_impresion == 'installed'"
+                                   decoration-danger="estado_impresion == 'missing'"/>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center mt8 mb8">
+                        <div class="col-lg-5 d-flex align-items-center gap-2">
+                            <field name="install_cash_register" nolabel="1"/>
+                            <span>Cajas AE360</span>
+                        </div>
+                        <div class="col-lg-5 text-muted">
+                            Cobro mixto en facturas, sesiones de caja, roles y cierres con reporte Z.
+                        </div>
+                        <div class="col-lg-2 text-end" invisible="cash_register_state == 'to_install'">
+                            <field name="cash_register_state" readonly="1" nolabel="1" widget="badge"
+                                   decoration-success="cash_register_state == 'installed'"
+                                   decoration-danger="cash_register_state == 'missing'"/>
+                        </div>
+                    </div>
+
+                    <div class="ms-4 ps-3 border-start" invisible="not install_cash_register">
+                        <div class="row align-items-center mt8 mb8">
+                            <div class="col-lg-5 d-flex align-items-center gap-2">
+                                <field name="install_simple_expense" nolabel="1"/>
+                                <span>Gastos y cierre de sesión</span>
+                            </div>
+                            <div class="col-lg-5 text-muted">
+                                Egresos operativos por sesión de caja, asiento contable y reporte de cierre diario.
+                            </div>
+                            <div class="col-lg-2 text-end" invisible="simple_expense_state == 'to_install'">
+                                <field name="simple_expense_state" readonly="1" nolabel="1" widget="badge"
+                                       decoration-success="simple_expense_state == 'installed'"
+                                       decoration-danger="simple_expense_state == 'missing'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center mt8 mb8">
+                        <div class="col-lg-5 d-flex align-items-center gap-2">
+                            <field name="install_fe" nolabel="1"/>
+                            <span>Facturación Electrónica CR</span>
+                        </div>
+                        <div class="col-lg-5 text-muted">
+                            Emisión y configuración centralizada de FE.
+                        </div>
+                        <div class="col-lg-2 text-end" invisible="fe_state == 'to_install'">
+                            <field name="fe_state" readonly="1" nolabel="1" widget="badge"
+                                   decoration-success="fe_state == 'installed'"
+                                   decoration-danger="fe_state == 'missing'"/>
+                        </div>
+                    </div>
+
+                    <div class="ms-4 ps-3 border-start">
+                        <div class="row align-items-center mt8 mb8">
+                            <div class="col-lg-5 d-flex align-items-center gap-2">
+                                <field name="install_recepcion" nolabel="1"/>
+                                <span>Recepción de Comprobantes CR</span>
+                            </div>
+                            <div class="col-lg-5 text-muted">
+                                Gestión de XML recibidos y respuesta a proveedores.
+                            </div>
+                            <div class="col-lg-2 text-end" invisible="reception_state == 'to_install'">
+                                <field name="reception_state" readonly="1" nolabel="1" widget="badge"
+                                       decoration-success="reception_state == 'installed'"
+                                       decoration-danger="reception_state == 'missing'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <separator string="Dependencias automáticas"/>
+                    <div class="alert alert-info mt8 mb3" role="alert">
+                        POS depende de Búsqueda Avanzada. Recepción depende de Facturación Electrónica.
+                        Gastos y cierre depende de Cajas AE360 y Facturación Electrónica.
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_install_selected" type="object" string="Siguiente" class="btn-primary" close="1"/>
+                    <button string="Cancelar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ae360_installer" model="ir.actions.act_window">
+        <field name="name">Instalador de componentes AE360</field>
+        <field name="res_model">ae360.installer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="menu_ae360_config_root" model="ir.ui.menu">
+        <field name="name">Componentes AE360</field>
+        <field name="parent_id" ref="base.menu_config"/>
+        <field name="action" eval="False"/>
+        <field name="sequence" eval="92"/>
+    </record>
+
+</odoo>

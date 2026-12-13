@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_l10n_cr_tipo_codigo_comercial_fe_list" model="ir.ui.view">
+        <field name="name">l10n_cr.tipo_codigo_comercial_fe.list</field>
+        <field name="model">l10n_cr.tipo_codigo_comercial_fe</field>
+        <field name="arch" type="xml">
+            <list string="Tipo código comercial FE (Nota 12)" editable="bottom">
+                <field name="secuencia" widget="handle"/>
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="activo" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_cr_tipo_codigo_comercial_fe_form" model="ir.ui.view">
+        <field name="name">l10n_cr.tipo_codigo_comercial_fe.form</field>
+        <field name="model">l10n_cr.tipo_codigo_comercial_fe</field>
+        <field name="arch" type="xml">
+            <form string="Tipo código comercial FE">
+                <sheet>
+                    <group>
+                        <field name="codigo"/>
+                        <field name="descripcion"/>
+                        <field name="secuencia"/>
+                        <field name="activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_cr_tipo_codigo_comercial_fe" model="ir.actions.act_window">
+        <field name="name">Tipo código comercial FE (Nota 12)</field>
+        <field name="res_model">l10n_cr.tipo_codigo_comercial_fe</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Catálogo editable para «Tipo» en «CodigoComercial» y «TipoSurtido» en surtido (Nota 12).
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_l10n_cr_tipo_codigo_comercial_fe"
+              name="Tipo código comercial FE (Nota 12)"
+              parent="menu_ae360_fe_nav_catalogos_hub"
+              action="action_l10n_cr_tipo_codigo_comercial_fe"
+              groups="account.group_account_manager"
+              sequence="53"/>
+
+</odoo>

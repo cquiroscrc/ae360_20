@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo/>
+<!-- Obsoleto: la UI de recepción automática por compañía vive en el panel AE360 FE (el archivo ya no se carga desde __manifest__). -->

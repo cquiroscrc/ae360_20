@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cat_fe_cv_01" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">01</field>
+        <field name="descripcion">Contado</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="cat_fe_cv_02" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">02</field>
+        <field name="descripcion">Crédito</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="cat_fe_cv_03" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">03</field>
+        <field name="descripcion">Consignación</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="cat_fe_cv_04" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">04</field>
+        <field name="descripcion">Apartado</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="cat_fe_cv_05" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">05</field>
+        <field name="descripcion">Arrendamiento con opción de compra</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="cat_fe_cv_06" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">06</field>
+        <field name="descripcion">Arrendamiento en función financiera</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="cat_fe_cv_07" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">07</field>
+        <field name="descripcion">Cobro a favor de un tercero</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="cat_fe_cv_08" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">08</field>
+        <field name="descripcion">Servicios prestados al Estado</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="cat_fe_cv_09" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">09</field>
+        <field name="descripcion">Pago de servicios prestado al Estado</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="cat_fe_cv_10" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">10</field>
+        <field name="descripcion">Venta a crédito IVA hasta 90 días (Art. 27 LIVA)</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="cat_fe_cv_11" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">11</field>
+        <field name="descripcion">Pago venta a crédito IVA hasta 90 días (Art. 27 LIVA)</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="cat_fe_cv_12" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">12</field>
+        <field name="descripcion">Venta Mercancía No Nacionalizada</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="cat_fe_cv_13" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">13</field>
+        <field name="descripcion">Venta Bienes Usados No Contribuyente</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="cat_fe_cv_14" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">14</field>
+        <field name="descripcion">Arrendamiento Operativo</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="cat_fe_cv_15" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">15</field>
+        <field name="descripcion">Arrendamiento Financiero</field>
+        <field name="sequence">150</field>
+    </record>
+    <record id="cat_fe_cv_99" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota5_condicion_venta"/>
+        <field name="codigo">99</field>
+        <field name="descripcion">Otros</field>
+        <field name="sequence">990</field>
+    </record>
+    <record id="cat_fe_mp_01" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_medio_pago"/>
+        <field name="codigo">01</field>
+        <field name="descripcion">Efectivo</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="cat_fe_mp_02" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_medio_pago"/>
+        <field name="codigo">02</field>
+        <field name="descripcion">Tarjeta</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="cat_fe_mp_03" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_medio_pago"/>
+        <field name="codigo">03</field>
+        <field name="descripcion">Cheque</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="cat_fe_mp_04" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_medio_pago"/>
+        <field name="codigo">04</field>
+        <field name="descripcion">Transferencia / depósito bancario</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="cat_fe_mp_05" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_medio_pago"/>
+        <field name="codigo">05</field>
+        <field name="descripcion">Recaudado por terceros</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="cat_fe_mp_06" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_medio_pago"/>
+        <field name="codigo">06</field>
+        <field name="descripcion">SINPE MÓVIL</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="cat_fe_mp_07" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_medio_pago"/>
+        <field name="codigo">07</field>
+        <field name="descripcion">Plataforma digital</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="cat_fe_mp_99" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_medio_pago"/>
+        <field name="codigo">99</field>
+        <field name="descripcion">Otros</field>
+        <field name="sequence">990</field>
+    </record>
+    <record id="cat_fe_ref_01" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">01</field>
+        <field name="descripcion">Anula documento de referencia</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="cat_fe_ref_02" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">02</field>
+        <field name="descripcion">Corrige monto</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="cat_fe_ref_04" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">04</field>
+        <field name="descripcion">Referencia a otro documento</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="cat_fe_ref_05" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">05</field>
+        <field name="descripcion">Sustituye comprobante provisional por contingencia</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="cat_fe_ref_06" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">06</field>
+        <field name="descripcion">Devolución de mercancía</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="cat_fe_ref_07" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">07</field>
+        <field name="descripcion">Sustituye comprobante electrónico</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="cat_fe_ref_08" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">08</field>
+        <field name="descripcion">Factura endosada</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="cat_fe_ref_09" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">09</field>
+        <field name="descripcion">Nota de crédito financiera</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="cat_fe_ref_10" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">10</field>
+        <field name="descripcion">Nota de débito financiera</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="cat_fe_ref_11" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">11</field>
+        <field name="descripcion">Proveedor no domiciliado</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="cat_fe_ref_12" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">12</field>
+        <field name="descripcion">Nota de crédito financiera por exoneración posterior</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="cat_fe_ref_13" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">13</field>
+        <field name="descripcion">Anula documento de referencia por error material</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="cat_fe_ref_14" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">14</field>
+        <field name="descripcion">Corrige monto por error material</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="cat_fe_ref_15" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">15</field>
+        <field name="descripcion">Sustituye comprobante electrónico por error material</field>
+        <field name="sequence">150</field>
+    </record>
+    <record id="cat_fe_ref_16" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">16</field>
+        <field name="descripcion">Sustituye comprobante electrónico rechazado</field>
+        <field name="sequence">160</field>
+    </record>
+    <record id="cat_fe_ref_17" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">17</field>
+        <field name="descripcion">Pago a comprobante electrónico</field>
+        <field name="sequence">170</field>
+    </record>
+    <record id="cat_fe_ref_99" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota9_codigo_referencia"/>
+        <field name="codigo">99</field>
+        <field name="descripcion">Otros</field>
+        <field name="sequence">990</field>
+    </record>
+    <record id="cat_fe_tdoc_01" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">01</field>
+        <field name="descripcion">Factura electrónica</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="cat_fe_tdoc_02" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">02</field>
+        <field name="descripcion">Nota de débito electrónica</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="cat_fe_tdoc_03" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">03</field>
+        <field name="descripcion">Nota de crédito electrónica</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="cat_fe_tdoc_04" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">04</field>
+        <field name="descripcion">Tiquete electrónico</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="cat_fe_tdoc_05" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">05</field>
+        <field name="descripcion">Nota de despacho</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="cat_fe_tdoc_06" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">06</field>
+        <field name="descripcion">Contrato</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="cat_fe_tdoc_07" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">07</field>
+        <field name="descripcion">Procedimiento</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="cat_fe_tdoc_08" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">08</field>
+        <field name="descripcion">Comprobante emitido en contingencia</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="cat_fe_tdoc_09" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">09</field>
+        <field name="descripcion">Devolución de mercadería</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="cat_fe_tdoc_10" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">10</field>
+        <field name="descripcion">Comprobante rechazado por Ministerio de Hacienda</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="cat_fe_tdoc_11" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">11</field>
+        <field name="descripcion">Sustituye factura rechazada por el receptor</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="cat_fe_tdoc_12" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">12</field>
+        <field name="descripcion">Sustituye factura de exportación</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="cat_fe_tdoc_13" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">13</field>
+        <field name="descripcion">Facturación mes vencido</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="cat_fe_tdoc_14" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">14</field>
+        <field name="descripcion">Comprobante de contribuyente Régimen Especial</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="cat_fe_tdoc_15" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">15</field>
+        <field name="descripcion">Sustituye factura electrónica de compra</field>
+        <field name="sequence">150</field>
+    </record>
+    <record id="cat_fe_tdoc_16" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">16</field>
+        <field name="descripcion">Comprobante de Proveedor No Domiciliado</field>
+        <field name="sequence">160</field>
+    </record>
+    <record id="cat_fe_tdoc_17" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">17</field>
+        <field name="descripcion">Nota de crédito a Factura Electrónica de Compra</field>
+        <field name="sequence">170</field>
+    </record>
+    <record id="cat_fe_tdoc_18" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">18</field>
+        <field name="descripcion">Nota de débito a Factura Electrónica de Compra</field>
+        <field name="sequence">180</field>
+    </record>
+    <record id="cat_fe_tdoc_19" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">19</field>
+        <field name="descripcion">Factura Electrónica de Exportación</field>
+        <field name="sequence">190</field>
+    </record>
+    <record id="cat_fe_tdoc_20" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">20</field>
+        <field name="descripcion">Recibo Electrónico de Pago</field>
+        <field name="sequence">200</field>
+    </record>
+    <record id="cat_fe_tdoc_99" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_tipo_doc_referencia"/>
+        <field name="codigo">99</field>
+        <field name="descripcion">Otros</field>
+        <field name="sequence">990</field>
+    </record>
+    <record id="cat_fe_tex_01" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">01</field>
+        <field name="descripcion">Compras autorizadas por la DGT</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="cat_fe_tex_02" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">02</field>
+        <field name="descripcion">Ventas exentas a diplomáticos</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="cat_fe_tex_03" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">03</field>
+        <field name="descripcion">Autorizado por Ley especial</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="cat_fe_tex_04" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">04</field>
+        <field name="descripcion">Exenciones DGH – Autorización Local Genérica</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="cat_fe_tex_05" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">05</field>
+        <field name="descripcion">Exenciones DGH – Transitorio V (ingeniería, arquitectura, topografía)</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="cat_fe_tex_06" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">06</field>
+        <field name="descripcion">Servicios turísticos inscritos ante el ICT</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="cat_fe_tex_07" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">07</field>
+        <field name="descripcion">Transitorio XVII (reciclaje y reutilizables)</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="cat_fe_tex_08" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">08</field>
+        <field name="descripcion">Exoneración a Zona Franca</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="cat_fe_tex_09" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">09</field>
+        <field name="descripcion">Exoneración servicios complementarios exportación (Art. 11 RLIVA)</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="cat_fe_tex_10" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">10</field>
+        <field name="descripcion">Órgano de corporaciones municipales</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="cat_fe_tex_11" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">11</field>
+        <field name="descripcion">Exenciones DGH – Autorización de Impuesto Local Concreta</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="cat_fe_tex_99" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota10_1_tipo_doc_exoneracion"/>
+        <field name="codigo">99</field>
+        <field name="descripcion">Otros</field>
+        <field name="sequence">990</field>
+    </record>
+    <record id="cat_fe_inst_01" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">01</field>
+        <field name="descripcion">Ministerio de Hacienda</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="cat_fe_inst_02" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">02</field>
+        <field name="descripcion">Ministerio de Relaciones Exteriores y Culto</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="cat_fe_inst_03" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">03</field>
+        <field name="descripcion">Ministerio de Agricultura y Ganadería</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="cat_fe_inst_04" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">04</field>
+        <field name="descripcion">Ministerio de Economía, Industria y Comercio</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="cat_fe_inst_05" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">05</field>
+        <field name="descripcion">Cruz Roja Costarricense</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="cat_fe_inst_06" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">06</field>
+        <field name="descripcion">Benemérito Cuerpo de Bomberos de Costa Rica</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="cat_fe_inst_07" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">07</field>
+        <field name="descripcion">Asociación Obras del Espíritu Santo</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="cat_fe_inst_08" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">08</field>
+        <field name="descripcion">Federación Cruzada Nacional de Protección al Anciano (Fecrunapa)</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="cat_fe_inst_09" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">09</field>
+        <field name="descripcion">Escuela de Agricultura de la Región Húmeda (EARTH)</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="cat_fe_inst_10" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">10</field>
+        <field name="descripcion">Instituto Centroamericano de Administración de Empresas (INCAE)</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="cat_fe_inst_11" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">11</field>
+        <field name="descripcion">Junta de Protección Social (JPS)</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="cat_fe_inst_12" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">12</field>
+        <field name="descripcion">Autoridad Reguladora de los Servicios Públicos (Aresep)</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="cat_fe_inst_99" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota23_institucion_exoneracion"/>
+        <field name="codigo">99</field>
+        <field name="descripcion">Otros</field>
+        <field name="sequence">990</field>
+    </record>
+    <record id="cat_fe_tdsc_01" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">01</field>
+        <field name="descripcion">Descuento por Regalía</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="cat_fe_tdsc_02" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">02</field>
+        <field name="descripcion">Descuento por Regalía o Bonificación (IVA cobrado al cliente)</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="cat_fe_tdsc_03" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">03</field>
+        <field name="descripcion">Descuento por Bonificación</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="cat_fe_tdsc_04" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">04</field>
+        <field name="descripcion">Descuento por Volumen</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="cat_fe_tdsc_05" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">05</field>
+        <field name="descripcion">Descuento por Temporada (estacional)</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="cat_fe_tdsc_06" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">06</field>
+        <field name="descripcion">Descuento Promocional</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="cat_fe_tdsc_07" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">07</field>
+        <field name="descripcion">Descuento Comercial</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="cat_fe_tdsc_08" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">08</field>
+        <field name="descripcion">Descuento por Frecuencia</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="cat_fe_tdsc_09" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">09</field>
+        <field name="descripcion">Descuento Sostenido</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="cat_fe_tdsc_99" model="l10n_cr.codigo_catalogo_fe">
+        <field name="familia_id" ref="ae360_fe.familia_fe_nota20_tipo_descuento"/>
+        <field name="codigo">99</field>
+        <field name="descripcion">Otros descuentos</field>
+        <field name="sequence">990</field>
+    </record>
+</odoo>

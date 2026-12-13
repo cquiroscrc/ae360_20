@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ae360_fe.FeFormattedXmlField">
+        <div class="o_fe_formatted_xml_wrap w-100">
+            <textarea class="o_input o_fe_formatted_xml_area font-monospace"
+                      t-att-rows="this.props.rows"
+                      readonly="readonly"
+                      t-att-placeholder="this.props.placeholder"><t t-esc="this.state.displayValue"/></textarea>
+            <button t-if="this.state.displayValue"
+                    type="button"
+                    class="btn btn-sm btn-outline-secondary o_fe_formatted_xml_copy mt-1"
+                    t-on-click="() => this.copiarContenido()">
+                <i class="fa fa-copy"/> Copiar
+            </button>
+        </div>
+    </t>
+
+</templates>

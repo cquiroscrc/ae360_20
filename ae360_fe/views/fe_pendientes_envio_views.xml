@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Filtros en la búsqueda estándar de facturas de cliente -->
+    <record id="view_account_invoice_filter_fe_pendientes" model="ir.ui.view">
+        <field name="name">account.move.search.fe.pendientes</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='myinvoices']" position="after">
+                <separator/>
+                <filter
+                    string="Pendiente envío FE"
+                    name="fe_pendiente_envio"
+                    domain="[
+                        ('state', '=', 'posted'),
+                        ('l10n_cr_fe_estado', 'in', ['na', 'pendiente']),
+                        ('company_id.l10n_cr_fe_habilitado', '=', True),
+                        '|',
+                        '&amp;', ('move_type', '=', 'out_refund'), ('reversed_entry_id', '!=', False),
+                        '&amp;', ('move_type', '=', 'out_invoice'), '|', ('payment_state', '=', 'paid'), '&amp;', ('payment_state', '=', 'in_payment'), ('amount_residual', '=', 0),
+                    ]"
+                    help="Facturas pagadas o notas de crédito registradas con factura de referencia."
+                />
+                <filter
+                    string="Sin estado FE (na)"
+                    name="fe_sin_estado"
+                    domain="[
+                        ('move_type', 'in', ['out_invoice', 'out_refund']),
+                        ('l10n_cr_fe_estado', '=', 'na'),
+                    ]"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Lista y búsqueda del panel «Pendientes de envío» -->
+    <record id="view_fe_pendientes_envio_list" model="ir.ui.view">
+        <field name="name">fe.pendientes.envio.list</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <list string="Pendientes de envío FE"
+                  decoration-muted="l10n_cr_fe_estado == 'na'"
+                  decoration-info="l10n_cr_fe_estado == 'pendiente'">
+                <header>
+                    <button name="action_l10n_cr_fe_encolar_y_enviar"
+                            type="object"
+                            string="Encolar y enviar a Hacienda"
+                            class="btn-primary"
+                            confirm="¿Marcar como pendiente y enviar los documentos seleccionados a Hacienda?"/>
+                    <button name="action_l10n_cr_fe_marcar_pendiente_envio"
+                            type="object"
+                            string="Solo marcar pendiente"
+                            class="btn-secondary"
+                            confirm="¿Marcar el estado FE como «pendiente» sin enviar aún a Hacienda?"/>
+                </header>
+                <field name="name" string="Documento"/>
+                <field name="partner_id" string="Cliente"/>
+                <field name="invoice_date" string="Fecha factura"/>
+                <field name="move_type" column_invisible="True"/>
+                <field name="reversed_entry_id" column_invisible="True"/>
+                <field name="l10n_cr_fe_factura_cobrada" column_invisible="True"/>
+                <field name="payment_state" string="Pago" widget="badge"
+                       decoration-success="payment_state == 'paid'"/>
+                <field name="amount_total" string="Total" sum="Total"/>
+                <field name="l10n_cr_fe_estado" string="Estado FE" widget="badge"
+                       decoration-muted="l10n_cr_fe_estado == 'na'"
+                       decoration-info="l10n_cr_fe_estado == 'pendiente'"/>
+                <field name="l10n_cr_fe_mensaje_hacienda" string="Mensaje" optional="show"/>
+                <button name="action_fe_reintentar"
+                        type="object"
+                        string="Enviar"
+                        icon="fa-paper-plane"
+                        class="btn-primary btn-sm"
+                        invisible="state != 'posted'
+                                   or l10n_cr_fe_estado in ('aceptado', 'aceptado_par', 'enviado', 'procesando', 'rechazado')
+                                   or (move_type == 'out_invoice' and not l10n_cr_fe_factura_cobrada)
+                                   or (move_type == 'out_refund' and not reversed_entry_id)"
+                        confirm="¿Enviar este comprobante a Hacienda?"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fe_pendientes_envio_search" model="ir.ui.view">
+        <field name="name">fe.pendientes.envio.search</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <search string="Pendientes envío FE">
+                <field name="name" string="Documento"/>
+                <field name="partner_id" string="Cliente"/>
+                <filter string="Sin estado (na)" name="solo_na"
+                        domain="[('l10n_cr_fe_estado', '=', 'na')]"/>
+                <filter string="Marcado pendiente" name="solo_pendiente"
+                        domain="[('l10n_cr_fe_estado', '=', 'pendiente')]"/>
+                <filter string="Pagadas" name="pagadas"
+                        domain="[('payment_state', '=', 'paid')]"/>
+                <separator/>
+                <filter string="Este mes" name="este_mes"
+                        domain="[('invoice_date', '&gt;=', (context_today() - relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter string="Estado FE" name="group_estado" context="{'group_by': 'l10n_cr_fe_estado'}"/>
+                    <filter string="Cliente" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Fecha factura" name="group_date" context="{'group_by': 'invoice_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fe_pendientes_envio" model="ir.actions.act_window">
+        <field name="name">Pendientes de envío</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[
+            ('state', '=', 'posted'),
+            ('l10n_cr_fe_estado', 'in', ['na', 'pendiente']),
+            ('company_id.l10n_cr_fe_habilitado', '=', True),
+            '|',
+            '&amp;', ('move_type', '=', 'out_refund'), ('reversed_entry_id', '!=', False),
+            '&amp;', ('move_type', '=', 'out_invoice'), '|', ('payment_state', '=', 'paid'), '&amp;', ('payment_state', '=', 'in_payment'), ('amount_residual', '=', 0),
+        ]</field>
+        <field name="view_id" ref="view_fe_pendientes_envio_list"/>
+        <field name="search_view_id" ref="view_fe_pendientes_envio_search"/>
+        <field name="context">{'search_default_solo_na': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay documentos pendientes de envío a Hacienda
+            </p>
+            <p>
+                Aquí aparecen facturas <strong>pagadas</strong> y notas de crédito
+                <strong>registradas con factura de referencia</strong>
+                cuyo estado FE sigue en <em>na</em> o <em>pendiente</em>.
+                Las NC no requieren «Pagar»; use <strong>Enviar FE a Hacienda</strong>
+                en el documento o <strong>Encolar y enviar</strong> desde esta lista.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_server_fe_encolar_envio" model="ir.actions.server">
+        <field name="name">FE: Encolar y enviar a Hacienda</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_l10n_cr_fe_encolar_y_enviar()</field>
+    </record>
+
+    <record id="action_server_fe_marcar_pendiente" model="ir.actions.server">
+        <field name="name">FE: Marcar pendiente de envío</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_l10n_cr_fe_marcar_pendiente_envio()</field>
+    </record>
+
+</odoo>

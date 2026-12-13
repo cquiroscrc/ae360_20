@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_l10n_cr_tipo_documento_otros_cargos_fe_list" model="ir.ui.view">
+        <field name="name">l10n_cr.tipo_documento_otros_cargos_fe.list</field>
+        <field name="model">l10n_cr.tipo_documento_otros_cargos_fe</field>
+        <field name="arch" type="xml">
+            <list string="Tipo documento otros cargos (Nota 16)" editable="bottom">
+                <field name="codigo"/>
+                <field name="descripcion"/>
+                <field name="activo" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_cr_tipo_documento_otros_cargos_fe_form" model="ir.ui.view">
+        <field name="name">l10n_cr.tipo_documento_otros_cargos_fe.form</field>
+        <field name="model">l10n_cr.tipo_documento_otros_cargos_fe</field>
+        <field name="arch" type="xml">
+            <form string="Tipo documento otros cargos FE">
+                <sheet>
+                    <group>
+                        <field name="codigo"/>
+                        <field name="descripcion"/>
+                        <field name="activo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_cr_tipo_documento_otros_cargos_fe" model="ir.actions.act_window">
+        <field name="name">Tipo documento otros cargos (Nota 16)</field>
+        <field name="res_model">l10n_cr.tipo_documento_otros_cargos_fe</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Catálogo oficial del campo «TipoDocumentoOC» en «OtrosCargos» (Nota 16, Hacienda CR v4.4).
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_l10n_cr_tipo_documento_otros_cargos_fe"
+              name="Tipo documento otros cargos (Nota 16)"
+              parent="menu_ae360_fe_nav_catalogos_hub"
+              action="action_l10n_cr_tipo_documento_otros_cargos_fe"
+              groups="account.group_account_manager"
+              sequence="55"/>
+
+</odoo>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="AE360">
+  <defs>
+    <linearGradient id="ae360Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2a43"/>
+      <stop offset="55%" stop-color="#144a75"/>
+      <stop offset="100%" stop-color="#1b7fb8"/>
+    </linearGradient>
+    <linearGradient id="ae360Accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6c453"/>
+      <stop offset="100%" stop-color="#ff8c42"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#ae360Bg)"/>
+  <path d="M58 184L102 72h24l44 112h-24l-9-24H90l-9 24H58zm40-43h32l-16-43-16 43z" fill="#ffffff"/>
+  <path d="M184 76c11 0 20 9 20 20v64c0 11-9 20-20 20h-14c-11 0-20-9-20-20V96c0-11 9-20 20-20h14zm-10 20c-3 0-5 2-5 5v54c0 3 2 5 5 5h6c3 0 5-2 5-5v-54c0-3-2-5-5-5h-6z" fill="url(#ae360Accent)"/>
+  <path d="M186 126c16 2 28 16 28 33 0 19-15 35-35 35-12 0-24-6-30-17l17-10c2 5 7 8 13 8 8 0 15-7 15-16 0-8-7-15-15-15h-7v-19h6c8 0 14-6 14-14 0-8-6-14-14-14-6 0-11 3-13 8l-17-10c6-11 17-17 30-17 19 0 34 14 34 33 0 9-4 18-11 25-4 3-8 5-12 6z" fill="#ffffff" opacity=".92"/>
+</svg>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Columnas opcionales FE CR en la lista de contactos: catálogo (nombres), no códigos Char -->
+    <record id="view_partner_tree_fe_cr" model="ir.ui.view">
+        <field name="name">res.partner.list.fe.cr</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="action_fe_rellenar_m2o_ubicacion_y_pais_cr"
+                            type="object"
+                            string="Rellenar ubicación CR desde códigos"
+                            display="always"
+                            groups="account.group_account_invoice"/>
+                </header>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="l10n_cr_cedula_tipo"
+                       string="Tipo id. CR"
+                       optional="show"
+                       groups="account.group_account_invoice"/>
+                <field name="l10n_cr_acepta_doc_electronico"
+                       optional="show"
+                       groups="account.group_account_invoice"/>
+                <field name="l10n_cr_emite_doc_electronico"
+                       optional="show"
+                       groups="account.group_account_invoice"/>
+                <field name="l10n_cr_ubicacion_provincia_id"
+                       string="Provincia"
+                       optional="show"
+                       groups="account.group_account_invoice"/>
+                <field name="l10n_cr_ubicacion_canton_id"
+                       string="Cantón"
+                       optional="show"
+                       groups="account.group_account_invoice"/>
+                <field name="l10n_cr_ubicacion_distrito_id"
+                       string="Distrito"
+                       optional="show"
+                       groups="account.group_account_invoice"/>
+                <field name="l10n_cr_barrio_id"
+                       string="Barrio o poblado"
+                       optional="show"
+                       groups="account.group_account_invoice"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

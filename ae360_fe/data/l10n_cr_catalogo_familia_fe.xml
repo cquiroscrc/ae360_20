@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="familia_fe_nota5_condicion_venta" model="l10n_cr.catalogo_familia_fe">
+        <field name="codigo">nota5_condicion_venta</field>
+        <field name="nombre">Condición de venta</field>
+        <field name="nota">Nota 5 — CondicionVenta</field>
+    </record>
+    <record id="familia_fe_medio_pago" model="l10n_cr.catalogo_familia_fe">
+        <field name="codigo">medio_pago</field>
+        <field name="nombre">Medio de pago</field>
+        <field name="nota">Forma de pago del comprobante</field>
+    </record>
+    <record id="familia_fe_nota9_codigo_referencia" model="l10n_cr.catalogo_familia_fe">
+        <field name="codigo">nota9_codigo_referencia</field>
+        <field name="nombre">Código de referencia (NC/ND)</field>
+        <field name="nota">Nota 9 — InformacionReferencia / Codigo</field>
+    </record>
+    <record id="familia_fe_nota10_tipo_doc_referencia" model="l10n_cr.catalogo_familia_fe">
+        <field name="codigo">nota10_tipo_doc_referencia</field>
+        <field name="nombre">Tipo documento referenciado</field>
+        <field name="nota">Nota 10 — TipoDocIR</field>
+    </record>
+    <record id="familia_fe_nota10_1_tipo_doc_exoneracion" model="l10n_cr.catalogo_familia_fe">
+        <field name="codigo">nota10_1_tipo_doc_exoneracion</field>
+        <field name="nombre">Tipo documento exoneración</field>
+        <field name="nota">Nota 10.1 — TipoDocumento</field>
+    </record>
+    <record id="familia_fe_nota23_institucion_exoneracion" model="l10n_cr.catalogo_familia_fe">
+        <field name="codigo">nota23_institucion_exoneracion</field>
+        <field name="nombre">Institución exoneración</field>
+        <field name="nota">Nota 23 — EmisorDocumento</field>
+    </record>
+    <record id="familia_fe_nota20_tipo_descuento" model="l10n_cr.catalogo_familia_fe">
+        <field name="codigo">nota20_tipo_descuento</field>
+        <field name="nombre">Tipo de descuento (línea)</field>
+        <field name="nota">Nota 20 — Descuento / CodigoDescuento</field>
+    </record>
+    <record id="familia_fe_tipo_identificacion_cr" model="l10n_cr.catalogo_familia_fe">
+        <field name="codigo">tipo_identificacion_cr</field>
+        <field name="nombre">Tipo de identificación (CR)</field>
+        <field name="nota">Nota 4 — Identificacion/Tipo (emisor y receptor)</field>
+    </record>
+    <record id="familia_fe_tipo_comprobante_fe" model="l10n_cr.catalogo_familia_fe">
+        <field name="codigo">tipo_comprobante_fe</field>
+        <field name="nombre">Tipo de comprobante electrónico</field>
+        <field name="nota">Códigos 01–09 — consecutivo y secuencias Odoo fe.XX</field>
+    </record>
+
+</odoo>

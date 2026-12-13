@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════ Acción de ventana reutilizada ═══════ -->
+
+    <record id="action_ir_sequence_fe_mantenimiento" model="ir.actions.act_window">
+        <field name="name">Secuencias FE (Hacienda)</field>
+        <field name="res_model">ir.sequence</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('code', '=like', 'fe.%'), ('company_id', '!=', False)]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Secuencias activas del consecutivo electrónico por compañía (<code>fe.XX.id_compañía</code>).
+            </p>
+            <p>
+                Las plantillas globales <code>fe.XX</code> (sin compañía) son solo valores por defecto al instalar;
+                la emisión usa siempre la secuencia de su compañía.
+            </p>
+            <p>
+                El formato de 20 dígitos usa sucursal y caja Hacienda (pestaña «Consecutivos»).
+                Cada caja tiene su propia numeración por tipo de comprobante.
+            </p>
+        </field>
+    </record>
+
+    <!-- ═══════ App raíz AE360 FE ═══════ -->
+
+    <record id="menu_ae360_fe_app_raiz" model="ir.ui.menu">
+        <field name="name">AE360 FE</field>
+        <field name="sequence">15</field>
+        <field name="parent_id" eval="False"/>
+        <field name="web_icon">ae360_fe,static/src/img/icon.png</field>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system'), ref('account.group_account_manager'), ref('account.group_account_invoice')])]"/>
+    </record>
+
+    <menuitem
+        id="menu_ae360_fe_nav_dashboard"
+        name="Panel"
+        parent="menu_ae360_fe_app_raiz"
+        action="ae360_fe.action_fe_dashboard"
+        sequence="5"
+    />
+
+    <!-- ═══════ Contabilidad Odoo ═══════ -->
+
+    <menuitem
+        id="menu_ae360_fe_nav_odoo_hub"
+        name="Contabilidad"
+        parent="menu_ae360_fe_app_raiz"
+        sequence="15"
+    />
+
+    <menuitem id="menu_ae360_fe_nav_facturas_odoo"  name="Facturas de cliente" parent="menu_ae360_fe_nav_odoo_hub" action="account.action_move_out_invoice"                  sequence="10"/>
+    <menuitem id="menu_ae360_fe_nav_notas_credito_odoo" name="Notas de crédito" parent="menu_ae360_fe_nav_odoo_hub" action="account.action_move_out_refund_type_non_legacy" sequence="15"/>
+    <menuitem id="menu_ae360_fe_nav_clientes_odoo"  name="Clientes"            parent="menu_ae360_fe_nav_odoo_hub" action="account.res_partner_action_customer"              sequence="20"/>
+    <menuitem id="menu_ae360_fe_nav_productos_odoo" name="Productos"           parent="menu_ae360_fe_nav_odoo_hub" action="product.product_template_action"                   sequence="30"/>
+
+    <!-- ═══════ Mantenimiento FE ═══════ -->
+
+    <menuitem
+        id="menu_ae360_fe_nav_mantenimiento_fe"
+        name="Mantenimiento FE"
+        parent="menu_ae360_fe_app_raiz"
+        sequence="25"
+        groups="base.group_system,account.group_account_manager,account.group_account_invoice"
+    />
+
+    <!-- Catálogos FE → Listas normativas -->
+    <record id="menu_ae360_fe_nav_catalogos_hub" model="ir.ui.menu">
+        <field name="name">Listas normativas</field>
+        <field name="parent_id" ref="menu_ae360_fe_nav_mantenimiento_fe"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <menuitem id="menu_ae360_fe_nav_cabys"       name="Catálogo CABYS"                       parent="menu_ae360_fe_nav_catalogos_hub" action="ae360_fe.action_l10n_cr_cabys_catalog"          sequence="10" groups="base.group_system,account.group_account_manager,account.group_account_invoice"/>
+    <menuitem id="menu_ae360_fe_nav_ciiu"        name="Correspondencia CIIU (ATV / TRIBU-CR)" parent="menu_ae360_fe_nav_catalogos_hub" action="ae360_fe.action_l10n_cr_ciiu_correspondencia"    sequence="12" groups="base.group_system,account.group_account_manager,account.group_account_invoice"/>
+    <menuitem id="menu_ae360_fe_nav_ubicaciones" name="Ubicaciones CR"                        parent="menu_ae360_fe_nav_catalogos_hub" action="ae360_fe.action_l10n_cr_ubicacion_barrio"        sequence="20" groups="base.group_system,account.group_account_manager,account.group_account_invoice"/>
+
+    <record id="menu_l10n_cr_forma_farmaceutica" model="ir.ui.menu">
+        <field name="name">Formas farmacéuticas</field>
+        <field name="parent_id" ref="menu_ae360_fe_nav_catalogos_hub"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="menu_l10n_cr_tipo_transaccion_fe" model="ir.ui.menu">
+        <field name="name">Tipos de transacción FE</field>
+        <field name="parent_id" ref="menu_ae360_fe_nav_catalogos_hub"/>
+        <field name="sequence">45</field>
+    </record>
+    <record id="menu_l10n_cr_unidad_medida_fe" model="ir.ui.menu">
+        <field name="name">Unidades de medida FE</field>
+        <field name="parent_id" ref="menu_ae360_fe_nav_catalogos_hub"/>
+        <field name="sequence">50</field>
+    </record>
+    <record id="menu_l10n_cr_tipo_codigo_comercial_fe" model="ir.ui.menu">
+        <field name="name">Tipos de código comercial FE</field>
+        <field name="parent_id" ref="menu_ae360_fe_nav_catalogos_hub"/>
+        <field name="sequence">55</field>
+    </record>
+    <record id="menu_l10n_cr_tipo_documento_otros_cargos_fe" model="ir.ui.menu">
+        <field name="name">Tipos de documento otros cargos FE</field>
+        <field name="parent_id" ref="menu_ae360_fe_nav_catalogos_hub"/>
+        <field name="sequence">58</field>
+    </record>
+    <record id="menu_l10n_cr_codigo_catalogo_fe" model="ir.ui.menu">
+        <field name="name">Códigos de catálogo FE</field>
+        <field name="parent_id" ref="menu_ae360_fe_nav_catalogos_hub"/>
+        <field name="sequence">60</field>
+    </record>
+    <record id="menu_l10n_cr_catalogo_familia_fe" model="ir.ui.menu">
+        <field name="name">Catálogo familia FE</field>
+        <field name="parent_id" ref="menu_ae360_fe_nav_catalogos_hub"/>
+        <field name="sequence">65</field>
+    </record>
+
+    <!-- Catálogos FE → Sincronización -->
+    <menuitem
+        id="menu_ae360_fe_nav_sync_hub"
+        name="Sincronización"
+        parent="menu_ae360_fe_nav_mantenimiento_fe"
+        sequence="15"
+        groups="base.group_system,account.group_account_manager"
+    />
+
+    <menuitem id="menu_ae360_fe_nav_inicializacion_catalogos" name="Inicializar catálogos FE"                  parent="menu_ae360_fe_nav_sync_hub" action="ae360_fe.action_ae360_fe_inicializacion_catalogos_wizard"                sequence="3"  groups="base.group_system,account.group_account_manager,account.group_account_invoice"/>
+    <menuitem id="menu_ae360_fe_nav_sincronizar_ciiu"         name="Sincronizar correspondencia CIIU"           parent="menu_ae360_fe_nav_sync_hub" action="ae360_fe.action_ae360_fe_sincronizacion_ciiu_wizard"                    sequence="13" groups="base.group_system,account.group_account_manager"/>
+    <menuitem id="menu_fe_sincronizacion_xsd_v44"             name="Sincronizar esquemas XSD v4.4"              parent="menu_ae360_fe_nav_sync_hub" action="action_ae360_fe_sincronizacion_xsd_wizard"                             sequence="30" groups="base.group_system,account.group_account_manager"/>
+    <menuitem id="menu_fe_sincronizacion_forma_farmaceutica"  name="Sincronizar formas farmacéuticas (Nota 9)"  parent="menu_ae360_fe_nav_sync_hub" action="action_ae360_fe_sincronizacion_forma_farmaceutica_wizard"               sequence="35" groups="base.group_system,account.group_account_manager"/>
+    <menuitem id="menu_ae360_fe_nav_reparar_cabys"            name="Reparar lista CABYS"                        parent="menu_ae360_fe_nav_sync_hub" action="ae360_fe.action_reparar_vistas_lista_cabys_wizard"                      sequence="40" groups="base.group_system"/>
+
+    <!-- Secuencias -->
+    <menuitem
+        id="menu_ae360_fe_nav_secuencias_fe"
+        name="Secuencias FE (Hacienda)"
+        parent="menu_ae360_fe_nav_mantenimiento_fe"
+        action="action_ir_sequence_fe_mantenimiento"
+        sequence="20"
+        groups="base.group_system,account.group_account_manager,account.group_account_invoice"
+    />
+
+    <!-- Reparar menú app (accesible desde Mantenimiento) -->
+    <menuitem
+        id="menu_ae360_fe_nav_reparar_menu"
+        name="Reparar menú aplicación"
+        parent="menu_ae360_fe_nav_mantenimiento_fe"
+        action="action_ae360_fe_reparar_menu_app"
+        sequence="90"
+        groups="base.group_system"
+    />
+
+    <!-- ═══════ Configuración Odoo ═══════ -->
+
+    <menuitem
+        id="menu_ae360_fe_nav_config_odoo_hub"
+        name="Configuración"
+        parent="menu_ae360_fe_app_raiz"
+        sequence="90"
+        groups="account.group_account_manager,base.group_system"
+    />
+
+    <menuitem id="menu_ae360_fe_nav_ajustes_contabilidad" name="Ajustes (Contabilidad)" parent="menu_ae360_fe_nav_config_odoo_hub" action="account.action_account_config"       sequence="10" groups="base.group_system"/>
+    <menuitem id="menu_ae360_fe_nav_diarios"              name="Diarios contables"       parent="menu_ae360_fe_nav_config_odoo_hub" action="account.action_account_journal_form" sequence="20" groups="account.group_account_manager"/>
+    <menuitem id="menu_ae360_fe_nav_impuestos"            name="Impuestos"               parent="menu_ae360_fe_nav_config_odoo_hub" action="account.action_tax_form"             sequence="30" groups="account.group_account_manager"/>
+    <menuitem id="menu_ae360_fe_nav_companias"            name="Compañías"               parent="menu_ae360_fe_nav_config_odoo_hub" action="base.action_res_company_form"        sequence="40" groups="base.group_system"/>
+
+</odoo>

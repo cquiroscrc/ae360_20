@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Vista de lista del panel de recepción
+         ================================================================ -->
+    <record id="view_fe_reception_list" model="ir.ui.view">
+        <field name="name">fe.reception.list</field>
+        <field name="model">fe.reception</field>
+        <field name="arch" type="xml">
+            <list string="Recepción de comprobantes"
+                  decoration-warning="dias_para_responder &gt;= 0 and dias_para_responder &lt;= 2 and estado in ['nuevo','borrador']"
+                  decoration-danger="dias_para_responder &lt; 0 and estado in ['nuevo','borrador']"
+                  decoration-muted="estado in ['respondido']"
+            >
+                <!-- Canal de origen (icono) -->
+                <field name="canal_origen" widget="badge" optional="show" string="Canal"/>
+                <field name="emisor_nombre" string="Emisor"/>
+                <field name="emisor_cedula_numero" string="Cédula emisor" optional="hide"/>
+                <field name="partner_id" string="Proveedor Odoo"/>
+                <field name="tipo_comprobante" string="Tipo" optional="show"/>
+                <field name="total_comprobante" string="Total" sum="Total" widget="monetary"/>
+                <field name="codigo_moneda" optional="hide"/>
+                <field name="fecha_emision" string="Fecha emisión"/>
+                <field name="dias_para_responder" string="Días" optional="show"/>
+                <field name="fecha_limite_respuesta" string="Límite" optional="show"/>
+                <field name="estado" widget="badge"
+                    decoration-success="estado in ['aceptado','aceptado_p','respondido']"
+                    decoration-warning="estado in ['nuevo','borrador']"
+                    decoration-danger="estado == 'rechazado'"
+                    decoration-muted="estado == 'error'"
+                />
+                <field name="move_id" string="Factura creada" optional="show"/>
+                <field name="auto_respuesta_aplicada" optional="hide"/>
+                <field name="auto_respuesta_politica" optional="hide"/>
+                <field name="api_sync_at" string="Sync API" optional="hide"/>
+                <!-- Botones inline -->
+                <button name="action_crear_factura_proveedor" type="object" string="Crear factura"
+                        class="btn-secondary btn-sm"
+                        invisible="move_id or not xml_comprobante"
+                />
+                <button name="action_auto_responder" type="object" string="Auto-responder"
+                        class="btn-secondary btn-sm"
+                        invisible="not xml_comprobante or respuesta_enviada or dias_para_responder &lt; 0"
+                />
+                <button name="action_aceptar" type="object" string="Aceptar"
+                        class="btn-success btn-sm"
+                        invisible="estado not in ['nuevo', 'borrador'] or dias_para_responder &lt; 0"
+                        confirm="¿Aceptar este comprobante y enviar confirmación a Hacienda?"
+                />
+                <button name="action_rechazar" type="object" string="Rechazar"
+                        class="btn-danger btn-sm"
+                        invisible="estado not in ['nuevo', 'borrador'] or dias_para_responder &lt; 0"
+                />
+            </list>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Vista de formulario con detalle completo
+         ================================================================ -->
+    <record id="view_fe_reception_form" model="ir.ui.view">
+        <field name="name">fe.reception.form</field>
+        <field name="model">fe.reception</field>
+        <field name="arch" type="xml">
+            <form string="Comprobante recibido">
+                <header>
+                    <button name="action_aceptar" type="object"
+                            string="Aceptar comprobante"
+                            class="btn-success"
+                            invisible="estado not in ['nuevo', 'borrador']"
+                            confirm="¿Aceptar y enviar confirmación a Hacienda?"
+                    />
+                    <button name="action_aceptar_parcial" type="object"
+                            string="Aceptar parcialmente"
+                            invisible="estado not in ['nuevo', 'borrador']"
+                    />
+                    <button name="action_rechazar" type="object"
+                            string="Rechazar"
+                            class="btn-danger"
+                            invisible="estado not in ['nuevo', 'borrador']"
+                    />
+                    <field name="estado" widget="statusbar"
+                           statusbar_visible="nuevo,borrador,respondido"/>
+                </header>
+                <sheet>
+                    <!-- Plazo Hacienda ya vencido (histórico o carga tardía) -->
+                    <div class="alert alert-danger" role="alert"
+                         invisible="estado not in ['nuevo', 'borrador'] or dias_para_responder >= 0">
+                        <strong>Plazo vencido:</strong>
+                        La fecha límite para aceptar o rechazar ante Hacienda fue el
+                        <field name="fecha_limite_respuesta" readonly="1" nolabel="1"/>.
+                        Han transcurrido
+                        <field name="dias_transcurridos_tras_vencimiento_plazo" readonly="1" nolabel="1"/>
+                        días desde entonces.
+                        Fuera de ese plazo, el comprobante ya no es válido para ser aceptado o rechazado
+                        ante Hacienda con los efectos tributarios habituales: no sirve como respaldo
+                        ordinario de crédito fiscal por respuesta fuera de término.
+                        Si debe regularizar la operación, coordine con el proveedor y su asesor tributario.
+                    </div>
+                    <!-- Alerta solo si quedan 0, 1 o 2 días (plazo próximo) -->
+                    <div class="alert alert-warning" role="alert"
+                         invisible="estado not in ['nuevo', 'borrador'] or dias_para_responder &lt; 0 or dias_para_responder > 2">
+                        <strong>Atención — plazo próximo:</strong>
+                        Debe aceptar o rechazar ante Hacienda antes del
+                        <field name="fecha_limite_respuesta" readonly="1" nolabel="1"/>.
+                        Quedan
+                        <field name="dias_para_responder" readonly="1" nolabel="1"/>
+                        día(s) para responder.
+                        Sin respuesta oportuna, puede afectarse el crédito fiscal.
+                    </div>
+                    <div class="alert alert-info" role="status"
+                         invisible="xml_comprobante">
+                        <strong>Resumen API detectado:</strong> Hacienda reportó este documento
+                        en <field name="api_sync_at" readonly="1" nolabel="1"/>, pero el API
+                        oficial no expone el XML completo. Adjunte el XML por correo o use
+                        "Subir XML manualmente" para crear la factura de proveedor y responder
+                        a Hacienda.
+                    </div>
+                    <div class="alert alert-success" role="status"
+                         invisible="not auto_respuesta_aplicada">
+                        <strong>Auto-respuesta aplicada:</strong>
+                        <field name="auto_respuesta_politica" readonly="1" nolabel="1"/>
+                        en <field name="auto_respuesta_fecha" readonly="1" nolabel="1"/>.
+                    </div>
+
+                    <group>
+                        <group string="Identificación">
+                            <field name="clave" readonly="1"/>
+                            <field name="consecutivo_emisor" readonly="1"/>
+                            <field name="tipo_comprobante" readonly="1"/>
+                            <field name="canal_origen" readonly="1"/>
+                            <field name="fecha_emision" readonly="1"/>
+                            <field name="fecha_recepcion" readonly="1"/>
+                        </group>
+                        <group string="Emisor">
+                            <field name="emisor_nombre" readonly="1"/>
+                            <field name="emisor_cedula_tipo" readonly="1"/>
+                            <field name="emisor_cedula_numero" readonly="1"/>
+                            <field name="emisor_correo" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="partner_sin_mapear" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Montos">
+                            <field name="total_comprobante" readonly="1"/>
+                            <field name="total_comprobante_crc" readonly="1"/>
+                            <field name="total_impuesto" readonly="1"/>
+                            <field name="codigo_moneda" readonly="1"/>
+                            <field name="tipo_cambio" readonly="1"
+                                   invisible="codigo_moneda == 'CRC'"/>
+                        </group>
+                        <group string="Respuesta">
+                            <field name="respuesta_enviada" readonly="1"/>
+                            <field name="mensaje_respuesta" readonly="1"/>
+                            <field name="fecha_respuesta" readonly="1"/>
+                            <field name="consecutivo_receptor" readonly="1"/>
+                            <field name="detectado_api" readonly="1"/>
+                            <field name="api_sync_at" readonly="1"/>
+                            <field name="auto_respuesta_aplicada" readonly="1"/>
+                            <field name="auto_respuesta_politica" readonly="1"
+                                   invisible="not auto_respuesta_aplicada"/>
+                            <field name="auto_respuesta_fecha" readonly="1"
+                                   invisible="not auto_respuesta_aplicada"/>
+                            <field name="auto_respuesta_detalle" readonly="1"
+                                   invisible="not auto_respuesta_detalle"/>
+                        </group>
+                    </group>
+                    <group string="Documentos relacionados">
+                        <field name="move_id" readonly="1"/>
+                        <button name="action_crear_factura_proveedor" type="object"
+                                string="Crear factura de proveedor"
+                                class="btn-secondary"
+                                invisible="move_id or not xml_comprobante"
+                        />
+                        <button name="action_auto_responder" type="object"
+                                string="Aplicar auto-respuesta"
+                                class="btn-secondary"
+                                invisible="not xml_comprobante or respuesta_enviada"
+                        />
+                        <field name="xml_comprobante" widget="binary"
+                               filename="xml_comprobante_fname" readonly="1"
+                               string="XML del comprobante"/>
+                        <field name="xml_mensaje_receptor" widget="binary"
+                               filename="xml_mensaje_receptor_fname" readonly="1"
+                               string="XML confirmación enviada (clave-consecutivo.xml)"
+                               invisible="not xml_mensaje_receptor"/>
+                        <field name="xml_respuesta_mensaje_receptor" widget="binary"
+                               filename="xml_respuesta_mensaje_receptor_fname" readonly="1"
+                               string="XML respuesta confirmación (clave-consecutivo_respuesta.xml)"
+                               invisible="not xml_respuesta_mensaje_receptor"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Filtros de búsqueda
+         ================================================================ -->
+    <record id="view_fe_reception_search" model="ir.ui.view">
+        <field name="name">fe.reception.search</field>
+        <field name="model">fe.reception</field>
+        <field name="arch" type="xml">
+            <search string="Buscar comprobantes recibidos">
+                <field name="clave" string="Clave"/>
+                <field name="emisor_nombre" string="Emisor"/>
+                <field name="emisor_cedula_numero" string="Cédula emisor"/>
+                <field name="partner_id" string="Proveedor Odoo"/>
+                <separator/>
+                <filter string="Todos" name="todos" domain="[]"/>
+                <filter string="Por revisar" name="por_revisar"
+                        domain="[('estado', 'in', ['nuevo','borrador'])]"/>
+                <filter string="Próximos a vencer (≤2 días)" name="proximos_vencer"
+                        domain="['&amp;', '&amp;', ('estado', 'in', ['nuevo','borrador']), ('fecha_limite_respuesta', '!=', False), ('fecha_limite_respuesta', '&lt;=', (context_today() + datetime.timedelta(days=2)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Sin proveedor Odoo" name="sin_proveedor"
+                        domain="[('partner_sin_mapear', '=', True)]"/>
+                <filter string="Vencidos" name="vencidos"
+                        domain="['&amp;', '&amp;', ('estado', 'in', ['nuevo','borrador']), ('fecha_limite_respuesta', '!=', False), ('fecha_limite_respuesta', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Canal API Hacienda" name="canal_api" domain="[('canal_origen','=','api')]"/>
+                <filter string="Canal correo" name="canal_correo" domain="[('canal_origen','=','correo')]"/>
+                <filter string="Carga manual" name="canal_manual" domain="[('canal_origen','=','manual')]"/>
+                <separator/>
+                <filter string="Hoy" name="hoy"
+                        domain="[('fecha_recepcion', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                <group>
+                    <filter string="Estado" name="group_estado" context="{'group_by': 'estado'}"/>
+                    <filter string="Emisor" name="group_emisor" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Canal" name="group_canal" context="{'group_by': 'canal_origen'}"/>
+                    <filter string="Fecha emisión" name="group_fecha" context="{'group_by': 'fecha_emision:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción principal -->
+    <record id="action_fe_reception" model="ir.actions.act_window">
+        <field name="name">Recepción de comprobantes</field>
+        <field name="res_model">fe.reception</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fe_reception_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay comprobantes recibidos pendientes
+            </p>
+            <p>
+                El cron consulta el resumen oficial en Hacienda cada 10 minutos.
+                Si el XML completo no llega por correo, también puede adjuntarlo
+                manualmente con el botón "Subir XML".
+            </p>
+        </field>
+    </record>
+
+</odoo>

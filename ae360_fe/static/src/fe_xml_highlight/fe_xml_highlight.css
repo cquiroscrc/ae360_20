@@ -1,0 +1,109 @@
+.o_web_client .o_fe_xml_highlight_wrap {
+    width: 100%;
+    max-width: 100%;
+}
+
+.o_web_client .o_fe_xml_highlight_pre {
+    white-space: pre;
+    tab-size: 2;
+    line-height: 1.45;
+    min-height: 16rem;
+    max-height: 70vh;
+    overflow: auto;
+    resize: vertical;
+    font-size: 0.8125rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color, #dee2e6);
+    border-radius: 0.375rem;
+    background: var(--o-view-background-color, #f8f9fa);
+    color: var(--body-color, #212529);
+}
+
+.o_web_client .o_fe_xml_highlight_pre code {
+    font-family: inherit;
+    font-size: inherit;
+    background: transparent;
+    color: inherit;
+}
+
+.o_web_client .o_fe_xml_tag {
+    color: #0550ae;
+    font-weight: 600;
+}
+
+.o_web_client .o_fe_xml_punct {
+    color: #57606a;
+}
+
+.o_web_client .o_fe_xml_attr-name {
+    color: #953800;
+}
+
+.o_web_client .o_fe_xml_attr-val {
+    color: #116329;
+}
+
+.o_web_client .o_fe_xml_decl {
+    color: #6e7781;
+    font-style: italic;
+}
+
+html[data-color-scheme="dark"] .o_web_client .o_fe_xml_highlight_pre,
+.o_dark .o_web_client .o_fe_xml_highlight_pre {
+    background: #161b22;
+    border-color: #30363d;
+    color: #e6edf3;
+}
+
+html[data-color-scheme="dark"] .o_web_client .o_fe_xml_tag,
+.o_dark .o_web_client .o_fe_xml_tag {
+    color: #79c0ff;
+}
+
+html[data-color-scheme="dark"] .o_web_client .o_fe_xml_attr-name,
+.o_dark .o_web_client .o_fe_xml_attr-name {
+    color: #ffa657;
+}
+
+html[data-color-scheme="dark"] .o_web_client .o_fe_xml_attr-val,
+.o_dark .o_web_client .o_fe_xml_attr-val {
+    color: #7ee787;
+}
+
+/* Modal FE: XML con tema oscuro coherente con el dashboard */
+.o_web_client .o_fe_emision_modal .o_fe_xml_highlight_pre,
+.o_web_client .o_fe_documentos_modal .o_fe_xml_highlight_pre {
+    background: #0d1117 !important;
+    color: #e6edf3 !important;
+    border-color: #30363d !important;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_xml_highlight_pre code,
+.o_web_client .o_fe_documentos_modal .o_fe_xml_highlight_pre code {
+    color: #e6edf3 !important;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_xml_highlight_pre .o_fe_xml_tag,
+.o_web_client .o_fe_documentos_modal .o_fe_xml_highlight_pre .o_fe_xml_tag {
+    color: #79c0ff !important;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_xml_highlight_pre .o_fe_xml_punct,
+.o_web_client .o_fe_documentos_modal .o_fe_xml_highlight_pre .o_fe_xml_punct {
+    color: #8b949e !important;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_xml_highlight_pre .o_fe_xml_attr-name,
+.o_web_client .o_fe_documentos_modal .o_fe_xml_highlight_pre .o_fe_xml_attr-name {
+    color: #ffa657 !important;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_xml_highlight_pre .o_fe_xml_attr-val,
+.o_web_client .o_fe_documentos_modal .o_fe_xml_highlight_pre .o_fe_xml_attr-val {
+    color: #7ee787 !important;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_xml_highlight_pre .o_fe_xml_decl,
+.o_web_client .o_fe_documentos_modal .o_fe_xml_highlight_pre .o_fe_xml_decl {
+    color: #6e7681 !important;
+}

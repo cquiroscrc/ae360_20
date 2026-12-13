@@ -1,0 +1,1842 @@
+/* Dashboard FE — AE360: alineado al backend Odoo (Bootstrap / webclient); Pine opcional vía --my-theme-* */
+
+.o_web_client .o_action_manager .o_fe_dashboard {
+    --o-fe-dash-border: var(--tt-form-border, var(--bs-border-color, #dee2e6));
+    --o-fe-dash-border-emphasis: var(--tt-form-border, var(--bs-border-color-translucent, rgba(0, 0, 0, 0.12)));
+    --o-fe-dash-border-strong: var(--bs-border-color, #dee2e6);
+    --o-fe-dash-border-soft: var(--bs-border-color-translucent, rgba(0, 0, 0, 0.08));
+    --o-fe-dash-border-muted: var(--bs-border-color-translucent, rgba(0, 0, 0, 0.1));
+    --o-fe-dash-border-faint: var(--bs-border-color-translucent, rgba(0, 0, 0, 0.06));
+    --o-fe-dash-border-card: var(--bs-border-color-translucent, rgba(0, 0, 0, 0.08));
+    --o-fe-dash-surface: var(--my-theme-surface-muted, var(--bs-body-bg, #ffffff));
+    --o-fe-dash-surface-header: var(--my-theme-surface-muted, var(--bs-tertiary-bg, #f8f9fa));
+    --o-fe-dash-text: var(--my-theme-text, var(--bs-body-color, #212529));
+    --o-fe-dash-text-strong: var(--my-theme-text, var(--bs-emphasis-color, #212529));
+    --o-fe-dash-text-muted: var(--my-theme-muted, var(--bs-secondary-color, #6c757d));
+    --o-fe-dash-muted: var(--my-theme-muted, var(--bs-secondary-color, #6c757d));
+    --o-fe-dash-primary: var(--my-theme-primary, var(--bs-primary, #71639e));
+    --o-fe-dash-link: var(--my-theme-link, var(--bs-link-color, #66598f));
+    --o-fe-dash-bg: var(--my-theme-bg, transparent);
+    --o-fe-dash-list-header-bg: var(
+        --my-theme-list-header-bg,
+        var(--bs-tertiary-bg, #f8f9fa)
+    );
+    --o-fe-dash-list-header-text: var(
+        --my-theme-list-header-text,
+        var(--bs-body-color, #212529)
+    );
+    --o-fe-dash-touch-min: 2.75rem;
+    color: var(--o-fe-dash-text);
+}
+
+/* Rellena el alto del área de acción y deja el pie al final (no un “agujero” bajo el pie) */
+.o_web_client .o_action_manager:has(.o_fe_dashboard) {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-height: 0;
+}
+
+.o_web_client .o_action_manager:has(.o_fe_dashboard) .o_content,
+.o_web_client .o_action_manager:has(.o_fe_dashboard) .o_view_container,
+.o_web_client .o_action_manager:has(.o_fe_dashboard) .o_view,
+.o_web_client .o_action_manager:has(.o_fe_dashboard) .o_action {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-height: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard.o_fe_dashboard_columna {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cuerpo_flex {
+    min-height: 0;
+    min-width: 0;
+    padding-bottom: 0;
+}
+
+/* Contenido de pestañas: el scroll lo resuelve cada pestaña; el form no debe desbordar. */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_pestanas_cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard:has(.o_fe_registro_envios_panel:not(.d-none)),
+.o_web_client .o_content .o_fe_dashboard:has(.o_fe_registro_envios_panel:not(.d-none)) {
+    overflow: hidden !important;
+}
+
+.o_web_client .o_action_manager:has(.o_fe_registro_envios_panel:not(.d-none)) .o_content,
+.o_web_client .o_action_manager:has(.o_fe_registro_envios_panel:not(.d-none)) .o_action,
+.o_web_client .o_action_manager:has(.o_fe_registro_envios_panel:not(.d-none)) .o_view_controller {
+    overflow: hidden !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_pestanas_cuerpo:has(.o_fe_registro_envios_panel:not(.d-none)) {
+    overflow: hidden;
+}
+
+/* Navegación interna (sustituye/ refuerza my_theme_subnav si no hay secciones) */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_menu_modulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--o-fe-dash-border);
+    background: var(--o-fe-dash-surface-header);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_menu_etiqueta {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--o-fe-dash-muted);
+    flex: 0 0 auto;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_menu_lista {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_pill {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--o-fe-dash-border);
+    background: var(--o-fe-dash-surface);
+    color: var(--o-fe-dash-text) !important;
+    cursor: pointer;
+    line-height: 1.3;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_pill:hover,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_pill:focus-visible {
+    border-color: var(--o-fe-dash-link);
+    color: var(--o-fe-dash-text-strong) !important;
+    outline: none;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_pill_activo {
+    cursor: default;
+    font-weight: 600;
+    border-color: var(--o-fe-dash-primary);
+    background: color-mix(in srgb, var(--o-fe-dash-primary) 14%, var(--o-fe-dash-surface));
+    color: var(--o-fe-dash-primary) !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard.o_fe_dashboard_raiz {
+    min-height: 400px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    /* Aire bajo el control panel (migas + título) y la barra de apps; evita título recortado */
+    padding-top: max(1.25rem, env(safe-area-inset-top, 0px)) !important;
+    padding-left: clamp(0.75rem, 2.5vw, 1.5rem) !important;
+    padding-right: clamp(0.75rem, 2.5vw, 1.5rem) !important;
+    padding-bottom: 1.5rem;
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+/* Contenedores del client action a veces recortan con overflow hidden (Pine) */
+.o_web_client .o_action_manager:has(.o_fe_dashboard) .o_content,
+.o_web_client .o_action_manager:has(.o_fe_dashboard) .o_action,
+.o_web_client .o_action_manager:has(.o_fe_dashboard) .o_view_controller {
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+}
+
+.o_web_client .o_action_manager .o_action:has(> .o_fe_dashboard),
+.o_web_client .o_action_manager .o_view:has(> .o_fe_dashboard) {
+    overflow: visible !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard,
+.o_web_client .o_content .o_fe_dashboard {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+}
+
+/* Cabecera: una fila compacta; no participa en el estiramiento flex del dashboard */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cabecera {
+    flex-shrink: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start;
+    gap: 0;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-height: 0;
+    margin-bottom: 1.25rem !important;
+    margin-top: 0;
+    padding: 1.15rem 1.15rem 1.2rem !important;
+    position: relative;
+    z-index: 1;
+    border-radius: 0.5rem;
+    border: 1px solid var(--o-fe-dash-border-strong);
+    background-color: var(--o-fe-dash-surface-header) !important;
+    color: var(--o-fe-dash-text) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    overflow: visible !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_fila_superior {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 1.25rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_fila_superior--compacta {
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_grupo_fecha--inline {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    min-width: max-content;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_grupo_fecha--inline .o_fe_dashboard_etiqueta_fecha {
+    white-space: nowrap;
+    font-size: 0.75rem;
+    color: var(--o-fe-dash-muted) !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_boton_buscar_fecha {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_fila_superior--compacta .o_fe_dashboard_barra_herramientas {
+    align-self: center;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cabecera {
+    padding: 0.85rem 1.15rem !important;
+}
+
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_version {
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    color: var(--o-fe-dash-muted) !important;
+    opacity: 0.95;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_barra_herramientas {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1 1 auto;
+    gap: 0.5rem;
+    margin-left: auto;
+    max-width: 100%;
+    min-width: 0;
+    overflow: visible;
+    padding-bottom: 0.1rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_barra_herramientas .o_fe_dashboard_selector_fecha {
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    width: auto;
+    min-width: 10.75rem;
+    max-width: none;
+}
+
+@media (max-width: 767.98px) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_fila_superior {
+        flex-wrap: wrap;
+    }
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_grupo_fecha {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    flex: 0 1 auto;
+    min-width: min(100%, 12.5rem);
+    max-width: 100%;
+    z-index: 2;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_fila_superior label,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_fila_superior input {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_etiqueta_fecha {
+    color: var(--o-fe-dash-text) !important;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.2;
+    display: block;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_selector_fecha {
+    width: 100%;
+    max-width: 14rem !important;
+    min-height: 2.35rem !important;
+    min-width: 10.5rem;
+    color-scheme: light;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_selector_fecha::-webkit-calendar-picker-indicator {
+    opacity: 0.95;
+    cursor: pointer;
+}
+
+
+/* Pie: versión bajo el área scrollable (dentro de main), sin solapar cards */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_pie {
+    margin-top: 0 !important;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+    clear: both;
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid var(--o-fe-dash-border-soft);
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--o-fe-dash-bg);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_pie_texto {
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    color: var(--o-fe-dash-muted) !important;
+    opacity: 0.95;
+}
+
+/* Aire bajo la última fila de cards dentro del scroll (el pie ya no compite por el mismo flujo) */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tab_catalogos {
+    padding-bottom: 0.5rem;
+}
+
+.o_fe_dashboard_cargando {
+    min-height: 160px;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .card {
+    transition: box-shadow 0.15s ease;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tarjeta_tabla {
+    overflow: visible !important;
+    max-width: 100%;
+}
+
+/* Sustituye bg-secondary-subtle + table-light: sin banda blanca en Pine oscuro */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_card_cabecera {
+    background-color: var(--o-fe-dash-list-header-bg) !important;
+    color: var(--o-fe-dash-list-header-text) !important;
+    border-bottom-color: var(--o-fe-dash-border-strong) !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_titulo,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_ver_todos {
+    color: var(--o-fe-dash-list-header-text) !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_ver_todos:hover,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_ver_todos:focus {
+    color: var(--o-fe-dash-link) !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    background-color: var(--o-fe-dash-list-header-bg) !important;
+    color: var(--o-fe-dash-list-header-text) !important;
+    border-color: var(--o-fe-dash-border-muted) !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_comprobantes td,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_comprobantes tbody td {
+    vertical-align: middle;
+    font-size: 0.875rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_registro_envios_panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_registro_envios_panel.d-none {
+    display: none !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_registro_envios_panel .o_fe_registro_envios_card {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_registro_envios_panel .o_fe_dashboard_card_cabecera {
+    flex-shrink: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_registro_envios_cuerpo {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_registro_envios_cuerpo .o_fe_dashboard_barra_filtros,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_registro_envios_cuerpo .o_fe_dashboard_barra_filtros_inner {
+    flex-shrink: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_registro_envios_cuerpo .o_fe_dashboard_barra_filtros {
+    position: relative;
+    z-index: 6;
+    margin: 0 0 0.55rem;
+    padding: 0.7rem 0.9rem !important;
+    border-bottom: none !important;
+    border-radius: 0;
+    background: var(--o-fe-dash-surface-header);
+    box-shadow: 0 1px 0 var(--o-fe-dash-border-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_registro_envios_tabla_wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    max-height: none;
+    overflow: auto;
+    position: relative;
+    border-top: 1px solid var(--o-fe-dash-border-emphasis);
+    background: var(--bs-body-bg, var(--o-fe-dash-surface));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios {
+    min-width: 2180px;
+    width: max-content;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios th,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios td {
+    white-space: nowrap;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios thead tr:first-child th {
+    position: sticky;
+    top: 0;
+    z-index: 17;
+    box-shadow: 0 1px 0 var(--o-fe-dash-border-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios .o_fe_th_orden {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios thead tr:first-child th.text-end .o_fe_th_orden {
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios thead tr:first-child th.text-center .o_fe_th_orden {
+    width: 100%;
+    justify-content: center;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios .o_fe_th_flechas {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.55;
+    font-size: 0.7rem;
+    opacity: 0.42;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios .o_fe_th_flechas .o_fe_th_flecha_activa {
+    opacity: 1;
+    color: var(--o-fe-dash-link, #38bdf8);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios thead tr.o_fe_filter_row th {
+    position: sticky;
+    top: 2.35rem;
+    z-index: 16;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    padding: 0.28rem 0.3rem;
+    background-color: var(--o-fe-dash-list-header-bg) !important;
+    box-shadow: 0 1px 0 var(--o-fe-dash-border-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios .o_fe_filtro_columna_grupo {
+    display: flex;
+    align-items: stretch;
+    gap: 0.22rem;
+    min-width: 6.4rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios .o_fe_filtro_operador {
+    flex: 0 0 2.35rem;
+    width: 2.35rem;
+    max-width: 2.35rem;
+    padding: 0.12rem 0.1rem;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    text-align: center;
+    text-align-last: center;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios .o_fe_filtro_columna {
+    min-width: 4.1rem;
+    width: 100%;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.35rem;
+    line-height: 1.25;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios .o_fe_celda_tipo {
+    display: inline-block;
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios .o_fe_celda_factura {
+    display: inline-block;
+    max-width: 10.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tabla_envios .o_fe_celda_consecutivo {
+    display: inline-block;
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_celda_respuesta_hacienda {
+    min-width: 16rem;
+    max-width: 16rem;
+    white-space: normal;
+    position: relative;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_respuesta_hacienda_cell {
+    position: relative;
+    padding-bottom: 0.1rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_respuesta_hacienda_preview {
+    display: inline-block;
+    max-width: 15rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--o-fe-dash-text, #e2e8f0);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_respuesta_hacienda_hover {
+    position: absolute;
+    right: 0;
+    left: auto;
+    top: 100%;
+    z-index: 35;
+    width: min(44rem, 84vw);
+    max-height: min(24rem, 60vh);
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: none;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--o-fe-dash-border-emphasis);
+    background: var(--bs-body-bg, var(--o-fe-dash-surface));
+    box-shadow: var(--bs-box-shadow-lg, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+    white-space: normal;
+    word-break: break-word;
+    pointer-events: auto;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_respuesta_hacienda_cell:hover .o_fe_respuesta_hacienda_hover,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_respuesta_hacienda_cell:focus-within .o_fe_respuesta_hacienda_hover,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_respuesta_hacienda_hover:hover {
+    display: block;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_respuesta_hacienda_hover_titulo {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: var(--o-fe-dash-muted, #94a3b8);
+    margin-bottom: 0.35rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_respuesta_hacienda_hover_lista {
+    padding-left: 1rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_respuesta_hacienda_hover_lista li {
+    margin-bottom: 0.22rem;
+    line-height: 1.35;
+    color: var(--o-fe-dash-text, #e2e8f0);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tfoot_envios td {
+    background: var(--o-fe-dash-surface-header);
+    border-top: 1px solid var(--o-fe-dash-border-emphasis);
+    border-bottom: none;
+    position: sticky;
+    bottom: 0;
+    z-index: 16;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_filtros_meta {
+    gap: 0.55rem !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_filtro_kpi {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 0.4rem;
+    line-height: 1.2;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_filtro_kpi_label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: 0.78;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_filtro_kpi_valor {
+    font-size: 0.86rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_filtro_kpi--docs {
+    background: color-mix(in srgb, var(--o-fe-dash-primary) 28%, var(--o-fe-dash-surface));
+    color: var(--o-fe-dash-text-strong);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_filtro_kpi--total {
+    background: color-mix(in srgb, #38bdf8 22%, var(--o-fe-dash-surface));
+    color: var(--o-fe-dash-text-strong);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.3em 0.65em;
+}
+
+/* Inputs: heredan Bootstrap/Odoo; solo afinar si Pine define --my-theme-input-* */
+.o_web_client .o_action_manager .o_fe_dashboard .form-control,
+.o_web_client .o_action_manager .o_fe_dashboard .form-select,
+.o_web_client .o_action_manager .o_fe_dashboard textarea.form-control {
+    background-color: var(--my-theme-input-bg, var(--bs-body-bg, #fff));
+    color: var(--my-theme-input-text, var(--bs-body-color, inherit));
+    border-color: var(--my-theme-input-border, var(--bs-border-color, inherit));
+    box-shadow: var(--tt-input-shadow, none);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .form-control:focus,
+.o_web_client .o_action_manager .o_fe_dashboard .form-select:focus,
+.o_web_client .o_action_manager .o_fe_dashboard textarea.form-control:focus {
+    border-color: var(--my-theme-input-focus-border, var(--o-fe-dash-primary));
+    box-shadow: 0 0 0 0.2rem
+        color-mix(in srgb, var(--o-fe-dash-primary) 22%, transparent);
+}
+
+.o_fe_dashboard .form-label {
+    color: var(--o-fe-dash-text) !important;
+    font-weight: 500;
+}
+
+.o_fe_dashboard .form-check-label {
+    color: var(--o-fe-dash-text) !important;
+}
+
+.o_fe_dashboard .form-text {
+    color: var(--o-fe-dash-muted) !important;
+}
+
+/* -----------------------------------------------------------------------
+   KPI CARDS — superficie + acento superior discreto (evita franja lateral gruesa)
+   ----------------------------------------------------------------------- */
+.o_fe_kpi_card {
+    border: 1px solid var(--o-fe-dash-border) !important;
+    border-top: 3px solid var(--kpi-color, var(--o-fe-dash-primary)) !important;
+    background: var(--bs-card-bg, var(--o-fe-dash-surface)) !important;
+    border-radius: var(--bs-border-radius, 0.375rem) !important;
+    box-shadow: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)) !important;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.o_fe_kpi_card:hover {
+    box-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.1)) !important;
+}
+
+.o_fe_kpi_enviadas    { --kpi-color: #64748b; }
+.o_fe_kpi_aceptadas   { --kpi-color: #22c55e; }
+.o_fe_kpi_contingencia { --kpi-color: #f59e0b; }
+.o_fe_kpi_rechazadas  { --kpi-color: #ef4444; }
+.o_fe_kpi_procesando  { --kpi-color: #38bdf8; }
+.o_fe_kpi_tasa        { --kpi-color: #a78bfa; }
+
+.o_fe_kpi_card .o_fe_kpi_numero {
+    color: var(--kpi-color) !important;
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    line-height: 1.1;
+}
+
+.o_fe_kpi_card .card-body {
+    padding: 0.85rem 1rem !important;
+}
+
+.o_fe_kpi_card .card-body .text-muted {
+    color: var(--o-fe-dash-muted) !important;
+    font-size: 0.72rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.o_fe_kpi_card small.text-muted {
+    font-size: 0.7rem !important;
+    color: var(--o-fe-dash-muted) !important;
+}
+
+/* -----------------------------------------------------------------------
+   CABECERA — acento primario en borde superior
+   ----------------------------------------------------------------------- */
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tarjeta_panel_config .card-body {
+    padding-top: 1.1rem;
+}
+
+/* URLs y textos largos: no estirar a todo el ancho del viewport */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_input_url {
+    max-width: min(100%, 42rem);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_select_ambiente {
+    max-width: min(100%, 22rem);
+}
+
+/* -----------------------------------------------------------------------
+   BARRA DE PESTAÑAS PRINCIPAL
+   ----------------------------------------------------------------------- */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabs_bar {
+    display: flex;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 0.25rem;
+    border-bottom: 2px solid var(--o-fe-dash-border-muted);
+    padding-bottom: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tab_btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--o-fe-dash-muted);
+    cursor: pointer;
+    margin-bottom: -2px;
+    border-radius: 0.375rem 0.375rem 0 0;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tab_btn:hover {
+    color: var(--o-fe-dash-text);
+    background: color-mix(in srgb, var(--o-fe-dash-primary) 8%, transparent);
+    border-bottom-color: var(--o-fe-dash-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tab_btn--activa {
+    color: var(--o-fe-dash-primary) !important;
+    border-bottom-color: var(--o-fe-dash-primary) !important;
+    background: color-mix(in srgb, var(--o-fe-dash-primary) 8%, var(--o-fe-dash-surface)) !important;
+    font-weight: 600;
+}
+
+/* Títulos de sub-sección dentro de la pestaña Panel */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_seccion_titulo {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--o-fe-dash-muted) !important;
+    border-bottom: 1px solid var(--o-fe-dash-border-faint);
+    padding-bottom: 0.4rem;
+}
+
+/* -----------------------------------------------------------------------
+   CABECERA — acento superior + tipografía
+   ----------------------------------------------------------------------- */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cabecera {
+    border-top: 3px solid var(--o-fe-dash-primary) !important;
+    border-top-left-radius: 0.5rem !important;
+    border-top-right-radius: 0.5rem !important;
+}
+
+
+/* Tarjetas: mismas convenciones que el resto del backend (shadow-sm en XML) */
+.o_web_client .o_action_manager .o_fe_dashboard .card {
+    background: var(--bs-card-bg, var(--o-fe-dash-surface));
+    border-color: var(--o-fe-dash-border-card);
+    color: inherit;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .card-title .fa {
+    color: var(--o-fe-dash-primary);
+    margin-right: 0.4rem;
+}
+
+/* Encabezados de sección intermedios */
+.o_web_client .o_action_manager .o_fe_dashboard h5.text-muted {
+    color: var(--o-fe-dash-text) !important;
+    font-size: 0.8rem !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    opacity: 0.75;
+}
+
+/* -----------------------------------------------------------------------
+   PANEL DE CONFIGURACIÓN — fondo diferenciado y pestañas
+   ----------------------------------------------------------------------- */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tarjeta_panel_config .card-body {
+    background: var(--bs-body-bg, var(--o-fe-dash-surface));
+}
+
+/* Separadores dentro del panel */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tarjeta_panel_config .border-top {
+    border-top-color: var(--o-fe-dash-border-soft) !important;
+}
+
+/* -----------------------------------------------------------------------
+   BOTONES OUTLINE-SECONDARY — unificados con el resto de botones
+   ----------------------------------------------------------------------- */
+
+/* Checkbox switch: color de track cuando está activo */
+.o_web_client .o_action_manager .o_fe_dashboard .form-check-input:checked {
+    background-color: var(--o-fe-dash-primary) !important;
+    border-color: var(--o-fe-dash-primary) !important;
+}
+
+/* Tarjetas de acceso compactas (texto largo solo en tooltip / icono ayuda) */
+.o_web_client .o_action_manager .o_fe_dashboard .row:has(> .col .o_fe_tarjeta_acceso) {
+    align-items: flex-start;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tarjeta_acceso {
+    height: auto;
+}
+
+/* Evita que el body flex crezca y rellene alto cuando la columna se estira (Bootstrap card-body flex: 1 1 auto) */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tarjeta_acceso .card-body {
+    flex: 0 0 auto;
+    min-height: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tarjeta_hint {
+    cursor: help;
+    font-size: 0.82rem;
+    opacity: 0.85;
+    line-height: 1;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tarjeta_hint:hover,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tarjeta_hint:focus-visible {
+    opacity: 1;
+    color: var(--o-fe-dash-link) !important;
+}
+
+/* —— Formularios panel: rejilla + filas flex (sin huecos a la derecha) —— */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.65rem 0.85rem;
+    align-items: start;
+    width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo {
+    min-width: 0;
+    grid-column: span 12;
+}
+
+/* Identificación emisor: una fila que se rellena (CIIU crece al final) */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--identificacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.65rem 0.85rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--identificacion .o_fe_dashboard_form_campo {
+    grid-column: auto;
+    margin-bottom: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--identificacion .o_fe_dashboard_form_campo--corto {
+    flex: 0 1 11rem;
+    min-width: 9rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--identificacion .o_fe_dashboard_form_campo--vat {
+    flex: 0 1 13rem;
+    min-width: 10rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--identificacion .o_fe_dashboard_form_campo--numero {
+    flex: 0 0 5.25rem;
+    max-width: 5.25rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--identificacion .o_fe_dashboard_form_campo--numero .form-control {
+    max-width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--identificacion .o_fe_dashboard_form_campo--ciiu {
+    flex: 1 1 16rem;
+    min-width: min(100%, 14rem);
+}
+
+/* Ubicación: 4 columnas iguales en pantalla ancha */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--ubicacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.85rem;
+}
+
+@media (min-width: 768px) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--ubicacion {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--ubicacion .o_fe_dashboard_form_campo {
+    grid-column: auto;
+}
+
+/* Conexión / config superior: controles en línea */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--fila_compacta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.65rem 0.85rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--fila_compacta .o_fe_dashboard_form_campo {
+    grid-column: auto;
+    margin-bottom: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--fila_compacta .o_fe_dashboard_form_campo--corto {
+    flex: 0 1 12rem;
+    min-width: 10rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--fila_compacta .o_fe_dashboard_form_campo--numero {
+    flex: 0 0 5.5rem;
+    max-width: 5.5rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--fila_compacta .o_fe_dashboard_form_campo--numero .form-control {
+    max-width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid--fila_compacta .o_fe_dashboard_form_campo--check {
+    flex: 1 1 14rem;
+    align-self: center;
+    padding-bottom: 0.2rem;
+}
+
+@media (min-width: 576px) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo--corto {
+        grid-column: span 4;
+    }
+
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid:not(.o_fe_dashboard_emisor_grid--identificacion):not(.o_fe_dashboard_emisor_grid--ubicacion):not(.o_fe_dashboard_emisor_grid--fila_compacta) .o_fe_dashboard_form_campo--medio {
+        grid-column: span 6;
+    }
+}
+
+@media (min-width: 768px) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo--corto {
+        grid-column: span 3;
+    }
+
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_emisor_grid:not(.o_fe_dashboard_emisor_grid--identificacion):not(.o_fe_dashboard_emisor_grid--ubicacion):not(.o_fe_dashboard_emisor_grid--fila_compacta) .o_fe_dashboard_form_campo--medio {
+        grid-column: span 4;
+    }
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo--numero .form-control {
+    max-width: 7.5rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo--codigo_xml {
+    max-width: 11rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo--check {
+    grid-column: span 12;
+    align-self: center;
+}
+
+/* Bloques de sección en formularios del panel (Emisor, Consecutivos, etc.) */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_seccion_form {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem 1.05rem;
+    border: 1px solid var(--o-fe-dash-border-soft);
+    border-radius: 0.5rem;
+    background: var(--bs-body-bg, var(--o-fe-dash-surface));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_seccion_form:first-child {
+    margin-top: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_seccion_titulo {
+    margin: 0 0 0.85rem;
+    padding: 0.12rem 0 0.5rem 0.7rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--o-fe-dash-primary) 34%, var(--o-fe-dash-border-soft));
+    border-left: 3px solid var(--o-fe-dash-primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--o-fe-dash-text-strong);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo .form-control,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo .form-select {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Catálogos: tres URLs a columnas; sync y habilitación en fila, sin span-12 */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_columnas {
+    display: grid;
+    gap: 1rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_columnas > .o_fe_dashboard_seccion_form {
+    margin-top: 0;
+    height: 100%;
+}
+
+@media (min-width: 900px) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_columnas:has(> :nth-child(2)) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: stretch;
+    }
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_grid_catalogos_urls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem 1rem;
+    align-items: start;
+    width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_grid_catalogos_urls .o_fe_dashboard_form_campo {
+    margin-bottom: 0;
+    grid-column: auto;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_grid_catalogos_urls .o_fe_dashboard_input_url {
+    max-width: 100%;
+}
+
+@media (min-width: 768px) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_grid_catalogos_urls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_fila_principal,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_fila_sync {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.85rem 1.35rem;
+    width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_fila_principal .o_fe_dashboard_form_campo,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_fila_sync .o_fe_dashboard_form_campo {
+    margin-bottom: 0;
+    grid-column: auto;
+    flex: 0 1 auto;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_fila_principal .o_fe_dashboard_form_campo--ambiente {
+    width: 16rem;
+    max-width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_fila_sync .o_fe_dashboard_form_campo--numero {
+    width: 7.5rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_fila_sync .o_fe_dashboard_form_campo--numero .form-control {
+    max-width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_config_fila_sync .o_fe_dashboard_form_campo--check {
+    grid-column: auto;
+    align-self: flex-end;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_control_con_texto {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    margin-bottom: 0;
+    padding-left: 0 !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_control_con_texto.form-switch {
+    padding-left: 0 !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_control_con_texto .form-check-input {
+    float: none !important;
+    position: static;
+    flex: 0 0 auto;
+    align-self: center;
+    margin: 0 !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_control_con_texto.form-switch .form-check-input {
+    width: 2.25em;
+    height: 1.15em;
+    margin-left: 0 !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_control_con_texto .form-check-label {
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo--ancho {
+    grid-column: span 12;
+}
+
+@media (min-width: 992px) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_form_campo--ancho {
+        grid-column: span 8;
+    }
+}
+
+/* Many2one emisor (CIIU / ubicación): alinear con densidad del grid */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_m2o {
+    min-width: 0;
+    width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_m2o .o_many2one {
+    width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_m2o .o_field_many2one_selection {
+    width: 100%;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_m2o .o_input,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_m2o input {
+    background-color: var(--my-theme-input-bg, var(--bs-body-bg, #fff));
+    color: var(--my-theme-input-text, inherit);
+    border-color: var(--my-theme-input-border, var(--bs-border-color, inherit));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_m2o .o-autocomplete--dropdown-menu {
+    max-width: min(100vw - 2rem, 36rem);
+}
+
+/* -----------------------------------------------------------------------
+   FOCO VISIBLE (teclado) y objetivos táctiles ≥44px en viewport estrecho / puntero grueso
+   ----------------------------------------------------------------------- */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tab_btn:focus-visible {
+    outline: 2px solid var(--o-fe-dash-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 767.98px), (pointer: coarse) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_pill {
+        min-height: var(--o-fe-dash-touch-min);
+        padding: 0.5rem 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_tab_btn {
+        min-height: var(--o-fe-dash-touch-min);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        box-sizing: border-box;
+    }
+
+}
+
+/* Alerta catálogos bloqueados: jerarquía + acción (skills: layout density, flows) */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_alerta_catalogos {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_alerta_catalogos {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+}
+
+/* Visor HTML WAF (prueba de conexión Hacienda) */
+.o_web_client .o_fe_waf_html_modal {
+    z-index: 1060;
+}
+
+.o_web_client .o_fe_waf_html_modal .modal-backdrop {
+    z-index: 1055;
+}
+
+.o_web_client .o_fe_waf_html_iframe {
+    min-height: 360px;
+    height: min(52vh, 520px);
+    background: #fff;
+    color: #111;
+}
+
+.o_web_client .o_fe_prueba_conexion_modal {
+    z-index: 1055;
+}
+
+.o_web_client .o_fe_prueba_conexion_modal .modal-backdrop {
+    z-index: 1050;
+}
+
+.o_web_client .o_fe_prueba_conexion_resumen dt {
+    color: var(--o-fe-dash-muted, #94a3b8);
+    font-weight: 500;
+}
+
+.o_web_client .o_fe_prueba_conexion_tabla thead th {
+    background: var(--o-fe-dash-list-header-bg);
+    color: var(--o-fe-dash-list-header-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.o_web_client .o_fe_waf_html_pre {
+    max-height: min(52vh, 520px);
+    overflow: auto;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    color: var(--o-fe-dash-text);
+}
+
+/* Cola: columna mensaje copiable */
+.o_web_client .o_fe_dashboard .o_fe_col_mensaje {
+    min-width: 14rem;
+    max-width: 22rem;
+}
+
+.o_web_client .o_fe_dashboard .o_fe_celda_mensaje .o_fe_mensaje_copiable {
+    font-size: 0.72rem;
+    resize: vertical;
+    min-height: 2.5rem;
+}
+
+/* Modal emisión FE */
+.o_web_client .o_fe_emision_modal {
+    z-index: 1060;
+}
+
+.o_web_client .o_fe_emision_modal .modal-backdrop {
+    z-index: 1055;
+}
+
+.o_web_client .o_fe_emision_modal .modal-dialog,
+.o_web_client .o_fe_documentos_modal .modal-dialog {
+    max-width: min(96vw, 1500px);
+    height: calc(100dvh - 1rem);
+    margin: 0.5rem auto;
+}
+
+.o_web_client .o_fe_emision_modal .modal-content,
+.o_web_client .o_fe_documentos_modal .modal-content {
+    height: 100%;
+    display: flex;
+}
+
+.o_web_client .o_fe_emision_modal .modal-body,
+.o_web_client .o_fe_documentos_modal .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_emision_pasos .list-group-item {
+    background: var(--bs-list-group-bg, var(--o-fe-dash-surface));
+    border-color: var(--o-fe-dash-border-soft);
+    color: var(--o-fe-dash-text);
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_paso--error {
+    border-left: 3px solid #dc3545;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_paso--ok {
+    border-left: 3px solid #198754;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_paso--running {
+    border-left: 3px solid var(--o-fe-dash-primary, #3b82f6);
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_emision_pdf_iframe {
+    width: 100%;
+    min-height: 540px;
+    height: clamp(540px, calc(100dvh - 14rem), 1200px);
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_mensaje_copiable {
+    font-size: 0.75rem;
+    white-space: pre;
+    word-break: break-word;
+    tab-size: 2;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.o_web_client .o_fe_formatted_xml_area,
+.o_web_client .o_fe_mensaje_copiable.o_fe_formatted_xml_area {
+    white-space: pre;
+    tab-size: 2;
+    line-height: 1.45;
+    min-height: 12rem;
+    resize: vertical;
+}
+
+.o_web_client .o_fe_formatted_xml_wrap .o_fe_formatted_xml_area {
+    width: 100%;
+}
+
+
+/* Cabecera panel config: título + acciones en la misma fila (sin barra blanca aparte) */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_tarjeta_panel_config .card-header.o_fe_dashboard_cabecera_con_acciones {
+    background-color: var(--o-fe-dash-list-header-bg) !important;
+    color: var(--o-fe-dash-list-header-text) !important;
+    border-bottom-color: var(--o-fe-dash-border-strong) !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cabecera_titulo_fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cabecera_titulo_fila h5 {
+    margin: 0;
+    color: inherit;
+    min-width: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cabecera_acciones {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cabecera_subtitulo {
+    color: var(--o-fe-dash-muted, #94a3b8) !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cabecera_con_acciones .btn-outline-light {
+    --bs-btn-color: var(--o-fe-dash-list-header-text);
+    --bs-btn-border-color: color-mix(in srgb, var(--o-fe-dash-list-header-text) 55%, transparent);
+    --bs-btn-hover-color: var(--o-fe-dash-list-header-bg);
+    --bs-btn-hover-bg: var(--o-fe-dash-list-header-text);
+    --bs-btn-hover-border-color: var(--o-fe-dash-list-header-text);
+    --bs-btn-active-color: var(--o-fe-dash-list-header-bg);
+    --bs-btn-active-bg: var(--o-fe-dash-list-header-text);
+    --bs-btn-active-border-color: var(--o-fe-dash-list-header-text);
+}
+
+
+/* Barra de acciones fija arriba en pestañas de configuración (legacy) */
+.o_web_client .o_fe_dashboard .o_fe_dashboard_acciones_pestana {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: var(--o-view-background-color, #fff);
+}
+
+.o_web_client .o_fe_dashboard .o_fe_documentos_modal .modal-body {
+    min-height: 12rem;
+}
+
+
+/* Pestañas modales FE — nav-tabs Bootstrap estándar */
+.o_web_client .o_fe_emision_modal .nav-tabs {
+    border-bottom-color: var(--bs-border-color, var(--o-fe-dash-border));
+}
+.o_web_client .o_fe_emision_modal .nav-tabs .nav-link {
+    color: var(--bs-secondary-color, var(--o-fe-dash-muted));
+    background: transparent;
+    border-color: transparent;
+    margin-right: 0.25rem;
+    font-weight: 500;
+}
+.o_web_client .o_fe_emision_modal .nav-tabs .nav-link:hover {
+    color: var(--o-fe-dash-primary);
+    border-color: var(--bs-border-color, var(--o-fe-dash-border));
+}
+.o_web_client .o_fe_emision_modal .nav-tabs .nav-link.active {
+    color: var(--o-fe-dash-primary);
+    background: var(--bs-body-bg, #fff);
+    border-color: var(--bs-border-color, var(--o-fe-dash-border))
+        var(--bs-border-color, var(--o-fe-dash-border)) var(--bs-body-bg, #fff);
+    font-weight: 600;
+}
+.o_web_client .o_fe_emision_modal .o_fe_respuesta_resumen dt {
+    color: var(--o-fe-dash-muted, #94a3b8);
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+.o_web_client .o_fe_emision_modal .o_fe_respuesta_resumen dd {
+    color: var(--o-fe-dash-text, #e2e8f0);
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.85rem;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_respuesta_hacienda_seccion {
+    color: var(--o-fe-dash-muted, #94a3b8);
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_respuesta_hacienda_grid {
+    border: 1px solid var(--o-fe-dash-border-muted, rgba(148, 163, 184, 0.25));
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_respuesta_hacienda_grid thead th {
+    background: var(--o-fe-dash-list-header-bg, #2b3040);
+    color: var(--o-fe-dash-list-header-text, #e8eaef);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--o-fe-dash-border-muted, rgba(148, 163, 184, 0.25));
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_respuesta_hacienda_grid tbody td {
+    vertical-align: top;
+    font-size: 0.85rem;
+    border-color: var(--o-fe-dash-border-faint, rgba(148, 163, 184, 0.2));
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_respuesta_hacienda_campo {
+    width: 34%;
+    color: var(--o-fe-dash-muted, #94a3b8);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.o_web_client .o_fe_emision_modal .o_fe_respuesta_hacienda_valor {
+    color: var(--o-fe-dash-text, #e2e8f0);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_cabecera_acciones--config {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: min(100%, 36rem);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_celda_respuesta_hacienda {
+    color: var(--o-fe-dash-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_barra_filtros {
+    background: var(--o-fe-dash-surface-header);
+    border-color: var(--o-fe-dash-border-muted) !important;
+    color: var(--o-fe-dash-text);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_barra_filtros_inner {
+    min-height: 2.25rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_search_wrap {
+    position: relative;
+    flex: 1 1 12rem;
+    min-width: 10rem;
+    max-width: 20rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_search_icon {
+    position: absolute;
+    left: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--o-fe-dash-muted);
+    font-size: 0.8rem;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_search_input {
+    padding-left: 2rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_filtros_etiqueta,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_filtros_conteo {
+    color: var(--o-fe-dash-muted) !important;
+    white-space: nowrap;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_filtros_pills .o_fe_dashboard_pill {
+    font-size: 0.8125rem;
+    padding: 0.15rem 0.65rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_partner_multi {
+    position: relative;
+    min-width: 13rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_partner_multi_resumen {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid var(--o-fe-dash-border-muted);
+    border-radius: 0.35rem;
+    padding: 0.28rem 0.55rem;
+    font-size: 0.82rem;
+    color: var(--o-fe-dash-text);
+    background: var(--my-theme-input-bg, var(--bs-body-bg, #fff));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_partner_multi_resumen::-webkit-details-marker {
+    display: none;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_partner_multi_panel {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    z-index: 40;
+    width: min(24rem, 88vw);
+    border: 1px solid var(--o-fe-dash-border-emphasis);
+    border-radius: 0.45rem;
+    padding: 0.55rem;
+    background: var(--bs-body-bg, var(--o-fe-dash-surface));
+    box-shadow: var(--bs-box-shadow-lg, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_partner_multi_lista {
+    max-height: 16rem;
+    overflow: auto;
+    border: 1px solid var(--o-fe-dash-border-soft);
+    border-radius: 0.35rem;
+    padding: 0.35rem 0.45rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_partner_multi_item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--o-fe-dash-text);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_partner_multi_item:last-child {
+    margin-bottom: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi {
+    position: relative;
+    min-width: 13rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_resumen {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid var(--o-fe-dash-border-muted);
+    border-radius: 0.35rem;
+    padding: 0.28rem 0.55rem;
+    font-size: 0.82rem;
+    color: var(--o-fe-dash-text);
+    background: var(--my-theme-input-bg, var(--bs-body-bg, #fff));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_resumen::-webkit-details-marker {
+    display: none;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_panel {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    z-index: 41;
+    width: min(30rem, 92vw);
+    border: 1px solid var(--o-fe-dash-border-emphasis);
+    border-radius: 0.45rem;
+    padding: 0.55rem;
+    background: var(--bs-body-bg, var(--o-fe-dash-surface));
+    box-shadow: var(--bs-box-shadow-lg, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_encabezado {
+    display: grid;
+    grid-template-columns: 1rem minmax(8rem, 1fr) minmax(3rem, auto) minmax(7rem, auto);
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--o-fe-dash-muted);
+    margin-bottom: 0.35rem;
+    padding: 0 0.4rem 0 0.15rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_lista {
+    max-height: 18rem;
+    overflow: auto;
+    border: 1px solid var(--o-fe-dash-border-soft);
+    border-radius: 0.35rem;
+    padding: 0.35rem 0.45rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_item {
+    display: grid;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--o-fe-dash-text);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_item--3col {
+    grid-template-columns: 1rem minmax(8rem, 1fr) minmax(3rem, auto) minmax(7rem, auto);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_item--3col .form-check-input {
+    width: 0.9rem;
+    height: 0.9rem;
+    margin: 0;
+    justify-self: center;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_item_label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_item_docs,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_item_monto {
+    white-space: nowrap;
+    color: var(--o-fe-dash-muted);
+    font-size: 0.78rem;
+    text-align: right;
+    justify-self: end;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_col_selector {
+    display: inline-block;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_filtro_multi_item:last-child {
+    margin-bottom: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_limpiar_filtros {
+    color: var(--o-fe-dash-link) !important;
+    text-decoration: none;
+    font-size: 0.8125rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_dashboard_limpiar_filtros:hover {
+    color: var(--o-fe-dash-text-strong) !important;
+    text-decoration: underline;
+}
+
+.o_web_client .o_fe_consecutivo_modal {
+    z-index: 1055;
+}
+
+.o_web_client .o_fe_consecutivo_modal .modal-backdrop {
+    z-index: 1050;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_consecutivo_preview {
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_consecutivos {
+    border: 1px solid var(--o-fe-dash-border-card, rgba(148, 163, 184, 0.18));
+    border-radius: 0.4rem;
+    background: var(--bs-tertiary-bg, var(--o-fe-dash-surface-header));
+    padding: 0.15rem 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_nodo--sucursal > .o_fe_arbol_fila {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_hijos {
+    margin-left: 1.15rem;
+    padding-left: 0.65rem;
+    border-left: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_hoja {
+    margin: 0 0.75rem 0.75rem 1.6rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_toggle,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_etiqueta {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_toggle {
+    width: 1.15rem;
+    line-height: 1;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_arbol_acciones {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}

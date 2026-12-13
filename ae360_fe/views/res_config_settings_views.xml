@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_ae360_fe_dashboard" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ae360.fe.dashboard</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="ae360.res_config_settings_view_form_ae360"/>
+        <field name="priority" eval="41"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='ae360_settings_fe_dashboard_slot']" position="replace">
+                <div class="col-lg-4" id="ae360_settings_fe_dashboard_slot">
+                    <div class="o_ae360_settings_tile">
+                        <h3>Dashboard de AE360 FE</h3>
+                        <p class="text-muted small mb-3">
+                            Panel operativo de facturación electrónica, colas y configuración FE.
+                        </p>
+                        <button
+                            name="%(ae360_fe.action_fe_dashboard)d"
+                            type="action"
+                            string="Abrir dashboard FE"
+                            class="btn btn-primary"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

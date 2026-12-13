@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_ae360" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ae360</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="priority" eval="40"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app
+                    string="AE360"
+                    data-string="AE360"
+                    name="ae360_ajustes"
+                    logo="/ae360/static/description/ae360_installer_icon.svg"
+                    groups="base.group_system,account.group_account_manager,account.group_account_invoice"
+                >
+                    <block title="Centros de control AE360" name="ae360_centros_control">
+                        <div class="o_setting_box">
+                            <div class="o_setting_right_pane" style="max-width: none;">
+                                <div class="d-flex flex-wrap gap-3 o_ae360_settings_hub">
+                                    <div class="o_ae360_settings_tile flex-fill" groups="base.group_system" style="min-width: 220px; max-width: 340px;">
+                                        <h3>Instalador de componentes</h3>
+                                        <p class="text-muted small mb-3">Active módulos AE360: cajas, FE, impresión, imágenes.</p>
+                                        <button
+                                            name="%(action_ae360_installer)d"
+                                            type="action"
+                                            string="Abrir instalador"
+                                            class="btn btn-primary btn-sm"
+                                        />
+                                    </div>
+                                    <div class="o_ae360_settings_tile flex-fill" style="min-width: 220px; max-width: 340px;">
+                                        <h3>Configuración de AE360</h3>
+                                        <p class="text-muted small mb-3">Configuración unificada: cajas, impresión, imágenes.</p>
+                                        <button
+                                            name="%(action_ae360_dashboard)d"
+                                            type="action"
+                                            string="Abrir configuración"
+                                            class="btn btn-primary btn-sm"
+                                        />
+                                    </div>
+                                    <div class="o_ae360_settings_tile flex-fill" id="ae360_settings_fe_dashboard_slot" style="min-width: 220px; max-width: 340px;">
+                                        <h3 class="text-muted">Dashboard de AE360 FE</h3>
+                                        <p class="text-muted small mb-0">Instale Facturación Electrónica para habilitar.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

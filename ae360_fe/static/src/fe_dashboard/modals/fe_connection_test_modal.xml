@@ -1,0 +1,141 @@
+<templates xml:space="preserve">
+
+    <!-- ═══ Modal: resultado prueba de conexión con Hacienda ═══ -->
+    <t t-name="ae360_fe.FEConnectionTestModal">
+        <t t-if="this.props.resultado">
+            <t t-set="prueba" t-value="props.resultado"/>
+            <div class="modal fade show d-block o_fe_prueba_conexion_modal" tabindex="-1" role="dialog"
+                 aria-modal="true" aria-labelledby="fe_prueba_conexion_modal_title">
+                <div class="modal-backdrop fade show" t-on-click="() => this.cerrarModalPruebaConexion()"/>
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="fe_prueba_conexion_modal_title"
+                                t-esc="this.tituloModalPruebaConexionHacienda()"/>
+                            <button type="button" class="btn-close"
+                                    t-att-aria-label="this.etiquetaModalCerrar()"
+                                    t-on-click="() => this.cerrarModalPruebaConexion()"/>
+                        </div>
+                        <div class="modal-body o_fe_prueba_conexion_cuerpo">
+                            <div t-att-class="'alert mb-3 ' + this.claseAlertaPruebaConexion(prueba)" role="status">
+                                <p class="mb-0 fw-semibold" t-esc="this.resumenTextoPruebaHacienda(prueba)"/>
+                                <p class="mb-0 mt-2 small" t-if="this.hintTextoPruebaHacienda(prueba)"
+                                   t-esc="this.hintTextoPruebaHacienda(prueba)"/>
+                            </div>
+                            <dl class="row g-2 mb-3 o_fe_prueba_conexion_resumen small">
+                                <dt class="col-sm-4 col-md-3 mb-0" t-esc="this.etiquetaModalPruebaAmbiente()"/>
+                                <dd class="col-sm-8 col-md-9 mb-0" t-esc="this.etiquetaAmbienteHacienda(prueba.ambiente)"/>
+                                <dt class="col-sm-4 col-md-3 mb-0" t-esc="this.etiquetaModalPruebaTokenOAuth()"/>
+                                <dd class="col-sm-8 col-md-9 mb-0" t-esc="this.etiquetaSiNo(prueba.oauth_token_ok)"/>
+                                <t t-if="prueba.bloqueo_red">
+                                    <dt class="col-sm-4 col-md-3 mb-0" t-esc="this.etiquetaModalPruebaBloqueoWaf()"/>
+                                    <dd class="col-sm-8 col-md-9 mb-0 text-warning" t-esc="this.etiquetaModalPruebaBloqueoWafSospechado()"/>
+                                </t>
+                            </dl>
+                            <h6 class="small text-uppercase text-muted mb-2" t-esc="this.etiquetaModalPasosPrueba()"/>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered align-middle mb-0 o_fe_prueba_conexion_tabla">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="text-center" style="width:2.5rem">#</th>
+                                            <th scope="col" t-esc="this.etiquetaModalColumnaPaso()"/>
+                                            <th scope="col" class="text-center" style="width:4.5rem">HTTP</th>
+                                            <th scope="col" class="text-center" style="width:5.5rem" t-esc="this.etiquetaModalColumnaEstado()"/>
+                                            <th scope="col" t-esc="this.etiquetaModalColumnaDetalle()"/>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="prueba.pasos || []" t-as="paso" t-key="paso_index">
+                                            <tr>
+                                                <td class="text-center text-muted" t-esc="paso_index + 1"/>
+                                                <td t-esc="this.tituloPasoPruebaHacienda(paso.key)"/>
+                                                <td class="text-center font-monospace" t-esc="paso.http ?? '—'"/>
+                                                <td class="text-center">
+                                                    <span class="badge"
+                                                          t-att-class="this.claseBadgeEstadoPasoPrueba(paso.exito)"
+                                                          t-esc="this.etiquetaEstadoPasoPrueba(paso.exito)"/>
+                                                </td>
+                                                <td class="small">
+                                                    <span t-esc="this.detallePasoPruebaHacienda(paso)"/>
+                                                    <t t-if="paso.bloqueo_red">
+                                                        <span class="d-block text-warning mt-1"
+                                                              t-esc="this.textoModalBloqueoRedHtml()"/>
+                                                    </t>
+                                                    <t t-if="paso.html_waf">
+                                                        <button type="button" class="btn btn-link btn-sm p-0 mt-1"
+                                                                t-on-click="() => this.abrirModalHtmlWafDesdePaso(paso)"
+                                                                t-esc="this.etiquetaModalVerHtmlWaf()"/>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button t-if="this.props.wafHtml.length" type="button"
+                                    class="btn btn-outline-warning btn-sm"
+                                    t-on-click="() => this.abrirModalHtmlWafPrueba(0)"
+                                    t-esc="this.etiquetaModalVerHtmlWaf()"/>
+                            <button type="button" class="btn btn-secondary btn-sm"
+                                    t-on-click="() => this.cerrarModalPruebaConexion()"
+                                    t-esc="this.etiquetaModalCerrar()"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+
+        <!-- Sub-modal: HTML WAF -->
+        <t t-if="this.props.wafVisible and this.props.wafHtml.length">
+            <t t-set="pasoWaf" t-value="pasoHtmlWafActual()"/>
+            <div class="modal fade show d-block o_fe_waf_html_modal" tabindex="-1" role="dialog" aria-modal="true">
+                <div class="modal-backdrop fade show" t-on-click="() => this.cerrarModalHtmlWafPrueba()"/>
+                <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">HTML WAF — prueba de conexión</h5>
+                            <button type="button" class="btn-close" aria-label="Cerrar"
+                                    t-on-click="() => this.cerrarModalHtmlWafPrueba()"/>
+                        </div>
+                        <div class="modal-body">
+                            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                                <label class="small mb-0">Paso</label>
+                                <select class="form-select form-select-sm" style="max-width:28rem;"
+                                        t-att-value="this.props.wafIndice"
+                                        t-on-change="(ev) => this.alCambiarPasoHtmlWaf(ev)">
+                                    <t t-foreach="props.wafHtml" t-as="pw" t-key="pw_index">
+                                        <option t-att-value="pw_index"
+                                                t-esc="this.etiquetaOpcionPasoWaf(pw, pw_index)"/>
+                                    </t>
+                                </select>
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" class="btn btn-outline-secondary"
+                                            t-att-class="this.props.wafMode === 'preview' ? 'active' : ''"
+                                            t-on-click="() => this.alternarVistaHtmlWaf('preview')">Vista previa</button>
+                                    <button type="button" class="btn btn-outline-secondary"
+                                            t-att-class="this.props.wafMode === 'source' ? 'active' : ''"
+                                            t-on-click="() => this.alternarVistaHtmlWaf('source')">Fuente</button>
+                                </div>
+                            </div>
+                            <t t-if="this.props.wafMode === 'source'">
+                                <pre class="o_fe_waf_html_pre border rounded p-2" t-esc="pasoWaf and pasoWaf.html"/>
+                            </t>
+                            <t t-else="">
+                                <iframe class="o_fe_waf_html_iframe w-100 border rounded"
+                                        t-att-srcdoc="pasoWaf and pasoWaf.html"
+                                        sandbox=""/>
+                            </t>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary btn-sm"
+                                    t-on-click="() => this.cerrarModalHtmlWafPrueba()">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </t>
+
+</templates>

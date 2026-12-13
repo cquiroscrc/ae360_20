@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Catálogo de formas farmacéuticas — Nota 19 Hacienda CR V4.4
+     Fuente: documento "Código de forma Farmacéutica" publicado por Hacienda.
+     Ampliar conforme se disponga del catálogo oficial completo. -->
+<odoo noupdate="1">
+
+    <record id="farma_AER" model="l10n_cr.forma.farmaceutica"><field name="codigo">AER</field><field name="descripcion">Aerosol</field></record>
+    <record id="farma_AMP" model="l10n_cr.forma.farmaceutica"><field name="codigo">AMP</field><field name="descripcion">Ampolla</field></record>
+    <record id="farma_CAP" model="l10n_cr.forma.farmaceutica"><field name="codigo">CAP</field><field name="descripcion">Cápsula</field></record>
+    <record id="farma_COM" model="l10n_cr.forma.farmaceutica"><field name="codigo">COM</field><field name="descripcion">Comprimido</field></record>
+    <record id="farma_CRE" model="l10n_cr.forma.farmaceutica"><field name="codigo">CRE</field><field name="descripcion">Crema</field></record>
+    <record id="farma_ELX" model="l10n_cr.forma.farmaceutica"><field name="codigo">ELX</field><field name="descripcion">Elixir</field></record>
+    <record id="farma_EMU" model="l10n_cr.forma.farmaceutica"><field name="codigo">EMU</field><field name="descripcion">Emulsión</field></record>
+    <record id="farma_ESP" model="l10n_cr.forma.farmaceutica"><field name="codigo">ESP</field><field name="descripcion">Espuma</field></record>
+    <record id="farma_GEL" model="l10n_cr.forma.farmaceutica"><field name="codigo">GEL</field><field name="descripcion">Gel</field></record>
+    <record id="farma_GRA" model="l10n_cr.forma.farmaceutica"><field name="codigo">GRA</field><field name="descripcion">Granulado</field></record>
+    <record id="farma_IMP" model="l10n_cr.forma.farmaceutica"><field name="codigo">IMP</field><field name="descripcion">Implante</field></record>
+    <record id="farma_INY" model="l10n_cr.forma.farmaceutica"><field name="codigo">INY</field><field name="descripcion">Inyectable</field></record>
+    <record id="farma_JAR" model="l10n_cr.forma.farmaceutica"><field name="codigo">JAR</field><field name="descripcion">Jarabe</field></record>
+    <record id="farma_LOC" model="l10n_cr.forma.farmaceutica"><field name="codigo">LOC</field><field name="descripcion">Loción</field></record>
+    <record id="farma_OFT" model="l10n_cr.forma.farmaceutica"><field name="codigo">OFT</field><field name="descripcion">Oftálmico (colirio)</field></record>
+    <record id="farma_OVU" model="l10n_cr.forma.farmaceutica"><field name="codigo">OVU</field><field name="descripcion">Óvulo</field></record>
+    <record id="farma_PAR" model="l10n_cr.forma.farmaceutica"><field name="codigo">PAR</field><field name="descripcion">Parche transdérmico</field></record>
+    <record id="farma_PAS" model="l10n_cr.forma.farmaceutica"><field name="codigo">PAS</field><field name="descripcion">Pasta</field></record>
+    <record id="farma_POL" model="l10n_cr.forma.farmaceutica"><field name="codigo">POL</field><field name="descripcion">Polvo</field></record>
+    <record id="farma_SOL" model="l10n_cr.forma.farmaceutica"><field name="codigo">SOL</field><field name="descripcion">Solución</field></record>
+    <record id="farma_SPR" model="l10n_cr.forma.farmaceutica"><field name="codigo">SPR</field><field name="descripcion">Spray nasal / bucal</field></record>
+    <record id="farma_SUP" model="l10n_cr.forma.farmaceutica"><field name="codigo">SUP</field><field name="descripcion">Supositorio</field></record>
+    <record id="farma_SUS" model="l10n_cr.forma.farmaceutica"><field name="codigo">SUS</field><field name="descripcion">Suspensión</field></record>
+    <record id="farma_TAB" model="l10n_cr.forma.farmaceutica"><field name="codigo">TAB</field><field name="descripcion">Tableta</field></record>
+    <record id="farma_TIN" model="l10n_cr.forma.farmaceutica"><field name="codigo">TIN</field><field name="descripcion">Tintura</field></record>
+    <record id="farma_UNG" model="l10n_cr.forma.farmaceutica"><field name="codigo">UNG</field><field name="descripcion">Ungüento</field></record>
+    <record id="farma_OTR" model="l10n_cr.forma.farmaceutica"><field name="codigo">OTR</field><field name="descripcion">Otros</field></record>
+
+</odoo>

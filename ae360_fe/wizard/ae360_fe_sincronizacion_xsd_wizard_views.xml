@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ae360_fe_sincronizacion_xsd_wizard_form" model="ir.ui.view">
+        <field name="name">ae360.fe.sincronizacion.xsd.wizard.form</field>
+        <field name="model">ae360.fe.sincronizacion.xsd.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sincronizar esquemas XSD v4.4">
+                <sheet>
+                    <div class="alert alert-info" role="status">
+                        <p class="mb-0">
+                            Descarga en el servidor los archivos XSD oficiales v4.4 (factura, mensaje receptor,
+                            notas, tiquete, compra, exportación, recibo de pago, mensaje Hacienda) desde
+                            Hacienda, y el esquema <code>xmldsig-core-schema.xsd</code> desde el W3C
+                            (dependencia de los XSD).
+                        </p>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_sincronizar" type="object" string="Sincronizar ahora"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Cerrar" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ae360_fe_sincronizacion_xsd_wizard" model="ir.actions.act_window">
+        <field name="name">Sincronizar XSD v4.4</field>
+        <field name="res_model">ae360.fe.sincronizacion.xsd.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

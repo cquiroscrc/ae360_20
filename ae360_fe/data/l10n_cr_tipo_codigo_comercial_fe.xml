@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Nota 12 / «Tipo» en CodigoComercial. -->
+    <record id="l10n_cr_tcc_fe_01" model="l10n_cr.tipo_codigo_comercial_fe">
+        <field name="codigo">01</field>
+        <field name="descripcion">Código del producto del vendedor</field>
+        <field name="secuencia" eval="10"/>
+    </record>
+    <record id="l10n_cr_tcc_fe_02" model="l10n_cr.tipo_codigo_comercial_fe">
+        <field name="codigo">02</field>
+        <field name="descripcion">Código del producto del comprador</field>
+        <field name="secuencia" eval="11"/>
+    </record>
+    <record id="l10n_cr_tcc_fe_03" model="l10n_cr.tipo_codigo_comercial_fe">
+        <field name="codigo">03</field>
+        <field name="descripcion">Código asignado por el fabricante (industriales/importadores)</field>
+        <field name="secuencia" eval="12"/>
+    </record>
+    <record id="l10n_cr_tcc_fe_04" model="l10n_cr.tipo_codigo_comercial_fe">
+        <field name="codigo">04</field>
+        <field name="descripcion">Código de uso interno</field>
+        <field name="secuencia" eval="13"/>
+    </record>
+    <record id="l10n_cr_tcc_fe_99" model="l10n_cr.tipo_codigo_comercial_fe">
+        <field name="codigo">99</field>
+        <field name="descripcion">Otros</field>
+        <field name="secuencia" eval="14"/>
+    </record>
+</odoo>

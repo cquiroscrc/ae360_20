@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_fe_reception_auto" model="ir.ui.view">
+        <field name="name">res.partner.form.fe.reception.auto</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="ae360_fe.view_partner_form_fe"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='page_fe_cr']/group" position="inside">
+                <group string="Recepción automática">
+                    <field name="l10n_ae360_fe_reception_auto_policy"/>
+                    <field name="l10n_ae360_fe_reception_auto_max_amount_crc"
+                           invisible="l10n_ae360_fe_reception_auto_policy in ['inherit', 'manual']"/>
+                    <field name="l10n_ae360_fe_reception_auto_reason"
+                           invisible="l10n_ae360_fe_reception_auto_policy in ['inherit', 'manual']"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

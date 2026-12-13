@@ -1,0 +1,10 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: AE360 FE Reception 19.0\n"
+"Language: es_CR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: ae360_fe_reception
+msgid "Recepción de Comprobantes Electrónicos CR"
+msgstr "Recepción de Comprobantes Electrónicos CR"

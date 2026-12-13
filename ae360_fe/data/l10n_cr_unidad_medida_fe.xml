@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Nota 15 / subset de unidades (listado histórico catalogos_fe_hacienda_cr). -->
+    <record id="l10n_cr_um_fe_Al" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">Al</field>
+        <field name="descripcion">Alquiler de uso habitacional</field>
+        <field name="secuencia" eval="10"/>
+    </record>
+    <record id="l10n_cr_um_fe_Alc" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">Alc</field>
+        <field name="descripcion">Alquiler de uso comercial</field>
+        <field name="secuencia" eval="11"/>
+    </record>
+    <record id="l10n_cr_um_fe_cm" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">cm</field>
+        <field name="descripcion">Centímetro</field>
+        <field name="secuencia" eval="12"/>
+    </record>
+    <record id="l10n_cr_um_fe_cm2" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">cm2</field>
+        <field name="descripcion">Centímetro cuadrado</field>
+        <field name="secuencia" eval="13"/>
+    </record>
+    <record id="l10n_cr_um_fe_cm3" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">cm3</field>
+        <field name="descripcion">Centímetro cúbico</field>
+        <field name="secuencia" eval="14"/>
+    </record>
+    <record id="l10n_cr_um_fe_Col" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">Col</field>
+        <field name="descripcion">Colón costarricense</field>
+        <field name="secuencia" eval="15"/>
+    </record>
+    <record id="l10n_cr_um_fe_g" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">g</field>
+        <field name="descripcion">Gramo</field>
+        <field name="secuencia" eval="16"/>
+    </record>
+    <record id="l10n_cr_um_fe_h" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">h</field>
+        <field name="descripcion">Hora</field>
+        <field name="secuencia" eval="17"/>
+    </record>
+    <record id="l10n_cr_um_fe_kg" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">kg</field>
+        <field name="descripcion">Kilogramo</field>
+        <field name="secuencia" eval="18"/>
+    </record>
+    <record id="l10n_cr_um_fe_km" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">km</field>
+        <field name="descripcion">Kilómetro</field>
+        <field name="secuencia" eval="19"/>
+    </record>
+    <record id="l10n_cr_um_fe_kWh" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">kWh</field>
+        <field name="descripcion">Kilovatio hora</field>
+        <field name="secuencia" eval="20"/>
+    </record>
+    <record id="l10n_cr_um_fe_l" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">l</field>
+        <field name="descripcion">Litro</field>
+        <field name="secuencia" eval="21"/>
+    </record>
+    <record id="l10n_cr_um_fe_m" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">m</field>
+        <field name="descripcion">Metro</field>
+        <field name="secuencia" eval="22"/>
+    </record>
+    <record id="l10n_cr_um_fe_m2" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">m2</field>
+        <field name="descripcion">Metro cuadrado</field>
+        <field name="secuencia" eval="23"/>
+    </record>
+    <record id="l10n_cr_um_fe_m3" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">m3</field>
+        <field name="descripcion">Metro cúbico</field>
+        <field name="secuencia" eval="24"/>
+    </record>
+    <record id="l10n_cr_um_fe_mg" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">mg</field>
+        <field name="descripcion">Miligramo</field>
+        <field name="secuencia" eval="25"/>
+    </record>
+    <record id="l10n_cr_um_fe_ml" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">ml</field>
+        <field name="descripcion">Mililitro</field>
+        <field name="secuencia" eval="26"/>
+    </record>
+    <record id="l10n_cr_um_fe_mm" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">mm</field>
+        <field name="descripcion">Milímetro</field>
+        <field name="secuencia" eval="27"/>
+    </record>
+    <record id="l10n_cr_um_fe_Mes" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">Mes</field>
+        <field name="descripcion">Mes</field>
+        <field name="secuencia" eval="28"/>
+    </record>
+    <record id="l10n_cr_um_fe_min" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">min</field>
+        <field name="descripcion">Minuto</field>
+        <field name="secuencia" eval="29"/>
+    </record>
+    <record id="l10n_cr_um_fe_Día" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">Día</field>
+        <field name="descripcion">Día</field>
+        <field name="secuencia" eval="30"/>
+    </record>
+    <record id="l10n_cr_um_fe_OTR" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">OTR</field>
+        <field name="descripcion">Otro</field>
+        <field name="secuencia" eval="31"/>
+    </record>
+    <record id="l10n_cr_um_fe_Semana" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">Semana</field>
+        <field name="descripcion">Semana</field>
+        <field name="secuencia" eval="32"/>
+    </record>
+    <record id="l10n_cr_um_fe_Sp" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">Sp</field>
+        <field name="descripcion">Servicio profesional</field>
+        <field name="secuencia" eval="33"/>
+    </record>
+    <record id="l10n_cr_um_fe_t" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">t</field>
+        <field name="descripcion">Tonelada métrica</field>
+        <field name="secuencia" eval="34"/>
+    </record>
+    <record id="l10n_cr_um_fe_Unid" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">Unid</field>
+        <field name="descripcion">Unidad</field>
+        <field name="secuencia" eval="35"/>
+    </record>
+    <record id="l10n_cr_um_fe_Us" model="l10n_cr.unidad_medida_fe">
+        <field name="codigo">Us</field>
+        <field name="descripcion">US Dólar</field>
+        <field name="secuencia" eval="36"/>
+    </record>
+</odoo>

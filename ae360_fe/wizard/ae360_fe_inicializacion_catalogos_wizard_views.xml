@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ae360_fe_inicializacion_catalogos_wizard_form" model="ir.ui.view">
+        <field name="name">ae360.fe.inicializacion.catalogos.wizard.form</field>
+        <field name="model">ae360.fe.inicializacion.catalogos.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Inicializar catálogos FE" class="ae360_fe_wizard_catalogos">
+                <sheet>
+                    <div class="oe_title">
+                        <h2><i class="fa fa-database me-2"/>Inicialización de catálogos FE</h2>
+                        <p class="text-light mb-0" style="font-size:.95em; opacity:.9;">
+                            Paso 1: descargue los catálogos obligatorios desde Hacienda o BCCR. Si la red no permite la descarga directa, use la pestaña
+                            <strong>Importar archivo</strong>. La pestaña <strong>Excepción</strong> solo aplica cuando acepta riesgo a cambio de desbloquear la interfaz.
+                        </p>
+                    </div>
+
+                    <field name="texto_diagnostico" invisible="1"/>
+
+                    <notebook>
+                        <page string="Descargar" name="catalogos_descargar" icon="fa-cloud-download">
+                            <div class="ae360_fe_wizard_section_title">Descarga desde Hacienda y BCCR</div>
+                            <div class="row g-3 mt-1 mb-3 px-2">
+                                <div class="col-12">
+                                    <div class="ae360_fe_wizard_card ae360_fe_wizard_card--lead p-3 d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-3">
+                                        <div class="flex-grow-1 min-w-0">
+                                            <strong class="text-white"><i class="fa fa-rocket me-1"/>Descarga completa</strong>
+                                            <br/>
+                                            <small class="text-light" style="opacity:.85;">Ejecuta en secuencia: XSD v4.4, CABYS, ubicaciones CR y formas farmacéuticas (recomendado en instalaciones nuevas).</small>
+                                        </div>
+                                        <div class="d-flex flex-wrap gap-2 flex-shrink-0 align-items-center">
+                                            <button name="action_todo_desde_hacienda" type="object"
+                                                    string="Descargar todo" class="btn btn-light fw-bold"/>
+                                            <button name="action_actualizar_diagnostico" type="object"
+                                                    string="Actualizar diagnóstico" class="btn btn-outline-light"
+                                                    title="Recarga el diagnóstico en pantalla sin descargar archivos"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="ae360_fe_wizard_card p-3 h-100 d-flex flex-column">
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <i class="fa fa-file-code-o text-info" title="Esquemas XSD"/>
+                                            <strong class="text-white">Esquemas XSD v4.4</strong>
+                                        </div>
+                                        <small class="text-light flex-grow-1" style="opacity:.85;">Validación del XML firmado ante Hacienda.</small>
+                                        <button name="action_descargar_xsd_v44" type="object"
+                                                string="Descargar XSD" class="btn btn-sm btn-light fw-semibold mt-2 align-self-start"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="ae360_fe_wizard_card p-3 h-100 d-flex flex-column">
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <i class="fa fa-barcode text-info" title="Catálogo CABYS"/>
+                                            <strong class="text-white">Catálogo CABYS</strong>
+                                        </div>
+                                        <small class="text-light flex-grow-1" style="opacity:.85;">Clasificación de bienes y servicios (BCCR).</small>
+                                        <button name="action_descargar_cabys" type="object"
+                                                string="Descargar CABYS" class="btn btn-sm btn-light fw-semibold mt-2 align-self-start"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="ae360_fe_wizard_card p-3 h-100 d-flex flex-column">
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <i class="fa fa-map-marker text-info" title="Ubicaciones Costa Rica"/>
+                                            <strong class="text-white">Ubicaciones CR</strong>
+                                        </div>
+                                        <small class="text-light flex-grow-1" style="opacity:.85;">Provincias, cantones, distritos y barrios (Hacienda).</small>
+                                        <button name="action_descargar_ubicaciones_cr" type="object"
+                                                string="Descargar ubicaciones" class="btn btn-sm btn-light fw-semibold mt-2 align-self-start"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="ae360_fe_wizard_card p-3 h-100 d-flex flex-column">
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <i class="fa fa-medkit text-info" title="Formas farmacéuticas"/>
+                                            <strong class="text-white">Formas farmacéuticas</strong>
+                                        </div>
+                                        <small class="text-light flex-grow-1" style="opacity:.85;">Código de forma farmacéutica — Nota 9 (Hacienda).</small>
+                                        <button name="action_descargar_formas_farmaceuticas" type="object"
+                                                string="Descargar formas" class="btn btn-sm btn-light fw-semibold mt-2 align-self-start"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+
+                        <page string="Importar archivo" name="catalogos_importar" icon="fa-upload">
+                            <div class="ae360_fe_wizard_section_title">Importación manual (respaldo)</div>
+                            <div class="alert alert-info mb-3 mx-2 mt-2" role="status">
+                                <i class="fa fa-info-circle me-1" title="Información"/>
+                                Use esta pestaña si la descarga directa falla (firewall, red interna, etc.).
+                                Descargue el XLSX oficial manualmente y súbalo en la tarjeta correspondiente.
+                            </div>
+                            <div class="row g-3 px-2 mb-3">
+                                <div class="col-lg-4">
+                                    <div class="ae360_fe_wizard_card p-3 h-100 d-flex flex-column">
+                                        <strong class="mb-2 text-white"><i class="fa fa-barcode me-1 text-info"/>CABYS</strong>
+                                        <p class="small text-light mb-2" style="opacity:.85;">Archivo publicado por BCCR. Tras importar, puede verificar el catálogo en el menú CABYS.</p>
+                                        <field name="archivo_cabys" filename="nombre_archivo_cabys" class="mb-2"/>
+                                        <field name="nombre_archivo_cabys" invisible="1"/>
+                                        <button name="action_importar_cabys_desde_archivo" type="object"
+                                                string="Importar CABYS" class="btn btn-sm btn-light fw-semibold mt-auto align-self-start"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="ae360_fe_wizard_card p-3 h-100 d-flex flex-column">
+                                        <strong class="mb-2 text-white"><i class="fa fa-map-marker me-1 text-info"/>Ubicaciones CR</strong>
+                                        <p class="small text-light mb-2" style="opacity:.85;">Excel de codificación territorial (Hacienda).</p>
+                                        <field name="archivo_ubicacion" filename="nombre_archivo_ubicacion" class="mb-2"/>
+                                        <field name="nombre_archivo_ubicacion" invisible="1"/>
+                                        <button name="action_importar_ubicaciones_desde_archivo" type="object"
+                                                string="Importar ubicaciones" class="btn btn-sm btn-light fw-semibold mt-auto align-self-start"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="ae360_fe_wizard_card p-3 h-100 d-flex flex-column">
+                                        <strong class="mb-2 text-white"><i class="fa fa-medkit me-1 text-info"/>Formas farmacéuticas</strong>
+                                        <p class="small text-light mb-2" style="opacity:.85;">Nota 9 — solo necesario si factura productos sujetos a código de forma farmacéutica.</p>
+                                        <field name="archivo_forma_farmaceutica" filename="nombre_archivo_forma_farmaceutica" class="mb-2"/>
+                                        <field name="nombre_archivo_forma_farmaceutica" invisible="1"/>
+                                        <button name="action_importar_formas_desde_archivo" type="object"
+                                                string="Importar formas" class="btn btn-sm btn-light fw-semibold mt-auto align-self-start"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+
+                        <page string="Excepción" name="catalogos_excepcion" icon="fa-exclamation-triangle">
+                            <div class="px-2 py-3">
+                                <div class="ae360_fe_wizard_section_title">Diagnóstico</div>
+                                <div class="ae360_fe_wizard_diagnostics p-3 mb-3">
+                                    <field name="diagnostico_html" nolabel="1" readonly="1" widget="html"/>
+                                </div>
+
+                                <div class="alert alert-warning" role="alert">
+                                    <i class="fa fa-exclamation-triangle me-1" title="Advertencia"/>
+                                    <strong>Atención:</strong> si marca la revisión inicial sin tener todos los catálogos,
+                                    la facturación electrónica podría generar rechazos en Hacienda por datos faltantes.
+                                </div>
+                                <p class="text-light mb-3" style="opacity:.9;">
+                                    Use esta opción solo si va a completar la carga después, o si los catálogos faltantes
+                                    no aplican a su operación (p. ej., formas farmacéuticas si no factura medicamentos).
+                                </p>
+                                <button name="action_marcar_revision_inicial_completada" type="object"
+                                        string="Marcar revisión completada y recargar interfaz"
+                                        class="btn btn-warning fw-semibold"
+                                        confirm="¿Desea desbloquear la interfaz FE aunque falten catálogos? Puede ejecutar este asistente de nuevo en cualquier momento."/>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ae360_fe_inicializacion_catalogos_wizard" model="ir.actions.act_window">
+        <field name="name">Inicializar catálogos FE</field>
+        <field name="res_model">ae360.fe.inicializacion.catalogos.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

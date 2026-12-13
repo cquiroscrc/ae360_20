@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Nota 22 / Tipo de transacción (valores oficiales v4.4). Las descripciones se pueden ajustar en el formulario. -->
+    <record id="tipo_txn_fe_01" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">01</field>
+        <field name="descripcion">Venta Normal de Bienes y Servicios (Transacción General)</field>
+    </record>
+    <record id="tipo_txn_fe_02" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">02</field>
+        <field name="descripcion">Mercancía de Autoconsumo exento</field>
+    </record>
+    <record id="tipo_txn_fe_03" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">03</field>
+        <field name="descripcion">Mercancía de Autoconsumo gravado</field>
+    </record>
+    <record id="tipo_txn_fe_04" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">04</field>
+        <field name="descripcion">Servicio de Autoconsumo exento</field>
+    </record>
+    <record id="tipo_txn_fe_05" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">05</field>
+        <field name="descripcion">Servicio de Autoconsumo gravado</field>
+    </record>
+    <record id="tipo_txn_fe_06" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">06</field>
+        <field name="descripcion">Cuota de afiliación</field>
+    </record>
+    <record id="tipo_txn_fe_07" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">07</field>
+        <field name="descripcion">Cuota de afiliación Exenta</field>
+    </record>
+    <record id="tipo_txn_fe_08" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">08</field>
+        <field name="descripcion">Bienes de Capital para el emisor</field>
+    </record>
+    <record id="tipo_txn_fe_09" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">09</field>
+        <field name="descripcion">Bienes de Capital para el receptor</field>
+    </record>
+    <record id="tipo_txn_fe_10" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">10</field>
+        <field name="descripcion">Bienes de Capital para el emisor y el receptor</field>
+    </record>
+    <record id="tipo_txn_fe_11" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">11</field>
+        <field name="descripcion">Bienes de capital de autoconsumo exento para el emisor</field>
+    </record>
+    <record id="tipo_txn_fe_12" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">12</field>
+        <field name="descripcion">Bienes de capital sin contraprestación a terceros exento para el emisor</field>
+    </record>
+    <record id="tipo_txn_fe_13" model="l10n_cr.tipo_transaccion_fe">
+        <field name="codigo">13</field>
+        <field name="descripcion">Sin contraprestación a terceros</field>
+    </record>
+</odoo>

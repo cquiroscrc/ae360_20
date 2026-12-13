@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Los cron jobs de FE están definidos en data/fe_sequence.xml
+        (polling y contingencia).
+
+        Este archivo existe para mantener la referencia en __manifest__.py
+        y puede usarse para crons adicionales en el futuro (ej: reporte diario,
+        limpieza de XMLs antiguos, alerta de vencimiento de certificado).
+    -->
+
+    <!-- Alerta de vencimiento del certificado p12 — corre semanalmente -->
+    <record id="cron_fe_cert_vencimiento" model="ir.cron">
+        <field name="name">FE CR — Alerta vencimiento certificado p12</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_fe_alerta_vencimiento_certificado()</field>
+        <field name="interval_number">7</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="cron_fe_cabys_sync" model="ir.cron">
+        <field name="name">FE CR — Sincronizar catálogo CABYS</field>
+        <field name="model_id" ref="model_l10n_cr_cabys_catalog"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_sync_from_source()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="cron_fe_ubicacion_cr_sync" model="ir.cron">
+        <field name="name">FE CR — Sincronizar ubicaciones Costa Rica (Hacienda)</field>
+        <field name="model_id" ref="model_l10n_cr_ubicacion_barrio"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_sincronizar_desde_hacienda()</field>
+        <field name="interval_number">7</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="cron_fe_estado_hacienda" model="ir.cron">
+        <field name="name">FE CR — Actualizar estado de APIs Hacienda</field>
+        <field name="model_id" ref="model_ae360_fe_config_panel"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_actualizar_estado_hacienda()</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="cron_fe_emitir_ventas_pagadas_pendientes" model="ir.cron">
+        <field name="name">FE CR — Emitir ventas pagadas sin envío</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_l10n_cr_fe_emitir_ventas_pagadas_pendientes()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="cron_fe_enviar_correos_pendientes" model="ir.cron">
+        <field name="name">FE CR — Enviar correos pendientes (PDF/XML)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_l10n_cr_fe_enviar_correos_pendientes()</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+</odoo>

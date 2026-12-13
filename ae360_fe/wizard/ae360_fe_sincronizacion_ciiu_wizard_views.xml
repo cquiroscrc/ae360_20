@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ae360_fe_sincronizacion_ciiu_wizard_form" model="ir.ui.view">
+        <field name="name">ae360.fe.sincronizacion.ciiu.wizard.form</field>
+        <field name="model">ae360.fe.sincronizacion.ciiu.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sincronizar correspondencia CIIU">
+                <sheet>
+                    <group>
+                        <field name="url_pdf" widget="url" placeholder="https://"/>
+                    </group>
+                    <p class="text-muted mb-0">
+                        Descarga el PDF oficial de Hacienda (CIIU3 ATV y CIIU4 TRIBU-CR) y actualiza el catálogo local.
+                    </p>
+                </sheet>
+                <footer>
+                    <button name="action_sincronizar" type="object" string="Sincronizar ahora" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cerrar" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ae360_fe_sincronizacion_ciiu_wizard" model="ir.actions.act_window">
+        <field name="name">Sincronizar correspondencia CIIU</field>
+        <field name="res_model">ae360.fe.sincronizacion.ciiu.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Cliente genérico para Tiquete Electrónico (tipo identificación 06 — No contribuyente). -->
+    <record id="partner_consumidor_final_cr" model="res.partner">
+        <field name="name">Consumidor final</field>
+        <field name="l10n_cr_cedula_tipo">06</field>
+        <field name="is_company" eval="False"/>
+        <field name="company_id" eval="False"/>
+        <field name="customer_rank">1</field>
+        <field name="comment">Contacto genérico AE360 FE para ventas con Tiquete Electrónico (Hacienda CR).</field>
+    </record>
+</odoo>

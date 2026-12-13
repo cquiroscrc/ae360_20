@@ -1,0 +1,35 @@
+/**
+ * Asistentes AE360 FE — superficies y ritmo vertical (sin estilos inline en XML).
+ * Pensado para diálogos con fondo oscuro / contraste alto (text-white en plantillas).
+ */
+
+.ae360_fe_wizard_catalogos .ae360_fe_wizard_section_title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.ae360_fe_wizard_catalogos .ae360_fe_wizard_card {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 0.375rem;
+}
+
+.ae360_fe_wizard_catalogos .ae360_fe_wizard_card--lead {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.ae360_fe_wizard_catalogos .ae360_fe_wizard_diagnostics {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 0.375rem;
+}
+
+.ae360_fe_wizard_catalogos .oe_title {
+    margin-bottom: 1.25rem;
+}

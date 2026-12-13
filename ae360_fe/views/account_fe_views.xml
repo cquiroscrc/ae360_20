@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Factura / account.move — campos FE CR
+         ================================================================ -->
+    <record id="view_move_form_fe_enviar_hacienda" model="ir.ui.view">
+        <field name="name">account.move.form.fe.enviar.hacienda</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="l10n_cr_fe_estado" invisible="1"/>
+                <field name="l10n_cr_fe_clave" invisible="1"/>
+                <field name="l10n_cr_fe_factura_cobrada" invisible="1"/>
+                <field name="reversed_entry_id" invisible="1"/>
+                <button name="action_fe_reintentar"
+                        type="object"
+                        string="Enviar FE a Hacienda"
+                        class="btn-primary"
+                        groups="account.group_account_invoice"
+                        invisible="move_type not in ('out_invoice', 'out_refund')
+                                   or state != 'posted'
+                                   or (move_type == 'out_invoice' and not l10n_cr_fe_factura_cobrada)
+                                   or (move_type == 'out_refund' and not reversed_entry_id)
+                                   or l10n_cr_fe_estado in ('aceptado', 'aceptado_par', 'enviado', 'procesando', 'rechazado')"/>
+                <button name="action_l10n_cr_fe_devolver_a_cola"
+                        type="object"
+                        string="Marcar pendiente FE"
+                        class="btn-secondary"
+                        groups="account.group_account_invoice"
+                        invisible="move_type not in ('out_invoice', 'out_refund')
+                                   or state != 'posted'
+                                   or (move_type == 'out_invoice' and not l10n_cr_fe_factura_cobrada)
+                                   or (move_type == 'out_refund' and not reversed_entry_id)
+                                   or l10n_cr_fe_estado not in ('na',)
+                                   or l10n_cr_fe_clave"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_form_fe_condicion_venta" model="ir.ui.view">
+        <field name="name">account.move.form.fe.condicion.venta</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Campos FE en pestaña «Facturación Electrónica» (no en cabecera). -->
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="l10n_cr_fe_mensaje_hacienda" invisible="1"/>
+                <field name="l10n_cr_fe_mostrar_detalle_respuesta" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Archivos FE persistidos (XML envío/respuesta, PDF) y regeneración del PDF -->
+    <record id="view_move_form_fe_archivos_almacenados" model="ir.ui.view">
+        <field name="name">account.move.form.fe.archivos.almacenados</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="alert"
+                     invisible="move_type != 'out_refund' or state != 'posted'">
+                    <p class="mb-0">
+                        La NC <strong>no requiere «Pagar»</strong> salvo devolución en efectivo.
+                        Para cerrarla contablemente, en la sección inferior
+                        <strong>«débitos pendientes»</strong> haga clic en la factura original
+                        (p. ej. INV/…) para <strong>conciliar</strong> la NC contra esa factura.
+                        Ese aviso azul de Odoo lista facturas abiertas del cliente, no pide agregar
+                        documentos nuevos. Luego use <strong>Enviar FE a Hacienda</strong>.
+                    </p>
+                </div>
+            </xpath>
+            <xpath expr="//form//notebook" position="inside">
+                <page string="Facturación Electrónica"
+                      name="l10n_cr_fe_archivos"
+                      groups="account.group_account_invoice"
+                      invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')">
+                    <group string="Datos del comprobante (FE)" col="2">
+                        <group>
+                            <field name="l10n_cr_fe_situacion_forzada" invisible="1"/>
+                            <field name="l10n_cr_condicion_venta"
+                                   string="Condición de venta (FE)"/>
+                            <field name="l10n_cr_medio_pago"
+                                   string="Medio de pago (FE)"/>
+                            <field name="l10n_cr_fe_situacion_comprobante"
+                                   string="Situación del comprobante (FE)"
+                                   readonly="l10n_cr_fe_situacion_forzada or l10n_cr_fe_estado in ('enviado', 'procesando', 'aceptado', 'aceptado_par', 'rechazado')"/>
+                            <field name="l10n_cr_fe_sucursal_id"
+                                   string="Sucursal FE (3 dígitos)"
+                                   options="{'no_create': True, 'no_quick_create': True}"
+                                   readonly="l10n_cr_fe_clave"/>
+                            <field name="l10n_cr_fe_caja_id"
+                                   string="Caja FE (5 dígitos)"
+                                   options="{'no_create': True, 'no_quick_create': True}"
+                                   readonly="l10n_cr_fe_clave"/>
+                            <button name="action_l10n_cr_fe_aplicar_situacion_y_reconstruir_clave"
+                                    type="object"
+                                    string="Aplicar situación y reconstruir clave"
+                                    class="btn-link"
+                                    invisible="move_type not in ('out_invoice', 'out_refund')
+                                               or state != 'posted'
+                                               or l10n_cr_fe_situacion_forzada
+                                               or l10n_cr_fe_estado in ('enviado', 'procesando', 'aceptado', 'aceptado_par', 'rechazado')"/>
+                        </group>
+                        <group>
+                            <field name="l10n_cr_tipo_transaccion"
+                                   string="Tipo de transacción (FE)"/>
+                        </group>
+                    </group>
+                    <group string="Información de referencia (NC/ND — Notas 9 y 10)"
+                           col="2"
+                           invisible="move_type not in ('out_refund', 'in_refund')">
+                        <group>
+                            <field name="reversed_entry_id"
+                                   string="Documento referenciado"
+                                   readonly="1"
+                                   invisible="move_type != 'out_refund'"/>
+                            <field name="l10n_cr_tipo_doc_referencia"
+                                   string="Tipo documento referenciado (Nota 10 / TipoDocIR)"
+                                   required="move_type in ('out_refund', 'in_refund')"/>
+                            <field name="l10n_cr_codigo_referencia"
+                                   string="Código de referencia (Nota 9 / Codigo)"
+                                   required="move_type in ('out_refund', 'in_refund')"/>
+                        </group>
+                        <group>
+                            <field name="l10n_cr_fe_ref_numero"
+                                   string="Número en XML (clave o consecutivo)"
+                                   readonly="1"/>
+                            <field name="l10n_cr_fe_ref_fecha"
+                                   string="Fecha emisión referencia"
+                                   readonly="1"/>
+                            <div colspan="2" class="text-muted">
+                                La <strong>Razón</strong> (InformacionReferencia/Razon) se toma del campo
+                                «Referencia» de la nota de crédito (mínimo 3 caracteres).
+                            </div>
+                            <div colspan="2" class="text-muted"
+                                 invisible="l10n_cr_codigo_referencia not in ('12', '13', '14', '15')">
+                                El código <strong>12</strong> reconoce el efecto en el período en que se
+                                emite esta nota. Los códigos <strong>13</strong> y <strong>14</strong>
+                                lo reconocen en el período del comprobante original. Si anula con
+                                <strong>13</strong> y emite un comprobante nuevo, ese documento debe
+                                usar el código <strong>15</strong>.
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Estado y envío a Hacienda" col="2"
+                           invisible="move_type not in ('out_invoice', 'out_refund')">
+                        <group>
+                            <field name="l10n_cr_fe_estado"
+                                   string="Estado FE"
+                                   readonly="1"/>
+                            <field name="l10n_cr_fe_consecutivo"
+                                   string="Consecutivo FE"
+                                   readonly="1"/>
+                            <field name="l10n_cr_fe_clave"
+                                   string="Clave FE"
+                                   readonly="1"/>
+                            <field name="l10n_cr_fe_fecha_envio"
+                                   string="Fecha envío"
+                                   readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="l10n_cr_fe_correo_estado"
+                                   string="Correo FE"
+                                   readonly="1"/>
+                            <field name="l10n_cr_fe_correo_mensaje"
+                                   string="Log correo FE"
+                                   readonly="1"
+                                   invisible="not l10n_cr_fe_correo_mensaje"/>
+                            <field name="l10n_cr_fe_etiqueta_estado_documentos"
+                                   string="Documentos FE"
+                                   readonly="1"/>
+                            <label for="l10n_cr_fe_mensaje_resumen"
+                                   string="Mensaje FE"
+                                   invisible="not l10n_cr_fe_mensaje_resumen"/>
+                            <div class="o_row o_fe_mensaje_fe_fila"
+                                 invisible="not l10n_cr_fe_mensaje_resumen">
+                                <field name="l10n_cr_fe_mensaje_resumen"
+                                       nolabel="1"
+                                       readonly="1"
+                                       class="o_fe_mensaje_resumen_campo"/>
+                                <button name="action_l10n_cr_fe_ver_detalle_respuesta_hacienda"
+                                        type="object"
+                                        string="Ver detalle"
+                                        class="btn-link px-2"
+                                        invisible="not l10n_cr_fe_mostrar_detalle_respuesta"/>
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Exoneración FE" col="2"
+                           invisible="move_type not in ('out_invoice', 'out_refund')">
+                        <group>
+                            <field name="l10n_cr_tipo_exoneracion"
+                                   string="Tipo doc. exoneración (FE)"/>
+                            <field name="l10n_cr_institucion_exoneracion"
+                                   string="Institución exoneración (FE)"
+                                   invisible="not l10n_cr_tipo_exoneracion"/>
+                        </group>
+                        <group>
+                            <field name="l10n_cr_num_doc_exoneracion"
+                                   string="N.° doc. exoneración (FE)"
+                                   invisible="not l10n_cr_tipo_exoneracion"/>
+                            <field name="l10n_cr_porcentaje_exoneracion"
+                                   string="% exoneración (FE)"
+                                   invisible="not l10n_cr_tipo_exoneracion"/>
+                        </group>
+                    </group>
+                    <separator string="Archivos y trazas" colspan="2"
+                               invisible="move_type not in ('out_invoice', 'out_refund')"/>
+                    <notebook invisible="move_type not in ('out_invoice', 'out_refund')">
+                        <page string="PDF" name="l10n_cr_fe_archivo_pdf">
+                            <group col="1" class="o_fe_archivo_pdf_grupo">
+                                <field name="l10n_cr_fe_pdf_factura_electronica_nombre" invisible="1"/>
+                                <label for="l10n_cr_fe_pdf_factura_electronica" string="PDF representación FE"/>
+                                <div class="o_row o_fe_pdf_acciones_fila">
+                                    <field name="l10n_cr_fe_pdf_factura_electronica"
+                                           nolabel="1"
+                                           filename="l10n_cr_fe_pdf_factura_electronica_nombre"/>
+                                    <button name="action_l10n_cr_fe_regenerar_pdf"
+                                            type="object"
+                                            string="Regenerar PDF"
+                                            title="Regenerar PDF de representación (correo)"
+                                            class="btn-secondary btn-sm o_fe_btn_regenerar_pdf"
+                                            icon="fa-refresh"/>
+                                </div>
+                            </group>
+                        </page>
+                        <page string="XML envío" name="l10n_cr_fe_archivo_xml_envio">
+                            <group col="1" class="o_fe_xml_campo_ancho">
+                                <field name="l10n_cr_fe_xml_envio" invisible="1"/>
+                                <field name="l10n_cr_fe_xml_envio_legible" widget="fe_formatted_xml" nolabel="1" readonly="1" rows="28"
+                                       invisible="not l10n_cr_fe_xml_envio_legible"/>
+                            </group>
+                            <p invisible="l10n_cr_fe_xml_envio_legible" class="text-muted p-3">
+                                No hay XML de envío guardado para esta factura.
+                            </p>
+                        </page>
+                        <page string="Respuesta Hacienda" name="l10n_cr_fe_archivo_xml_respuesta">
+                            <field name="l10n_cr_fe_tiene_contenido_respuesta" invisible="1"/>
+                            <field name="l10n_cr_fe_xml_respuesta" invisible="1"/>
+                            <p invisible="l10n_cr_fe_tiene_contenido_respuesta" class="text-muted p-3">
+                                No hay respuesta de Hacienda guardada para esta factura.
+                            </p>
+                            <group col="1" class="o_fe_xml_campo_ancho" invisible="not l10n_cr_fe_xml_respuesta_legible">
+                                <field name="l10n_cr_fe_xml_respuesta_legible" widget="fe_formatted_xml" nolabel="1" readonly="1" rows="28"/>
+                            </group>
+                            <group string="Interpretación" invisible="not l10n_cr_fe_respuesta_hacienda_html">
+                                <field name="l10n_cr_fe_respuesta_hacienda_html" nolabel="1" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Log último envío" name="l10n_cr_fe_archivo_log_envio">
+                            <field name="l10n_cr_fe_log_ultimo_envio" widget="text" nolabel="1"
+                                   readonly="1"
+                                   placeholder="Se rellena en cada intento de emisión (manual, panel o automática)."/>
+                        </page>
+                    </notebook>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Línea de factura / account.move.line — tipo de descuento (Nota 20)
+         ================================================================ -->
+    <record id="view_move_line_fe_tipo_descuento" model="ir.ui.view">
+        <field name="name">account.move.line.fe.tipo.descuento</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']//list//field[@name='product_id']" position="after">
+                <field name="legacy_default_code" string="Cód. origen" optional="show" readonly="1"/>
+                <field name="ae360_line_marca" string="Marca" optional="show" readonly="1"/>
+                <field name="l10n_cr_numero_vin_serie" string="VIN / Serie" optional="hide"/>
+                <field name="ae360_line_costo_usd" string="Costo USD" optional="show" readonly="1" groups="account.group_account_manager"/>
+                <field name="ae360_line_ubicacion" string="Ubicación" optional="show" readonly="1"/>
+                <field name="ae360_line_descuento_info" string="Desc. info" optional="hide" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='discount']" position="after">
+                <field name="l10n_cr_tipo_descuento"
+                       string="Tipo descuento (FE)"
+                       optional="hide"
+                       groups="account.group_account_invoice"
+                       invisible="not discount or discount == 0"/>
+            </xpath>
+            <xpath expr="//field[@name='amount_residual']" position="before">
+                <button name="action_force_recompute_totals"
+                        type="object"
+                        string="Recalcular totales"
+                        class="btn-link"
+                        invisible="state != 'draft'"
+                        confirm="¿Recalcular subtotal, impuestos y cantidad por pagar?"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Impuesto / account.tax — tipo, tarifa, condición e IVA fábrica
+         ================================================================ -->
+    <record id="view_tax_form_fe_codigo_tarifa" model="ir.ui.view">
+        <field name="name">account.tax.form.fe.codigo.tarifa</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='description']" position="after">
+                <field name="l10n_cr_codigo_impuesto"
+                       string="Código impuesto Hacienda (FE)"
+                       groups="account.group_account_manager"/>
+                <field name="l10n_cr_condicion_impuesto"
+                       string="Condición impuesto Hacienda (FE)"
+                       groups="account.group_account_manager"/>
+                <field name="l10n_cr_iva_nivel_fabrica"
+                       string="IVA nivel de fábrica (FE)"
+                       groups="account.group_account_manager"/>
+                <field name="l10n_cr_codigo_tarifa"
+                       string="Código tarifa IVA (FE)"
+                       groups="account.group_account_manager"
+                       invisible="l10n_cr_codigo_impuesto not in ['01', '07']"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

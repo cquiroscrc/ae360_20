@@ -1,0 +1,129 @@
+/* AE360 FE — contraste en menús del panel de control (Filtros / Agrupar por / Favoritos) en tema oscuro */
+
+.o_web_client .o_control_panel .dropdown-menu {
+    --bs-dropdown-link-color: #e2e8f0;
+    --bs-dropdown-header-color: #cbd5e1;
+}
+
+.o_web_client .o_control_panel .dropdown-menu .dropdown-header,
+.o_web_client .o_control_panel .dropdown-menu .dropdown-header.text-muted {
+    color: #cbd5e1 !important;
+}
+
+.o_web_client .o_control_panel .dropdown-menu .dropdown-item:not(.disabled):not(:disabled),
+.o_web_client .o_control_panel .dropdown-menu .o_menu_item,
+.o_web_client .o_control_panel .dropdown-menu .o_generator_menu_value {
+    color: #f1f5f9 !important;
+}
+
+.o_web_client .o_control_panel .dropdown-menu .dropdown-item.text-muted,
+.o_web_client .o_control_panel .dropdown-menu .text-muted {
+    color: #94a3b8 !important;
+}
+
+.o_web_client .o_control_panel .dropdown-menu .dropdown-item:hover,
+.o_web_client .o_control_panel .dropdown-menu .dropdown-item:focus,
+.o_web_client .o_control_panel .dropdown-menu .dropdown-item:active {
+    background-color: rgba(59, 130, 246, 0.22) !important;
+    color: #ffffff !important;
+}
+
+.o_web_client .o_control_panel .o_filter_menu .o_filter_condition,
+.o_web_client .o_control_panel .o_filter_menu .o_add_condition {
+    color: #e2e8f0 !important;
+}
+
+/* Autocompletado many2one (cliente, producto, etc.) — tema oscuro Pine */
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu {
+    background-color: var(--my-theme-systray-menu-bg, #1e293b) !important;
+    border-color: var(--my-theme-systray-menu-border, rgba(148, 163, 184, 0.35)) !important;
+    --bs-dropdown-link-color: #e2e8f0;
+    --bs-dropdown-link-hover-color: #0f172a;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .dropdown-item,
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .dropdown-item,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item {
+    color: #e2e8f0 !important;
+    background-color: transparent;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .dropdown-item:hover,
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .dropdown-item:focus,
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .dropdown-item.active,
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item:hover,
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item:focus,
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item.active,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .dropdown-item:hover,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .dropdown-item:focus,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .dropdown-item.active,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item:hover,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item:focus,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item.active {
+    color: #0f172a !important;
+    background-color: #e2e8f0 !important;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu a,
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .dropdown-item.text-primary,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu a,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .dropdown-item.text-primary {
+    color: #93c5fd !important;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu .dropdown-item.text-muted,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu .dropdown-item.text-muted {
+    color: #94a3b8 !important;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o-autocomplete--dropdown-menu mark,
+html[data-pine-color-scheme="dark"] .o_web_client .o-overlay-container .o-autocomplete--dropdown-menu mark {
+    color: #0f172a !important;
+    background-color: #fde68a !important;
+}
+
+/* Diálogo «Buscar: Producto» y listas en modales */
+html[data-pine-color-scheme="dark"] .o_web_client .o_dialog .o_list_view .o_list_renderer .o_list_table tbody td {
+    color: var(--my-theme-list-row-text, #dbe4f3) !important;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o_dialog .o_list_view .o_list_renderer .o_list_table tbody tr:hover td,
+html[data-pine-color-scheme="dark"] .o_web_client .o_dialog .o_list_view .o_list_renderer .o_list_table tbody tr.table-info td,
+html[data-pine-color-scheme="dark"] .o_web_client .o_dialog .o_list_view .o_list_renderer .o_list_table tbody tr.o_data_row_selected td {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o_dialog .o_list_view .o_list_renderer .o_list_table tbody tr:hover td :is(a, span, div, small, strong):not(.badge),
+html[data-pine-color-scheme="dark"] .o_web_client .o_dialog .o_list_view .o_list_renderer .o_list_table tbody tr.table-info td :is(a, span, div, small, strong):not(.badge),
+html[data-pine-color-scheme="dark"] .o_web_client .o_dialog .o_list_view .o_list_renderer .o_list_table tbody tr.o_data_row_selected td :is(a, span, div, small, strong):not(.badge) {
+    color: inherit !important;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o_dialog .o_list_view .o_list_renderer .o_list_table thead th {
+    color: var(--my-theme-text, #e2e8f0) !important;
+}
+
+/* Modal «Enviar» factura — iconos adjunto / plantillas (btn-light sobre pie oscuro) */
+html[data-pine-color-scheme="dark"] .o_web_client .o_account_move_send_wizard footer .btn-light,
+body.tt_apariencia_oscuro .o_web_client .o_account_move_send_wizard footer .btn-light {
+    background-color: #334155 !important;
+    border-color: #64748b !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o_account_move_send_wizard footer .btn-light:hover,
+html[data-pine-color-scheme="dark"] .o_web_client .o_account_move_send_wizard footer .btn-light:focus,
+body.tt_apariencia_oscuro .o_web_client .o_account_move_send_wizard footer .btn-light:hover,
+body.tt_apariencia_oscuro .o_web_client .o_account_move_send_wizard footer .btn-light:focus {
+    background-color: #475569 !important;
+    border-color: #94a3b8 !important;
+    color: #f8fafc !important;
+}
+
+html[data-pine-color-scheme="dark"] .o_web_client .o_account_move_send_wizard footer .btn-light :is(.fa, .oi),
+body.tt_apariencia_oscuro .o_web_client .o_account_move_send_wizard footer .btn-light :is(.fa, .oi) {
+    color: inherit !important;
+}

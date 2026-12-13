@@ -1,0 +1,3599 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ae360_fe 19.0.1.0.119\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-03 15:53+0000\n"
+"PO-Revision-Date: 2026-08-03 10:00+0000\n"
+"Last-Translator: AE360\n"
+"Language-Team: English (US)\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_porcentaje_exoneracion
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_porcentaje_exoneracion
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "% exoneración (FE)"
+msgstr "% exemption (FE)"
+
+#. module: ae360_fe
+#: model:ir.actions.report,print_report_name:ae360_fe.action_report_factura_electronica_cr
+msgid "'FE-%s' % (object.name or object.id)"
+msgstr "'FE-%s' % (object.name or object.id)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "- comprobante generado electrónicamente"
+msgstr "- electronically generated receipt"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "01"
+msgstr "01"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_condicion_impuesto__01
+msgid "01 – Genera crédito IVA"
+msgstr "01 – Generate VAT credit"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__01
+msgid "01 – IVA (Impuesto al Valor Agregado)"
+msgstr "01 – IVA (Impuesto al Valor Agregado)"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__01
+msgid "01 – Tarifa 0% (Art. 32, num 1, RLIVA)"
+msgstr "01 – Tarifa 0% (Art. 32, num 1, RLIVA)"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_iva_nivel_fabrica__01
+msgid "01 – Venta de bienes con IVA a nivel de fábrica"
+msgstr "01 – Sale of goods with VAT at factory level"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_condicion_impuesto__02
+msgid "02 – Genera crédito parcial del IVA"
+msgstr "02 – Generate partial VAT credit"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__02
+msgid "02 – Impuesto Selectivo de Consumo"
+msgstr "02 – Impuesto Selectivo de Consumo"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__02
+msgid "02 – Tarifa reducida 1%"
+msgstr "02 – Tarifa reducida 1%"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_iva_nivel_fabrica__02
+msgid "02 – Ventas exentas a nivel de fábrica, mayorista y aduanas"
+msgstr "02 – Exempt sales at the factory, wholesale and customs level"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_condicion_impuesto__03
+msgid "03 – Bienes de Capital"
+msgstr "03 – Bienes de Capital"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__03
+msgid "03 – Impuesto Único a los Combustibles"
+msgstr "03 – Single Tax on Fuels"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__03
+msgid "03 – Tarifa reducida 2%"
+msgstr "03 – Tarifa reducida 2%"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_condicion_impuesto__04
+msgid "04 – Gasto corriente no genera crédito"
+msgstr "04 – Current spending does not generate credit"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__04
+msgid "04 – Impuesto Específico de Bebidas Alcohólicas"
+msgstr "04 – Specific Tax on Alcoholic Beverages"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__04
+msgid "04 – Tarifa reducida 4%"
+msgstr "04 – Tarifa reducida 4%"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__05
+msgid "05 – Impuesto Específico Bebidas sin alcohol / jabones"
+msgstr "05 – Specific Tax Non-alcoholic drinks / soaps"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_condicion_impuesto__05
+msgid "05 – Proporcionalidad"
+msgstr "05 – Proporcionalidad"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__05
+msgid "05 – Transitorio 0%"
+msgstr "05 – Transitorio 0%"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__06
+msgid "06 – Impuesto a los Productos de Tabaco"
+msgstr "06 – Impuesto a los Productos de Tabaco"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__06
+msgid "06 – Transitorio 4%"
+msgstr "06 – Transitorio 4%"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__07
+msgid "07 – IVA (cálculo especial)"
+msgstr "07 – VAT (special calculation)"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__07
+msgid "07 – Tarifa transitoria 8%"
+msgstr "07 – Tarifa transitoria 8%"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__08
+msgid "08 – IVA Régimen de Bienes Usados (Factor)"
+msgstr "08 – VAT Regime for Used Goods (Factor)"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__08
+msgid "08 – Tarifa general 13%"
+msgstr "08 – Tarifa general 13%"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__09
+msgid "09 – Tarifa reducida 0.5%"
+msgstr "09 – Tarifa reducida 0.5%"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__10
+msgid "10 – Tarifa exenta"
+msgstr "10 – Tarifa exenta"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_tarifa__11
+msgid "11 – Tarifa 0% sin derecho a crédito"
+msgstr "11 – 0% rate without the right to credit"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__12
+msgid "12 – Impuesto Específico al Cemento"
+msgstr "12 – Specific Tax on Cement"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "6 dígitos"
+msgstr "6 digits"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_tax__l10n_cr_codigo_impuesto__99
+msgid "99 – Otros"
+msgstr "99 – Otros"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<i class=\"fa fa-barcode text-info\" title=\"Catálogo CABYS\"/>\n"
+"                                            <strong class=\"text-white\">Catálogo CABYS</strong>"
+msgstr ""
+"<i class=\"fa fa-barcode text-info\" title=\"CABYS Catalog\"/>\n"
+"                                            <strong class=\"text-white\">CABYS Catalog</strong>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "<i class=\"fa fa-database me-2\"/>Inicialización de catálogos FE"
+msgstr "<i class=\"fa fa-database me-2\"/>FE catalog initialization"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<i class=\"fa fa-exclamation-triangle me-1\" title=\"Advertencia\"/>\n"
+"                                    <strong>Atención:</strong> si marca la revisión inicial sin tener todos los catálogos,\n"
+"                                    la facturación electrónica podría generar rechazos en Hacienda por datos faltantes."
+msgstr ""
+"<i class=\"fa fa-exclamation-triangle me-1\" title=\"Warning\"/>\n"
+"                                    <strong>Attention:</strong> If you mark the initial review without having all the catalogues,\n"
+"                                    Electronic invoicing could generate rejections at the Treasury due to missing data."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<i class=\"fa fa-file-code-o text-info\" title=\"Esquemas XSD\"/>\n"
+"                                            <strong class=\"text-white\">Esquemas XSD v4.4</strong>"
+msgstr ""
+"<i class=\"fa fa-file-code-o text-info\" title=\"Esquemas XSD\"/>\n"
+"                                            <strong class=\"text-white\">Esquemas XSD v4.4</strong>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<i class=\"fa fa-info-circle me-1\" title=\"Información\"/>\n"
+"                                Use esta pestaña si la descarga directa falla (firewall, red interna, etc.).\n"
+"                                Descargue el XLSX oficial manualmente y súbalo en la tarjeta correspondiente."
+msgstr ""
+"<i class=\"fa fa-info-circle me-1\" title=\"Information\"/>\n"
+"                                Use this tab if the direct download fails (firewall, internal network, etc.).\n"
+"                                Download the official XLSX manually and upload it to the corresponding card."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<i class=\"fa fa-map-marker text-info\" title=\"Ubicaciones Costa Rica\"/>\n"
+"                                            <strong class=\"text-white\">Ubicaciones CR</strong>"
+msgstr ""
+"<i class=\"fa fa-map-marker text-info\" title=\"Ubicaciones Costa Rica\"/>\n"
+"                                            <strong class=\"text-white\">Ubicaciones CR</strong>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<i class=\"fa fa-medkit text-info\" title=\"Formas farmacéuticas\"/>\n"
+"                                            <strong class=\"text-white\">Formas farmacéuticas</strong>"
+msgstr ""
+"<i class=\"fa fa-medkit text-info\" title=\"Pharmaceutical forms\"/>\n"
+"                                            <strong class=\"text-white\">Pharmaceutical forms</strong>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<small class=\"text-light flex-grow-1\" style=\"opacity:.85;\">Clasificación"
+" de bienes y servicios (BCCR).</small>"
+msgstr ""
+"<small class=\"text-light flex-grow-1\" "
+"style=\"opacity:.85;\">Classification of goods and services (BCCR).</small>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<small class=\"text-light flex-grow-1\" style=\"opacity:.85;\">Código de "
+"forma farmacéutica — Nota 9 (Hacienda).</small>"
+msgstr ""
+"<small class=\"text-light flex-grow-1\" "
+"style=\"opacity:.85;\">Pharmaceutical form code — Note 9 (Treasury).</small>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<small class=\"text-light flex-grow-1\" style=\"opacity:.85;\">Provincias, "
+"cantones, distritos y barrios (Hacienda).</small>"
+msgstr ""
+"<small class=\"text-light flex-grow-1\" style=\"opacity:.85;\">Provinces, "
+"cantons, districts and neighborhoods (Treasury).</small>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<small class=\"text-light flex-grow-1\" style=\"opacity:.85;\">Validación "
+"del XML firmado ante Hacienda.</small>"
+msgstr ""
+"<small class=\"text-light flex-grow-1\" style=\"opacity:.85;\">Validation of"
+" the XML signed before the Treasury.</small>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "<span style=\"font-weight: bold; margin-right: 12px;\">TOTAL</span>"
+msgstr "<span style=\"font-weight: bold; margin-right: 12px;\">TOTAL</span>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<strong class=\"mb-2 text-white\"><i class=\"fa fa-barcode me-1 text-"
+"info\"/>CABYS</strong>"
+msgstr ""
+"<strong class=\"mb-2 text-white\"><i class=\"fa fa-barcode me-1 text-"
+"info\"/>CABYS</strong>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<strong class=\"mb-2 text-white\"><i class=\"fa fa-map-marker me-1 text-"
+"info\"/>Ubicaciones CR</strong>"
+msgstr ""
+"<strong class=\"mb-2 text-white\"><i class=\"fa fa-map-marker me-1 text-"
+"info\"/>Ubicaciones CR</strong>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<strong class=\"mb-2 text-white\"><i class=\"fa fa-medkit me-1 text-"
+"info\"/>Formas farmacéuticas</strong>"
+msgstr ""
+"<strong class=\"mb-2 text-white\"><i class=\"fa fa-medkit me-1 text-"
+"info\"/>Pharmaceutical forms</strong>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"<strong class=\"text-white\"><i class=\"fa fa-rocket me-1\"/>Descarga completa</strong>\n"
+"                                            <br/>\n"
+"                                            <small class=\"text-light\" style=\"opacity:.85;\">Ejecuta en secuencia: XSD v4.4, CABYS, ubicaciones CR y formas farmacéuticas (recomendado en instalaciones nuevas).</small>"
+msgstr ""
+"<strong class=\"text-white\"><i class=\"fa fa-rocket me-1\"/>Full download</strong>\n"
+"                                            <br/>\n"
+"                                            <small class=\"text-light\" style=\"opacity:.85;\">Run in sequence: XSD v4.4, CABYS, CR locations, and dosage forms (recommended for new installations).</small>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "<strong>Clave numérica:</strong>"
+msgstr "<strong>Numeric key:</strong>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "A cola"
+msgstr "A cola"
+
+#. module: ae360_fe
+#: model:ir.actions.client,name:ae360_fe.action_fe_dashboard
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_app_raiz
+msgid "AE360 FE"
+msgstr "AE360 FE"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.product_template_form_view_cabys
+msgid "AE360 FE Costa Rica"
+msgstr "AE360 FE Costa Rica"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.res_config_settings_view_form_ae360_fe_dashboard
+msgid "Abrir dashboard FE"
+msgstr "Open FE dashboard"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_account_move_send
+msgid "Account Move Send"
+msgstr "Account Move Send"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_acepta_doc_electronico
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_acepta_doc_electronico
+msgid "Acepta documento electrónico"
+msgstr "Accepts electronic document"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__aceptado
+msgid "Aceptado"
+msgstr "Accepted"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__aceptado_par
+msgid "Aceptado parcial"
+msgstr "Partially accepted"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__active
+msgid "Active"
+msgstr "Active"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_search
+msgid "Actividad"
+msgstr "Activity"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_form
+msgid "Actividad económica"
+msgstr "Economic activity"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_actividad_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_actividad_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_actividad_id
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "Actividad económica (catálogo)"
+msgstr "Economic activity (catalog)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_company_form_fe_actividad
+msgid "Actividad económica FE (catálogo)"
+msgstr "FE economic activity (catalog)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__active
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__activo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_forma_farmaceutica__activo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__activo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__activo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_transaccion_fe__activo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__activo
+msgid "Activo"
+msgstr "Activo"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_search
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_search
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_codigo_catalogo_fe_search
+msgid "Activos"
+msgstr "Activos"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Actualizar diagnóstico"
+msgstr "Update diagnosis"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_codigo_catalogo_fe
+msgid "Agrupe por familia para ver cada bloque normativo."
+msgstr "Group by family to see each regulatory block."
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_ajustes_contabilidad
+msgid "Ajustes (Contabilidad)"
+msgstr "Ajustes (Contabilidad)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_ambiente
+msgid "Ambiente Hacienda"
+msgstr "Hacienda environment"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_tax__l10n_cr_iva_nivel_fabrica
+msgid ""
+"Aplica cuando el IVA se cobra a nivel de fábrica según Nota 21 de Hacienda "
+"CR."
+msgstr ""
+"Applies when VAT is charged at the factory level according to Note 21 of the"
+" Treasury CR."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_product_product__l10n_cr_forma_farmaceutica_id
+#: model:ir.model.fields,help:ae360_fe.field_product_template__l10n_cr_forma_farmaceutica_id
+msgid ""
+"Aplica para productos farmacéuticos. Código según catálogo Hacienda CR (Nota"
+" 19 V4.4)."
+msgstr ""
+"Applies to pharmaceutical products. Code according to Hacienda CR catalog "
+"(Note 19 V4.4)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Aplicar situación y reconstruir clave"
+msgstr "Apply situation and rebuild key"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_fe_pendientes_envio
+msgid ""
+"Aquí aparecen facturas <strong>pagadas</strong> y notas de crédito\n"
+"                <strong>registradas con factura de referencia</strong>\n"
+"                cuyo estado FE sigue en <em>na</em> o <em>pendiente</em>.\n"
+"                Las NC no requieren «Pagar»; use <strong>Enviar FE a Hacienda</strong>\n"
+"                en el documento o <strong>Encolar y enviar</strong> desde esta lista."
+msgstr ""
+"Paid invoices and credit notes appear here\n"
+"                <strong>registered with reference invoice</strong>\n"
+"                whose FE status is still <em>na</em> or <em>pending</em>.\n"
+"                NCs do not require “Pay”; use <strong>Send FE to Treasury</strong>\n"
+"                in the document or <strong>Paste and Send</strong> from this list."
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_fe_reprocesos
+msgid ""
+"Aquí aparecen facturas en contingencia o con error técnico de envío, "
+"susceptibles de reintento. Los comprobantes rechazados por Hacienda no se "
+"reprocesan aquí: debe emitir un documento nuevo o la sustitución que indique"
+" el catálogo."
+msgstr ""
+"Here invoices appear in contingency or with a technical shipping error, "
+"susceptible to retry. Vouchers rejected by the Treasury are not reprocessed "
+"here: you must issue a new document or the replacement indicated in the "
+"catalog."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_search
+msgid "Archivados"
+msgstr "Archivados"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__archivo_cabys
+msgid "Archivo CABYS (XLSX)"
+msgstr "Archivo CABYS (XLSX)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__archivo_forma_farmaceutica
+msgid "Archivo formas farmacéuticas (XLSX)"
+msgstr "Pharmaceutical forms file (XLSX)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"Archivo publicado por BCCR. Tras importar, puede verificar el catálogo en el"
+" menú CABYS."
+msgstr ""
+"Archive published by BCCR. After importing, you can check the catalog in the"
+" CABYS menu."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__archivo_ubicacion
+msgid "Archivo ubicaciones CR (XLSX)"
+msgstr "Archivo ubicaciones CR (XLSX)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Archivos y trazas"
+msgstr "Archivos y trazas"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_reparar_vistas_cabys_wizard
+msgid "Asistente para reparar vistas lista CABYS"
+msgstr "CABYS List View Repair Wizard"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_ciiu_correspondencia
+msgid "Aún no hay correspondencia CIIU cargada"
+msgstr "There is no ISIC correspondence uploaded yet"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_barrio_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_barrio_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_barrio_id
+msgid "Barrio (catálogo)"
+msgstr "Neighborhood (catalogue)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ubicacion_barrio_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_tree_fe_cr
+msgid "Barrio o poblado"
+msgstr "Barrio o poblado"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_ubicacion_barrio
+msgid "Barrio o poblado Costa Rica (catálogo FE)"
+msgstr "Neighborhood or town Costa Rica (FE catalog)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ubicacion_barrio_list
+msgid "Barrios y poblados"
+msgstr "Barrios y poblados"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_search
+msgid "Buscar actividad CIIU"
+msgstr "Search ISIC activity"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_search
+msgid "Buscar reprocesos"
+msgstr "Buscar reprocesos"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__name
+#: model_terms:ir.ui.view,arch_db:ae360_fe.product_template_search_view_cabys
+msgid "CABYS"
+msgstr "CABYS"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_form
+msgid "CIIU 3 — ATV (referencia)"
+msgstr "CIIU 3 — ATV (referencia)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_form
+msgid "CIIU 4 — TRIBU-CR (uso en FE)"
+msgstr "CIIU 4 — TRIBU-CR (uso en FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_search
+msgid "CIIU3 (ATV)"
+msgstr "CIIU3 (ATV)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_search
+msgid "CIIU4 (TRIBU)"
+msgstr "CIIU4 (TRIBU)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_list
+msgid "CIIU4 num."
+msgstr "CIIU4 num."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_search
+msgid "CIIU4 numérico"
+msgstr "ISIC4 numeric"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_cron_emision_intervalo_min
+msgid ""
+"Cada cuántos minutos el planificador busca ventas pagadas sin envío a "
+"Hacienda."
+msgstr ""
+"Every how many minutes the planner looks for paid sales without sending to "
+"the Treasury."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Cant."
+msgstr "Cant."
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_ubicacion_canton
+msgid "Cantones CR"
+msgstr "Cantones CR"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_distrito__canton_id
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_tree_fe_cr
+msgid "Cantón"
+msgstr "Canton"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_ubicacion_canton_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_ubicacion_canton_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_ubicacion_canton_id
+msgid "Cantón (catálogo)"
+msgstr "Canton (catalogue)"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_ubicacion_canton
+msgid "Cantón Costa Rica (catálogo FE)"
+msgstr "Canton Costa Rica (FE catalog)"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_cabys_catalog
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__l10n_cr_cabys_catalog_id
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__l10n_cr_cabys_catalog_id
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_cabys
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_search
+msgid "Catálogo CABYS"
+msgstr "CABYS Catalog"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_cabys_catalog
+msgid "Catálogo CABYS Costa Rica"
+msgstr "CABYS Costa Rica Catalog"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_ubicacion_barrio
+msgid ""
+"Catálogo de barrios y poblados (nivel inferior de la jerarquía Hacienda)."
+msgstr ""
+"Catalog of neighborhoods and towns (lower level of the Treasury hierarchy)."
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_tipo_codigo_comercial_fe
+msgid ""
+"Catálogo editable para «Tipo» en «CodigoComercial» y «TipoSurtido» en "
+"surtido (Nota 12)."
+msgstr ""
+"Editable catalog for “Type” in “CodigoComercial” and “TipoSurtido” in "
+"assortment (Note 12)."
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_unidad_medida_fe
+msgid ""
+"Catálogo editable para «UnidadMedida», «UnidadMedidaSurtido» y afines (Nota "
+"15 / XSD v4.4)."
+msgstr ""
+"Editable catalog for «UnidadMedida», «UnidadMedidaAssortment» and similar "
+"(Note 15 / XSD v4.4)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_medio_pago
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_medio_pago
+msgid "Catálogo en Odoo: «Códigos catálogo FE» → familia medio_pago."
+msgstr "Catalog in Odoo: «FE catalog codes» → medio_pago family."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_tipo_exoneracion
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_tipo_exoneracion
+msgid ""
+"Catálogo en Odoo: «Códigos catálogo FE» → familia "
+"nota10_1_tipo_doc_exoneracion (Nota 10.1)."
+msgstr ""
+"Catalog in Odoo: «FE catalog codes» → familynota10_1_tipo_doc_exoneracion "
+"(Note 10.1)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_tipo_doc_referencia
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_tipo_doc_referencia
+msgid ""
+"Catálogo en Odoo: «Códigos catálogo FE» → familia nota10_tipo_doc_referencia"
+" (Nota 10)."
+msgstr ""
+"Catalog in Odoo: «FE catalog codes» → family note10_type_doc_reference (Note"
+" 10)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_move_line__l10n_cr_tipo_descuento
+msgid ""
+"Catálogo en Odoo: «Códigos catálogo FE» → familia nota20_tipo_descuento "
+"(Nota 20)."
+msgstr ""
+"Catalog in Odoo: «FE catalog codes» → familynota20_tipo_discuento (Note 20)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_institucion_exoneracion
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_institucion_exoneracion
+msgid ""
+"Catálogo en Odoo: «Códigos catálogo FE» → familia "
+"nota23_institucion_exoneracion (Nota 23)."
+msgstr ""
+"Catalog in Odoo: «FE catalog codes» → familynota23_institucion_exoneracion "
+"(Note 23)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_condicion_venta
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_condicion_venta
+msgid ""
+"Catálogo en Odoo: «Códigos catálogo FE» → familia nota5_condicion_venta "
+"(Nota 5)."
+msgstr ""
+"Catalog in Odoo: «FE catalog codes» → familynota5_condicion_venta (Note 5)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_codigo_referencia
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_codigo_referencia
+msgid ""
+"Catálogo en Odoo: «Códigos catálogo FE» → familia nota9_codigo_referencia "
+"(Nota 9)."
+msgstr ""
+"Catalog in Odoo: «FE catalog codes» → familynota9_codigo_reference (Note 9)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_cedula_tipo
+#: model:ir.model.fields,help:ae360_fe.field_res_partner__l10n_cr_cedula_tipo
+#: model:ir.model.fields,help:ae360_fe.field_res_users__l10n_cr_cedula_tipo
+msgid ""
+"Catálogo en Odoo: «Códigos catálogo FE» → familia tipo_identificacion_cr."
+msgstr "Catalog in Odoo: «FE catalog codes» → familytipo_identificacion_cr."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_tipo_transaccion
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_tipo_transaccion
+msgid ""
+"Catálogo en Odoo: «Tipos de transacción (Nota 22)» (modelo "
+"l10n_cr.tipo_transaccion_fe)."
+msgstr ""
+"Catalog in Odoo: «Transaction types (Note 22)» (model "
+"l10n_cr.tipo_transaccion_fe)."
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_tipo_documento_otros_cargos_fe
+msgid ""
+"Catálogo oficial del campo «TipoDocumentoOC» en «OtrosCargos» (Nota 16, "
+"Hacienda CR v4.4)."
+msgstr ""
+"Official catalog of the field «TypeDocumentoOC» in «OtrosCargos» (Note 16, "
+"Hacienda CR v4.4)."
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_tipo_transaccion_fe
+msgid ""
+"Catálogo oficial del campo «TipoTransaccion» en el XML del comprobante (Nota"
+" 22, Hacienda CR v4.4)."
+msgstr ""
+"Official catalog of the “TipoTransaccion” field in the XML of the receipt "
+"(Note 22, Hacienda CR v4.4)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_ciiu_wizard_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_forma_farmaceutica_wizard_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_xsd_wizard_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_fe_detalle_respuesta_wizard_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_reparar_vistas_cabys_wizard_form
+msgid "Cerrar"
+msgstr "Close"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_certificado
+msgid "Certificado digital en formato .p12 emitido por MICITT o BCCR."
+msgstr "Certificado digital en formato .p12 emitido por MICITT o BCCR."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_certificado
+msgid "Certificado p12"
+msgstr "Certificado p12"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "Clave (50d)"
+msgstr "Clave (50d)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Clave FE"
+msgstr "Clave FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_ref_numero
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_ref_numero
+msgid ""
+"Clave FE o consecutivo del documento referenciado "
+"(InformacionReferencia/Numero)."
+msgstr ""
+"FE or consecutive key of the referenced document (Reference "
+"Information/Number)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_clave
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_clave
+msgid "Clave numérica"
+msgstr "Numeric key"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_catalogo_familia_fe__codigo
+msgid "Clave técnica"
+msgstr "Technical key"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_search
+msgid "Cliente"
+msgstr "Cliente"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_clientes_odoo
+msgid "Clientes"
+msgstr "Clientes"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_factura_cobrada
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_factura_cobrada
+msgid "Cobrada para emisión FE"
+msgstr "Collected for FE issuance"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_res_company
+msgid "Companies"
+msgstr "Companies"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_companias
+msgid "Compañías"
+msgstr "Companies"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_condicion_venta
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_condicion_venta
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Condición de venta (FE)"
+msgstr "Condition of sale (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_tax__l10n_cr_condicion_impuesto
+msgid "Condición del crédito IVA según Nota 18 de Hacienda CR."
+msgstr "Condition of the VAT credit according to Note 18 of the Treasury CR."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_tax__l10n_cr_condicion_impuesto
+msgid "Condición impuesto Hacienda"
+msgstr "Treasury tax condition"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_tax_form_fe_codigo_tarifa
+msgid "Condición impuesto Hacienda (FE)"
+msgstr "Treasury tax condition (FE)"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_res_config_settings
+msgid "Config Settings"
+msgstr "Config Settings"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_config_odoo_hub
+msgid "Configuración"
+msgstr "Configuration"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_consecutivo
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_consecutivo
+msgid "Consecutivo"
+msgstr "Consecutive"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Consecutivo FE"
+msgstr "Consecutive FE"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Consulta en ATV / Hacienda"
+msgstr "Consultation at ATV / Treasury"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_odoo_hub
+msgid "Contabilidad"
+msgstr "Contabilidad"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_validacion_contexto
+msgid "Contexto validación XML FE v4.4 (catálogos Odoo)"
+msgstr "XML FE v4.4 validation context (Odoo catalogs)"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__contingencia
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_situacion_comprobante__2
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_situacion_comprobante_manual__2
+#: model:ir.model.fields.selection,name:ae360_fe.selection__res_company__l10n_cr_fe_situacion_comprobante_global__2
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_search
+msgid "Contingencia"
+msgstr "Contingencia"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_contrasena_atv
+msgid "Contraseña ATV"
+msgstr "ATV Password"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_contrasena_atv
+msgid ""
+"Contraseña de acceso a ATV. Solo visible para administradores del sistema."
+msgstr "ATV access password. Only visible to system administrators."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_waf_cookie
+msgid "Cookie WAF (opcional)"
+msgstr "Cookie WAF (opcional)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Correo FE"
+msgstr "Correo FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_usuario_atv
+msgid ""
+"Correo electrónico registrado en ATV (Administración Tributaria Virtual)."
+msgstr "Email registered in ATV (Virtual Tax Administration)."
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_correo_estado__enviado
+msgid "Correo enviado"
+msgstr "Correo enviado"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_correo_estado__omitido
+msgid "Correo omitido"
+msgstr "Correo omitido"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_correo_estado__pendiente
+msgid "Correo pendiente"
+msgstr "Pending mail"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_ciiu_correspondencia
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_ciiu
+msgid "Correspondencia CIIU (ATV / TRIBU-CR)"
+msgstr "Correspondencia CIIU (ATV / TRIBU-CR)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_list
+msgid "Correspondencia CIIU ATV / TRIBU-CR"
+msgstr "Correspondencia CIIU ATV / TRIBU-CR"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_ciiu_correspondencia
+msgid "Correspondencia CIIU3 ATV / CIIU4 TRIBU-CR"
+msgstr "Correspondencia CIIU3 ATV / CIIU4 TRIBU-CR"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_actividad_id
+msgid "Correspondencia oficial ATV CIIU3 / TRIBU-CR CIIU4 (Hacienda)."
+msgstr "Official correspondence ATV CIIU3 / TRIBU-CR CIIU4 (Treasury)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_line__ae360_line_costo_usd
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_line_fe_tipo_descuento
+msgid "Costo USD"
+msgstr "Costo USD"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reception_cron_bridge__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reparar_vistas_cabys_wizard__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_ciiu_wizard__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_forma_farmaceutica_wizard__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_xsd_wizard__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_catalogo_familia_fe__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_forma_farmaceutica__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_transaccion_fe__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_barrio__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_canton__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_distrito__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_provincia__create_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__create_uid
+msgid "Created by"
+msgstr "Created by"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reception_cron_bridge__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reparar_vistas_cabys_wizard__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_ciiu_wizard__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_forma_farmaceutica_wizard__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_xsd_wizard__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_catalogo_familia_fe__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_forma_farmaceutica__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_transaccion_fe__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_barrio__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_canton__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_distrito__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_provincia__create_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__create_date
+msgid "Created on"
+msgstr "Created on"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Cód. de cliente"
+msgstr "Code of client"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_forma_farmaceutica__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_transaccion_fe__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_barrio__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_canton__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_distrito__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_provincia__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__codigo
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_form
+msgid "Código"
+msgstr "Code"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_ciiu_codigo_atv
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_ciiu_codigo_atv
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_ciiu_codigo_atv
+msgid "Código ATV (CIIU3)"
+msgstr "ATV code (ISIC3)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__codigo
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__l10n_cr_cabys
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__l10n_cr_cabys
+#: model_terms:ir.ui.view,arch_db:ae360_fe.product_product_tree_cabys_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.product_template_tree_cabys_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_form
+msgid "Código CABYS"
+msgstr "CABYS code"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__codigo_ciiu4
+msgid "Código CIIU 4 (6 dígitos FE)"
+msgstr "ISIC code 4 (6 digits FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_actividad
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_actividad
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_company_form_fe_actividad
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "Código CIIU 4 (FE)"
+msgstr "ISIC code 4 (FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_forma_farmaceutica_form
+msgid "Código FE (Nota 9)"
+msgstr "FE Code (Note 9)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__codigo_atv
+msgid "Código actividad ATV (CIIU3)"
+msgstr "ATV activity code (ISIC3)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_actividad
+msgid "Código actividad TRIBU (FE)"
+msgstr "TRIBE (FE) activity code"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_barrio
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_barrio
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_barrio
+msgid "Código barrio"
+msgstr "Neighborhood code"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_canton
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_canton
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_canton
+msgid "Código cantón"
+msgstr "Canton code"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_codigo_catalogo_fe_form
+msgid "Código catálogo FE"
+msgstr "FE catalog code"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_codigo_catalogo_fe
+msgid "Código catálogo FE (Hacienda CR)"
+msgstr "Catalog code FE (Hacienda CR)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_ciiu_correspondencia__codigo_atv
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_ciiu_codigo_atv
+#: model:ir.model.fields,help:ae360_fe.field_res_partner__l10n_cr_ciiu_codigo_atv
+#: model:ir.model.fields,help:ae360_fe.field_res_users__l10n_cr_ciiu_codigo_atv
+msgid "Código de actividad registrada en ATV (versión CIIU 3)."
+msgstr "Code of activity registered in ATV (ISIC version 3)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_codigo_referencia
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_codigo_referencia
+msgid "Código de referencia (FE)"
+msgstr "Reference code (FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Código de referencia (Nota 9 / Codigo)"
+msgstr "Reference code (Note 9 / Code)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_product_product__l10n_cr_cabys
+#: model:ir.model.fields,help:ae360_fe.field_product_template__l10n_cr_cabys
+msgid "Código del clasificador CABYS (13 dígitos)."
+msgstr "CABYS classifier code (13 digits)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_distrito
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_distrito
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_distrito
+msgid "Código distrito"
+msgstr "District code"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_tax__l10n_cr_codigo_impuesto
+msgid "Código impuesto Hacienda"
+msgstr "Treasury tax code"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_tax_form_fe_codigo_tarifa
+msgid "Código impuesto Hacienda (FE)"
+msgstr "Treasury tax code (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_forma_farmaceutica__codigo
+msgid ""
+"Código oficial según catálogo 'Código de forma Farmacéutica' de Hacienda CR."
+msgstr ""
+"Official code according to the 'Pharmaceutical Form Code' catalog of "
+"Hacienda CR."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_provincia
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_provincia
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_provincia
+msgid "Código provincia"
+msgstr "Province code"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_product_product__l10n_cr_tipo_codigo_producto
+#: model:ir.model.fields,help:ae360_fe.field_product_template__l10n_cr_tipo_codigo_producto
+msgid ""
+"Código según catálogo Nota 12 (mantenimiento en Configuración FE). Se envía "
+"en «CodigoComercial/Tipo»."
+msgstr ""
+"Code according to catalog Note 12 (maintenance in FE Configuration). It is "
+"sent in \"Commercial Code/Type\"."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_product_product__l10n_cr_unidad_medida
+#: model:ir.model.fields,help:ae360_fe.field_product_template__l10n_cr_unidad_medida
+msgid ""
+"Código según catálogo Nota 15 (mantenimiento en Configuración FE). Se envía "
+"en el XML del comprobante."
+msgstr ""
+"Code according to catalog Note 15 (maintenance in FE Configuration). It is "
+"sent in the XML of the receipt."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__codigo_subclase_tribu
+msgid "Código subclase TRIBU-CR"
+msgstr "TRIBE-CR subclass code"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_tax_form_fe_codigo_tarifa
+msgid "Código tarifa IVA (FE)"
+msgstr "VAT rate code (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_tax__l10n_cr_codigo_tarifa
+msgid "Código tarifa IVA Hacienda"
+msgstr "Treasury VAT rate code"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_codigo_catalogo_fe_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_codigo_catalogo_fe_search
+msgid "Códigos catálogo FE"
+msgstr "FE catalog codes"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_codigo_catalogo_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_l10n_cr_codigo_catalogo_fe
+msgid "Códigos catálogo FE (Hacienda)"
+msgstr "FE catalog codes (Treasury)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "Códigos en XML"
+msgstr "XML codes"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_codigo_catalogo_fe
+msgid ""
+"Códigos que alimentan los desplegables de factura (condición de venta, "
+"medios de pago, referencias, etc.)."
+msgstr ""
+"Codes that feed the invoice drop-down menus (condition of sale, payment "
+"methods, references, etc.)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.res_config_settings_view_form_ae360_fe_dashboard
+msgid "Dashboard de AE360 FE"
+msgstr "AE360 FE Dashboard"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Datos del comprobante (FE)"
+msgstr "Datos del comprobante (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_situacion_comprobante
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_situacion_comprobante
+msgid ""
+"Define el dígito de situación en la clave numérica (posición 42): 1 Normal, "
+"2 Contingencia, 3 Sin internet."
+msgstr ""
+"Defines the situation digit in the numerical code (position 42): 1 Normal, 2"
+" Contingency, 3 Without internet."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_situacion_comprobante_global
+msgid ""
+"Define la situación para generar la clave FE (posición 42). Si se fija en 2 "
+"o 3, la factura tomará ese valor y quedará bloqueada para edición."
+msgstr ""
+"Defines the situation to generate the FE key (position 42). If it is set to "
+"2 or 3, the invoice will take that value and will be locked for editing."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_line__ae360_line_descuento_info
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_line_fe_tipo_descuento
+msgid "Desc. info"
+msgstr "Desc. info"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Descarga desde Hacienda y BCCR"
+msgstr "Download from the Treasury and BCCR"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_ciiu_wizard_form
+msgid ""
+"Descarga el PDF oficial de Hacienda (CIIU3 ATV y CIIU4 TRIBU-CR) y actualiza"
+" el catálogo local."
+msgstr ""
+"Download the official PDF from the Treasury (CIIU3 ATV and CIIU4 TRIBU-CR) "
+"and update the local catalog."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_xsd_wizard_form
+msgid ""
+"Descarga en el servidor los archivos XSD oficiales v4.4 (factura, mensaje receptor,\n"
+"                            notas, tiquete, compra, exportación, recibo de pago, mensaje Hacienda) desde\n"
+"                            Hacienda, y el esquema <code>xmldsig-core-schema.xsd</code> desde el W3C\n"
+"                            (dependencia de los XSD)."
+msgstr ""
+"Download the official v4.4 XSD files to the server (invoice, receiving message,\n"
+"                            notes, ticket, purchase, export, payment receipt, Treasury message) from\n"
+"                            Treasury, and the schema <code>xmldsig-core-schema.xsd</code> from the W3C\n"
+"                            (XSD dependency)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Descargar"
+msgstr "Discharge"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Descargar CABYS"
+msgstr "Download CABYS"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Descargar XSD"
+msgstr "Download XSD"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Descargar formas"
+msgstr "Download forms"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Descargar todo"
+msgstr "Download all"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Descargar ubicaciones"
+msgstr "Download locations"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__descripcion
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__descripcion
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_forma_farmaceutica__descripcion
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__descripcion
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__descripcion
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_transaccion_fe__descripcion
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__descripcion
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_list
+msgid "Descripción"
+msgstr "Description"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__l10n_cr_cabys_descripcion
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__l10n_cr_cabys_descripcion
+msgid "Descripción CABYS"
+msgstr "CABYS Description"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_search
+msgid "Descripción CIIU3"
+msgstr "Description ISIC3"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_search
+msgid "Descripción CIIU4"
+msgstr "Description ISIC4"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_fe_detalle_respuesta_wizard_form
+msgid "Detalle respuesta FE"
+msgstr "Detalle respuesta FE"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_fe_detalle_respuesta_wizard
+msgid "Detalle respuesta FE Hacienda"
+msgstr "FE Treasury response detail"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__texto_diagnostico
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Diagnóstico"
+msgstr "Diagnosis"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_catalogos_estado
+msgid "Diagnóstico y bloqueo por catálogos FE incompletos"
+msgstr "Diagnosis and blocking due to incomplete FE catalogs"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_diarios
+msgid "Diarios contables"
+msgstr "Diarios contables"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_send__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_account_tax__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_catalogos_estado__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_config_panel__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_hacienda_sync__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reception_cron_bridge__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reparar_vistas_cabys_wizard__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_ciiu_wizard__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_forma_farmaceutica_wizard__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_xsd_wizard__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_validacion_contexto__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ir_http__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_catalogo_familia_fe__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_forma_farmaceutica__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_transaccion_fe__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_barrio__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_canton__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_distrito__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_provincia__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_report_ae360_fe_report_factura_electronica_cr__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Display Name"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_barrio__distrito_id
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_tree_fe_cr
+msgid "Distrito"
+msgstr "Distrito"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_ubicacion_distrito_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_ubicacion_distrito_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_ubicacion_distrito_id
+msgid "Distrito (catálogo)"
+msgstr "District (catalog)"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_ubicacion_distrito
+msgid "Distrito Costa Rica (catálogo FE)"
+msgstr "Costa Rica District (FE catalog)"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_ubicacion_distrito
+msgid "Distritos CR"
+msgstr "Distritos CR"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_search
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_search
+msgid "Documento"
+msgstr "Document"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_ae360_fe_sincronizacion_ciiu_wizard__url_pdf
+msgid "Documento oficial: CorrespondenciaATVCIIU3-TRIBUCRCIIU4-Completo.pdf"
+msgstr "Official document: CorrespondenciaATVCIIU3-TRIBUCRCIIU4-Complete.pdf"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Documento referenciado"
+msgstr "Referenced document"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Documentos FE"
+msgstr "FE Documents"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_etiqueta_estado_documentos
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_etiqueta_estado_documentos
+msgid "Documentos FE guardados"
+msgstr "Saved FE Documents"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__codigo
+msgid "Dos dígitos según Nota 12 (campo «Tipo» o «TipoSurtido» en el XML)."
+msgstr ""
+"Two digits according to Note 12 (“Type” or “TypeAssortment” field in the "
+"XML)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__codigo
+msgid ""
+"Dos dígitos según Nota 16 (Hacienda CR). Debe coincidir con "
+"«TipoDocumentoOC» en el XML."
+msgstr ""
+"Two digits according to Note 16 (Hacienda CR). It must match "
+"“OCDocumentType” in the XML."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_tipo_transaccion_fe__codigo
+msgid ""
+"Dos dígitos según Nota 22 (Hacienda CR). Debe coincidir con el valor enviado"
+" en «TipoTransaccion» del XML."
+msgstr ""
+"Two digits according to Note 22 (Hacienda CR). It must match the value sent "
+"in “TransactionType” of the XML."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_reparar_vistas_cabys_wizard_form
+msgid "Ejecutar reparación"
+msgstr "Run repair"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_ir_sequence_fe_mantenimiento
+msgid ""
+"El formato de 20 dígitos usa sucursal y terminal configurados en la app "
+"AE360 FE (pestaña «Emisor»)."
+msgstr ""
+"The 20-digit format uses the branch and terminal configured in the AE360 FE "
+"app (“Issuer” tab)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_emite_doc_electronico
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_emite_doc_electronico
+msgid "Emite documento electrónico"
+msgstr "Issues electronic document"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__en_cola
+msgid "En cola"
+msgstr "En cola"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_correo_estado__espera
+msgid "En espera (límite SMTP)"
+msgstr "Standby (SMTP limit)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_waf_cookie
+msgid ""
+"Encabezado Cookie completo copiado del navegador (DevTools → Red → copiar "
+"encabezados) cuando el WAF exige cookies de sesión además del User-Agent. "
+"Caduca; hay que renovarlo."
+msgstr ""
+"Full Cookie Header copied from the browser (DevTools → Network → copy "
+"headers) when the WAF requires session cookies in addition to the User-"
+"Agent. Expires; it must be renewed."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_correo_auto_tras_emision
+msgid ""
+"Encola el envío por correo (PDF y XML) cuando la emisión a Hacienda termina "
+"con éxito."
+msgstr ""
+"Queue the mailing (PDF and XML) when the issuance to the Treasury is "
+"completed successfully."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+msgid "Encolar y enviar a Hacienda"
+msgstr "Glue and send to the Treasury"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__enviado
+msgid "Enviado"
+msgstr "Sent"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+msgid "Enviar"
+msgstr "Enviar"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_enviar_hacienda
+msgid "Enviar FE a Hacienda"
+msgstr "Send FE to the Treasury"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_habilitado
+msgid "Enviar comprobantes a Hacienda"
+msgstr "Send receipts to the Treasury"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_correo_auto_tras_emision
+msgid "Enviar correo al cliente tras emisión FE"
+msgstr "Send email to client after FE issuance"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__error
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_search
+msgid "Error"
+msgstr "Error"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_correo_estado__error
+msgid "Error de correo"
+msgstr "mail error"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__especialidad_tribu
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_ciiu_especialidad
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_ciiu_especialidad
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_ciiu_especialidad
+msgid "Especialidad TRIBU-CR"
+msgstr "Especialidad TRIBU-CR"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_estado
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_estado
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_search
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_search
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Estado FE"
+msgstr "Estado FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_correo_estado
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_correo_estado
+msgid "Estado correo FE"
+msgstr "Estado correo FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__diagnostico_html
+msgid "Estado de catálogos"
+msgstr "Catalog status"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Estado y envío a Hacienda"
+msgstr "Status and send to Hacienda"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_cabys_catalog
+msgid ""
+"Este catálogo se guarda localmente en Odoo para que la emisión\n"
+"                de comprobantes no dependa del sitio remoto en tiempo real."
+msgstr ""
+"This catalog is saved locally in Odoo so that the broadcast\n"
+"                of receipts does not depend on the remote site in real time."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_search
+msgid "Este mes"
+msgstr "Este mes"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Excel de codificación territorial (Hacienda)."
+msgstr "Territorial coding Excel (Treasury)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Excepción"
+msgstr "Exception"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__nota_excluye
+msgid "Excluye"
+msgstr "Excluye"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Exoneración FE"
+msgstr "FE Exemption"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.cron_fe_estado_hacienda_ir_actions_server
+msgid "FE CR — Actualizar estado de APIs Hacienda"
+msgstr "FE CR — Update status of Treasury APIs"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.cron_fe_cert_vencimiento_ir_actions_server
+msgid "FE CR — Alerta vencimiento certificado p12"
+msgstr "FE CR — Alerta vencimiento certificado p12"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.cron_fe_emitir_ventas_pagadas_pendientes_ir_actions_server
+msgid "FE CR — Emitir ventas pagadas sin envío"
+msgstr "FE CR — Issue paid sales without shipping"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.cron_fe_enviar_correos_pendientes_ir_actions_server
+msgid "FE CR — Enviar correos pendientes (PDF/XML)"
+msgstr "FE CR — Send pending emails (PDF/XML)"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.cron_fe_polling_ir_actions_server
+msgid "FE CR — Polling estado Hacienda"
+msgstr "FE CR — Treasury State Polling"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.cron_fe_contingencia_ir_actions_server
+msgid "FE CR — Reintento documentos en contingencia"
+msgstr "FE CR — Retry documents in contingency"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.cron_fe_cabys_sync_ir_actions_server
+msgid "FE CR — Sincronizar catálogo CABYS"
+msgstr "FE CR — Synchronize CABYS catalog"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.cron_fe_ubicacion_cr_sync_ir_actions_server
+msgid "FE CR — Sincronizar ubicaciones Costa Rica (Hacienda)"
+msgstr "FE CR — Synchronize locations Costa Rica (Hacienda)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "FE Costa Rica"
+msgstr "FE Costa Rica"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.action_server_fe_encolar_envio
+msgid "FE: Encolar y enviar a Hacienda"
+msgstr "FE: Paste and send to the Treasury"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.action_server_fe_marcar_pendiente
+msgid "FE: Marcar pendiente de envío"
+msgstr "FE: Mark pending shipment"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__move_id
+msgid "Factura"
+msgstr "Bill"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_factura_cobrada
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_factura_cobrada
+msgid "Factura de venta cobrada al 100% (paid o in_payment sin saldo)."
+msgstr "Sales invoice collected at 100% (paid or in_payment without balance)."
+
+#. module: ae360_fe
+#: model:ir.actions.report,name:ae360_fe.action_report_factura_electronica_cr
+msgid "Factura electrónica CR"
+msgstr "CR electronic invoice"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_report_ae360_fe_report_factura_electronica_cr
+msgid "Factura electrónica CR — representación gráfica"
+msgstr "CR electronic invoice — graphical representation"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Facturación Electrónica"
+msgstr "Electronic Billing"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Facturación electrónica - Costa Rica"
+msgstr "Electronic billing - Costa Rica"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Facturar a"
+msgstr "Bill to"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_facturas_odoo
+msgid "Facturas de cliente"
+msgstr "Customer invoices"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_fe_facturas
+msgid "Facturas emitidas"
+msgstr "Issued invoices"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_account_invoice_filter_fe_pendientes
+msgid ""
+"Facturas pagadas o notas de crédito registradas con factura de referencia."
+msgstr "Paid invoices or credit notes registered with reference invoice."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_codigo_catalogo_fe_search
+msgid "Familia"
+msgstr "Family"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_catalogo_familia_fe_form
+msgid "Familia catálogo FE"
+msgstr "FE Catalog Family"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__familia_id
+msgid "Familia de catálogo"
+msgstr "Catalog family"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_catalogo_familia_fe
+msgid "Familia de catálogo código FE (Hacienda CR)"
+msgstr "FE code catalog family (CR Hacienda)"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_catalogo_familia_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_l10n_cr_catalogo_familia_fe
+msgid "Familias catálogo FE"
+msgstr "FE catalog families"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_catalogo_familia_fe_list
+msgid "Familias de catálogo FE"
+msgstr "FE Catalog Families"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_search
+msgid "Fecha"
+msgstr "Fecha"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Fecha de emisión"
+msgstr "Issue date"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_ref_fecha
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_ref_fecha
+msgid ""
+"Fecha de emisión del documento referenciado "
+"(InformacionReferencia/FechaEmisionIR)."
+msgstr ""
+"Issue date of the referenced document (ReferenceInformation/IssueDateIR)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_fecha_envio
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_fecha_envio
+msgid "Fecha de envío"
+msgstr "Shipment date"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Fecha emisión referencia"
+msgstr "Issue date reference"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Fecha envío"
+msgstr "Shipping date"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_correo_fecha
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_correo_fecha
+msgid "Fecha envío correo FE"
+msgstr "FE mailing date"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_search
+msgid "Fecha factura"
+msgstr "Invoice date"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Fecha límite"
+msgstr "Deadline"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_ref_fecha
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_ref_fecha
+msgid "Fecha referencia (XML)"
+msgstr "Fecha referencia (XML)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_fecha_respuesta_hacienda
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_fecha_respuesta_hacienda
+msgid "Fecha respuesta Hacienda"
+msgstr "Treasury response date"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_forma_farmaceutica
+msgid "Forma Farmacéutica (Hacienda CR)"
+msgstr "Pharmaceutical Form (Hacienda CR)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_forma_farmaceutica_form
+msgid "Forma farmacéutica"
+msgstr "pharmaceutical form"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__l10n_cr_forma_farmaceutica_id
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__l10n_cr_forma_farmaceutica_id
+#: model_terms:ir.ui.view,arch_db:ae360_fe.product_template_form_view_cabys
+msgid "Forma farmacéutica FE"
+msgstr "FE pharmaceutical form"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_l10n_cr_forma_farmaceutica
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_forma_farmaceutica_list
+msgid "Formas farmacéuticas"
+msgstr "Pharmaceutical forms"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_forma_farmaceutica
+msgid "Formas farmacéuticas FE"
+msgstr "FE pharmaceutical forms"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__source_url
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__source_url
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_form
+msgid "Fuente"
+msgstr "Fuente"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP Routing"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_log_envio_hacienda
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_log_envio_hacienda
+msgid "Historial de intentos de envío (cada intento separado con fecha)."
+msgstr "History of sending attempts (each separate attempt with date)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_log_correo
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_log_correo
+msgid ""
+"Historial de intentos de envío de correo al cliente (cada evento con fecha)."
+msgstr ""
+"History of attempts to send mail to the client (each event with date)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_log_correo
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_log_correo
+msgid "Historial log correo FE"
+msgstr "Historial log correo FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__id
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_line__id
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_send__id
+#: model:ir.model.fields,field_description:ae360_fe.field_account_tax__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_catalogos_estado__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_config_panel__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_hacienda_sync__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reception_cron_bridge__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reparar_vistas_cabys_wizard__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_ciiu_wizard__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_forma_farmaceutica_wizard__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_xsd_wizard__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_validacion_contexto__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ir_http__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:ae360_fe.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_catalogo_familia_fe__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_forma_farmaceutica__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_transaccion_fe__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_barrio__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_canton__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_distrito__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_provincia__id
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__id
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__id
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__id
+#: model:ir.model.fields,field_description:ae360_fe.field_report_ae360_fe_report_factura_electronica_cr__id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_config_settings__id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_tax__l10n_cr_iva_nivel_fabrica
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_tax_form_fe_codigo_tarifa
+msgid "IVA nivel de fábrica (FE)"
+msgstr "VAT factory level (FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "Identificación fiscal"
+msgstr "Tax ID"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_catalogo_familia_fe__codigo
+msgid ""
+"Identificador estable (p. ej. nota5_condicion_venta). No cambiar tras crear "
+"datos."
+msgstr ""
+"Identificador estable (p. ej. nota5_condicion_venta). No cambiar tras crear "
+"datos."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_forma_farmaceutica_wizard_form
+msgid ""
+"Importa o actualiza el catálogo <strong>l10n_cr.forma.farmaceutica</strong>\n"
+"                            desde el Excel oficial «Nota 9 — Código forma farmacéutica» (URL configurable\n"
+"                            en parámetros del sistema: <code>ae360_fe.forma_farmaceutica_xlsx_url</code>)."
+msgstr ""
+"Import or update the catalog <strong>l10n_cr.forma.farmaceutica</strong>\n"
+"                            from the official Excel «Note 9 – Pharmaceutical form code» (configurable URL\n"
+"                            in system parameters: <code>ae360_fe.forma_farmaceutica_xlsx_url</code>)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Importación manual (respaldo)"
+msgstr "Manual import (backup)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Importar CABYS"
+msgstr "Import CABYS"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Importar archivo"
+msgstr "Import file"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Importar formas"
+msgstr "Import shapes"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Importar ubicaciones"
+msgstr "Import locations"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Importe"
+msgstr "Importe"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__impuesto_raw
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Impuesto"
+msgstr "Impuesto"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__l10n_cr_cabys_impuesto
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__l10n_cr_cabys_impuesto
+msgid "Impuesto CABYS"
+msgstr "Impuesto CABYS"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_impuestos
+msgid "Impuestos"
+msgstr "Impuestos"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__nota_incluye
+msgid "Incluye"
+msgstr "Incluye"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Información de referencia (NC/ND — Notas 9 y 10)"
+msgstr "Reference information (NC/ND — Notes 9 and 10)"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_ae360_fe_inicializacion_catalogos_wizard
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_inicializacion_catalogos
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Inicializar catálogos FE"
+msgstr "Initialize FE catalogs"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_inicializacion_catalogos_wizard
+msgid "Inicializar catálogos FE (Hacienda / importación)"
+msgstr "Initialize FE catalogs (Treasury / import)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_institucion_exoneracion
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_institucion_exoneracion
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Institución exoneración (FE)"
+msgstr "Exoneration Institution (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__interpretacion_html
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_fe_detalle_respuesta_wizard_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Interpretación"
+msgstr "Interpretation"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_respuesta_hacienda_html
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_respuesta_hacienda_html
+msgid "Interpretación respuesta Hacienda"
+msgstr "Interpretation response from the Treasury"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_habilitado
+msgid ""
+"Interruptor principal: al activarlo se espera configurar ATV y certificado. "
+"Al desactivarlo se ocultan credenciales, certificado y ubicación del emisor "
+"en el panel AE360 FE."
+msgstr ""
+"Main switch: activating it is expected to configure ATV and certificate. "
+"Disabling it hides credentials, certificate and issuer location on the AE360"
+" FE panel."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_cron_emision_intervalo_min
+msgid "Intervalo cron emisión automática (min)"
+msgstr "Automatic emission chron interval (min)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__categoria_descripcion_path
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_search
+msgid "Jerarquía"
+msgstr "Hierarchy"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__categoria_codigo_path
+msgid "Jerarquía de códigos"
+msgstr "Code Hierarchy"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_account_move
+msgid "Journal Entry"
+msgstr "Journal Entry"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_account_move_line
+msgid "Journal Item"
+msgstr "Journal Item"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid ""
+"La <strong>Razón</strong> (InformacionReferencia/Razon) se toma del campo\n"
+"                                «Referencia» de la nota de crédito (mínimo 3 caracteres)."
+msgstr ""
+"The <strong>Reason</strong> (InformationReference/Reason) is taken from the field\n"
+"                                «Reference» of the credit note (minimum 3 characters)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid ""
+"La NC <strong>no requiere «Pagar»</strong> salvo devolución en efectivo.\n"
+"                        Para cerrarla contablemente, en la sección inferior\n"
+"                        <strong>«débitos pendientes»</strong> haga clic en la factura original\n"
+"                        (p. ej. INV/…) para <strong>conciliar</strong> la NC contra esa factura.\n"
+"                        Ese aviso azul de Odoo lista facturas abiertas del cliente, no pide agregar\n"
+"                        documentos nuevos. Luego use <strong>Enviar FE a Hacienda</strong>."
+msgstr ""
+"The NC <strong>does not require \"Pay\"</strong> except for a cash refund.\n"
+"                        To close it accounting, in the lower section\n"
+"                        <strong>«pending debits»</strong> click on the original invoice\n"
+"                        (e.g. INV/…) to reconcile the NC against that invoice.\n"
+"                        That blue Odoo notice lists open customer invoices, it doesn't ask to add\n"
+"                        new documents. Then use <strong>Send FE to the Treasury</strong>."
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_ir_sequence_fe_mantenimiento
+msgid ""
+"Las plantillas globales <code>fe.XX</code> (sin compañía) son solo valores por defecto al instalar;\n"
+"                la emisión usa siempre la secuencia de su compañía."
+msgstr ""
+"The global templates <code>fe.XX</code> (without companion) are just defaults when installing;\n"
+"                The broadcast always uses your company's sequence."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reception_cron_bridge__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reparar_vistas_cabys_wizard__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_ciiu_wizard__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_forma_farmaceutica_wizard__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_xsd_wizard__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_catalogo_familia_fe__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_forma_farmaceutica__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_transaccion_fe__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_barrio__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_canton__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_distrito__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_provincia__write_uid
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__write_uid
+msgid "Last Updated by"
+msgstr "Last Updated by"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reception_cron_bridge__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_reparar_vistas_cabys_wizard__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_ciiu_wizard__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_forma_farmaceutica_wizard__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_xsd_wizard__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_catalogo_familia_fe__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_forma_farmaceutica__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_transaccion_fe__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_barrio__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_canton__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_distrito__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_provincia__write_date
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__write_date
+msgid "Last Updated on"
+msgstr "Last Updated on"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_catalogos_hub
+msgid "Listas normativas"
+msgstr "Listas normativas"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_log_consulta_hacienda
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_log_consulta_hacienda
+msgid "Log consultas Hacienda FE"
+msgstr "Log queries Treasury FE"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Log correo FE"
+msgstr "Log correo FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_log_creacion_xml
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_log_creacion_xml
+msgid "Log creación XML FE"
+msgstr "XML FE creation log"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_log_envio_hacienda
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_log_envio_hacienda
+msgid "Log envíos a Hacienda FE"
+msgstr "Log shipments to Treasury FE"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Log último envío"
+msgstr "Last shipment log"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_log_ultimo_envio
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_log_ultimo_envio
+msgid "Log último envío FE"
+msgstr "Log last shipment FE"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Logo"
+msgstr "Logo"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_cron_emision_lote
+msgid ""
+"Límite de facturas a procesar en cada pasada del planificador (evita picos "
+"de carga)."
+msgstr ""
+"Limit of invoices to process in each pass of the planner (avoids load "
+"peaks)."
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_mantenimiento_fe
+msgid "Mantenimiento FE"
+msgstr "Mantenimiento FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_line__ae360_line_marca
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_line_fe_tipo_descuento
+msgid "Marca"
+msgstr "Marca"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_search
+msgid "Marcado pendiente"
+msgstr "Pending marking"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_enviar_hacienda
+msgid "Marcar pendiente FE"
+msgstr "Mark pending FE"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Marcar revisión completada y recargar interfaz"
+msgstr "Mark review completed and reload interface"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_medio_pago
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_medio_pago
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Medio de pago (FE)"
+msgstr "Medio de pago (FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+msgid "Mensaje"
+msgstr "Message"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_mensaje_resumen
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_mensaje_resumen
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Mensaje FE"
+msgstr "FAITH Message"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "Mensaje Hacienda"
+msgstr "Treasury Message"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_correo_mensaje
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_correo_mensaje
+msgid "Mensaje correo FE"
+msgstr "FAITH email message"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_mensaje_hacienda
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_mensaje_hacienda
+msgid "Mensaje de Hacienda"
+msgstr "Treasury Message"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menu"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_pdf_factura_electronica
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_pdf_factura_electronica
+msgid ""
+"Misma representación PDF que el envío por correo (informe por defecto de la "
+"factura)."
+msgstr "Same PDF representation as mailing (default invoice report)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_fecha_respuesta_hacienda
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_fecha_respuesta_hacienda
+msgid ""
+"Momento en que Hacienda devolvió un estado final (aceptado, parcial o "
+"rechazado)."
+msgstr ""
+"Moment in which the Treasury returned a final status (accepted, partial or "
+"rejected)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "Monto total"
+msgstr "Monto total"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_mostrar_detalle_respuesta
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_mostrar_detalle_respuesta
+msgid "Mostrar detalle respuesta FE"
+msgstr "Mostrar detalle respuesta FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_cron_emision_lote
+msgid "Máximo comprobantes por ejecución del cron"
+msgstr "Maximum receipts per cron execution"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "N.° doc. exoneración (FE)"
+msgstr "Doc. exoneration (FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "NIF:"
+msgstr "NIF:"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_correo_estado__na
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__na
+msgid "No aplica"
+msgstr "No aplica"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "No hay XML de envío guardado para esta factura."
+msgstr "There is no shipping XML saved for this invoice."
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_fe_pendientes_envio
+msgid "No hay documentos pendientes de envío a Hacienda"
+msgstr "There are no documents pending sending to the Treasury"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_fe_reprocesos
+msgid "No hay documentos pendientes de reproceso"
+msgstr "There are no documents pending reprocessing"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "No hay respuesta de Hacienda guardada para esta factura."
+msgstr "There is no Treasury response saved for this invoice."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_catalogo_familia_fe__nombre
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__name
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_barrio__nombre
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_canton__nombre
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_distrito__nombre
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_provincia__nombre
+msgid "Nombre"
+msgstr "Nombre"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_ciiu_nombre_atv
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_ciiu_nombre_atv
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_ciiu_nombre_atv
+msgid "Nombre ATV"
+msgstr "Nombre ATV"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__nombre_atv
+msgid "Nombre actividad ATV"
+msgstr "ATV activity name"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__nombre_archivo_cabys
+msgid "Nombre archivo CABYS"
+msgstr "Nombre archivo CABYS"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_pdf_factura_electronica_nombre
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_pdf_factura_electronica_nombre
+msgid "Nombre archivo PDF FE"
+msgstr "Nombre archivo PDF FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__nombre_archivo_forma_farmaceutica
+msgid "Nombre archivo formas"
+msgstr "Nombre archivo formas"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_inicializacion_catalogos_wizard__nombre_archivo_ubicacion
+msgid "Nombre archivo ubicaciones"
+msgstr "Nombre archivo ubicaciones"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_certificado_fname
+msgid "Nombre del certificado"
+msgstr "Nombre del certificado"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__nombre_subclase_tribu
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_ciiu_nombre_subclase
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_ciiu_nombre_subclase
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_ciiu_nombre_subclase
+msgid "Nombre subclase TRIBU-CR"
+msgstr "Nombre subclase TRIBU-CR"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_situacion_comprobante__1
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_situacion_comprobante_manual__1
+#: model:ir.model.fields.selection,name:ae360_fe.selection__res_company__l10n_cr_fe_situacion_comprobante_global__1
+msgid "Normal"
+msgstr "Normal"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"Nota 9 — solo necesario si factura productos sujetos a código de forma "
+"farmacéutica."
+msgstr ""
+"Note 9 — only necessary if you are billing coded products in pharmaceutical "
+"form."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_form
+msgid "Notas"
+msgstr "Notas"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_notas_credito_odoo
+msgid "Notas de crédito"
+msgstr "Credit notes"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "Número de identificación"
+msgstr "Identification number"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_sucursal
+msgid "Número de sucursal"
+msgstr "Branch number"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_terminal
+msgid "Número de terminal"
+msgstr "Terminal number"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_num_doc_exoneracion
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_num_doc_exoneracion
+msgid ""
+"Número del documento de exoneración o autorización emitido por la "
+"institución."
+msgstr ""
+"Number of the exemption or authorization document issued by the institution."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_num_doc_exoneracion
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_num_doc_exoneracion
+msgid "Número doc. exoneración (FE)"
+msgstr "Doc number exoneration (FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Número en XML (clave o consecutivo)"
+msgstr "Number in XML (key or consecutive)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_ref_numero
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_ref_numero
+msgid "Número referencia (XML)"
+msgstr "Reference number (XML)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_move_line__l10n_cr_numero_vin_serie
+msgid ""
+"Obligatorio para CABYS de medios de transporte (Nota 6 FE). Máximo 17 "
+"caracteres."
+msgstr ""
+"Mandatory for CABYS of means of transport (Note 6 FE). Maximum 17 "
+"characters."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "PDF"
+msgstr "PDF"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_config_settings__ae360_fe_ciiu_correspondencia_url
+msgid "PDF oficial CorrespondenciaATVCIIU3-TRIBUCRCIIU4-Completo.pdf"
+msgstr "PDF oficial CorrespondenciaATVCIIU3-TRIBUCRCIIU4-Completo.pdf"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_pdf_factura_electronica
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_pdf_factura_electronica
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "PDF representación FE"
+msgstr "PDF representation FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_pin_certificado
+msgid "PIN / contraseña del archivo .p12."
+msgstr "PIN/password of .p12 file."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_pin_certificado
+msgid "PIN del certificado"
+msgstr "PIN del certificado"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_search
+msgid "Pagadas"
+msgstr "Pagadas"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+msgid "Pago"
+msgstr "Pago"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_dashboard
+msgid "Panel"
+msgstr "Panel"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_config_panel
+msgid "Panel configuración FE (dashboard AE360 FE)"
+msgstr "FE configuration panel (AE360 FE dashboard)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.res_config_settings_view_form_ae360_fe_dashboard
+msgid "Panel operativo de facturación electrónica, colas y configuración FE."
+msgstr ""
+"Operational panel for electronic invoicing, queues and FE configuration."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"Paso 1: descargue los catálogos obligatorios desde Hacienda o BCCR. Si la red no permite la descarga directa, use la pestaña\n"
+"                            <strong>Importar archivo</strong>. La pestaña <strong>Excepción</strong> solo aplica cuando acepta riesgo a cambio de desbloquear la interfaz."
+msgstr ""
+"Step 1: download the mandatory catalogs from the Treasury or BCCR. If the network does not allow direct download, use the tab\n"
+"                            <strong>Import file</strong>. The <strong>Exception</strong> tab only applies when you accept risk in exchange for unlocking the interface."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_correo_intervalo_seg
+msgid ""
+"Pausa mínima entre correos automáticos para reducir bloqueos del servidor "
+"SMTP."
+msgstr "Minimal pause between automatic emails to reduce SMTP server blocks."
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__pendiente
+msgid "Pendiente"
+msgstr "Earring"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_account_invoice_filter_fe_pendientes
+msgid "Pendiente envío FE"
+msgstr "FE shipping pending"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_fe_pendientes_envio
+msgid "Pendientes de envío"
+msgstr "Shipping pending"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+msgid "Pendientes de envío FE"
+msgstr "FE Shipping Earrings"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_search
+msgid "Pendientes envío FE"
+msgstr "FE shipping earrings"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_porcentaje_exoneracion
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_porcentaje_exoneracion
+msgid "Porcentaje de exoneración aplicado sobre el IVA de la línea."
+msgstr "Exemption percentage applied to the VAT of the line."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Precio unit."
+msgstr "Precio unit."
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__procesando
+msgid "Procesando"
+msgstr "Procesando"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__res_company__l10n_cr_fe_ambiente__produccion
+msgid "Producción"
+msgstr "Production"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_product_template
+msgid "Product"
+msgstr "Product"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_product_product
+msgid "Product Variant"
+msgstr "Product Variant"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_productos_odoo
+msgid "Productos"
+msgstr "Productos"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ubicacion_canton__provincia_id
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_tree_fe_cr
+msgid "Provincia"
+msgstr "Province"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_ubicacion_provincia_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_ubicacion_provincia_id
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_ubicacion_provincia_id
+msgid "Provincia (catálogo)"
+msgstr "Province (catalog)"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_ubicacion_provincia
+msgid "Provincia Costa Rica (catálogo FE)"
+msgstr "Costa Rica Province (FE catalog)"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_ubicacion_provincia
+msgid "Provincias CR"
+msgstr "CR Provinces"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_reception_cron_bridge
+msgid "Puente cron recepción FE CR (delegación segura)"
+msgstr "FE CR receive cron bridge (secure delegation)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Página <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr "Page <span class=\"page\"/> / <span class=\"topage\"/>"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "QR Hacienda"
+msgstr "QR Treasury"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_line_fe_tipo_descuento
+msgid "Recalcular totales"
+msgstr "Recalcular totales"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid "Recarga el diagnóstico en pantalla sin descargar archivos"
+msgstr "Reload the on-screen diagnostic without downloading files"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_search
+msgid "Receptor"
+msgstr "Receiver"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_estado__rechazado
+msgid "Rechazado"
+msgstr "Refused"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_reparar_vistas_cabys_wizard_form
+msgid ""
+"Recrea las herencias de vista lista del catálogo CABYS si quedaron rotas "
+"tras una actualización."
+msgstr ""
+"Recreates CABYS catalog list view inheritances if they were broken after an "
+"update."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_catalogo_familia_fe__nota
+msgid "Referencia normativa"
+msgstr "Referencia normativa"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_ciiu_correspondencia__codigo_ciiu4
+msgid ""
+"Referencia numérica CIIU4 (6 dígitos). En el XML FE se usa "
+"codigo_subclase_tribu (p. ej. 4530.0)."
+msgstr ""
+"Numerical reference ISIC4 (6 digits). In the XML FE, tribe_subclass_code is "
+"used (e.g. 4530.0)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Regenerar PDF"
+msgstr "Regenerar PDF"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Regenerar PDF de representación (correo)"
+msgstr "Regenerate rendering PDF (mail)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_product_product__l10n_cr_cabys_catalog_id
+#: model:ir.model.fields,help:ae360_fe.field_product_template__l10n_cr_cabys_catalog_id
+msgid "Registro del catálogo CABYS sincronizado localmente."
+msgstr "CABYS catalog record synchronized locally."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "Reintentar"
+msgstr "Reintentar"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_max_reintentos
+msgid "Reintentos antes de contingencia"
+msgstr "Reintentos antes de contingencia"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "Rellenar catálogo y país CR desde códigos"
+msgstr "Fill catalog and CR country from codes"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_tree_fe_cr
+msgid "Rellenar ubicación CR desde códigos"
+msgstr "Fill CR location from codes"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_reparar_cabys
+msgid "Reparar lista CABYS"
+msgstr "Repair CABYS list"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_reparar_menu
+msgid "Reparar menú aplicación"
+msgstr "Repair application menu"
+
+#. module: ae360_fe
+#: model:ir.actions.server,name:ae360_fe.action_ae360_fe_reparar_menu_app
+msgid "Reparar menú app AE360 FE → dashboard"
+msgstr "Repair AE360 FE app menu → dashboard"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_reparar_vistas_lista_cabys_wizard
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_reparar_vistas_cabys_wizard_form
+msgid "Reparar vistas lista CABYS"
+msgstr "Repair CABYS list views"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_fe_reprocesos
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "Reprocesos FE"
+msgstr "Reprocesos FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_partner__l10n_cr_actividad
+#: model:ir.model.fields,help:ae360_fe.field_res_users__l10n_cr_actividad
+msgid "Requerido en v4.4 cuando el receptor es empresa."
+msgstr "Required in v4.4 when the recipient is a company."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Respuesta Hacienda"
+msgstr "Treasury Response"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_xml_respuesta_legible
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_xml_respuesta_legible
+msgid "Respuesta Hacienda (formateada)"
+msgstr "Treasury Response (formatted)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_log_ultimo_envio
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_log_ultimo_envio
+msgid ""
+"Resumen del último intento de emisión (pasos, éxito o error). Se sobrescribe"
+" en cada envío."
+msgstr ""
+"Summary of the last emission attempt (steps, success or error). Overwritten "
+"on each send."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__source_hash
+msgid "SHA256"
+msgstr "SHA256"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__source_hash
+msgid "SHA256 fuente"
+msgstr "SHA256 fuente"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Se rellena en cada intento de emisión (manual, panel o automática)."
+msgstr ""
+"It is filled in with each emission attempt (manual, panel or automatic)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_codigo_catalogo_fe__sequence
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_tipo_codigo_comercial_fe__secuencia
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_unidad_medida_fe__secuencia
+msgid "Secuencia"
+msgstr "Secuencia"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_ir_sequence_fe_mantenimiento
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_secuencias_fe
+msgid "Secuencias FE (Hacienda)"
+msgstr "FE Sequences (Treasury)"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_ir_sequence_fe_mantenimiento
+msgid ""
+"Secuencias activas del consecutivo electrónico por compañía "
+"(<code>fe.XX.id_compañía</code>)."
+msgstr ""
+"Active sequences of the electronic consecutive by company "
+"(<code>fe.XX.id_company</code>)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_correo_intervalo_seg
+msgid "Segundos entre correos FE"
+msgstr "Segundos entre correos FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_validar_xml_xsd
+msgid ""
+"Si está activo, tras firmar se valida el XML (p. ej. MensajeReceptor con su "
+"ds:Signature) contra los esquemas descargados con «Sincronizar XSD v4.4», "
+"antes de llamar a la API. En recepción, si hay XSD en disco, también se "
+"valida el comprobante recibido. Si faltan los archivos en el servidor, se "
+"indica ejecutar la sincronización XSD."
+msgstr ""
+"If active, after signing the XML (e.g. ReceiverMessage with its "
+"ds:Signature) is validated against the schemas downloaded with \"Synchronize"
+" XSD v4.4\", before calling the API. At reception, if there is XSD on disk, "
+"the receipt received is also validated. If files are missing from the "
+"server, you are prompted to run XSD sync."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_config_settings__ae360_fe_ubicacion_cr_sync_enabled
+msgid ""
+"Si está desactivado, el cron semanal no descargará el archivo de Hacienda."
+msgstr "If disabled, the weekly cron will not download the Treasury file."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_tipo_transaccion_fe__activo
+msgid ""
+"Si está desactivado, el código no aparecerá en el desplegable de facturas "
+"(salvo respaldo interno)."
+msgstr ""
+"If it is disabled, the code will not appear in the invoice dropdown (except "
+"internal backup)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_tipo_documento_otros_cargos_fe__activo
+msgid ""
+"Si está desactivado, el código no se considera válido en la validación XML "
+"con contexto Odoo."
+msgstr ""
+"If disabled, the code is not considered valid in XML validation with Odoo "
+"context."
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_correo_estado__sin_correo
+msgid "Sin correo cliente"
+msgstr "Sin correo cliente"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_search
+msgid "Sin estado (na)"
+msgstr "Sin estado (na)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_account_invoice_filter_fe_pendientes
+msgid "Sin estado FE (na)"
+msgstr "Sin estado FE (na)"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__res_company__l10n_cr_fe_situacion_comprobante_global__
+msgid "Sin forzar (usar factura)"
+msgstr "Without forcing (use invoice)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "Sin guiones. Ej: 3101123456"
+msgstr "Sin guiones. Ej: 3101123456"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_situacion_comprobante__3
+#: model:ir.model.fields.selection,name:ae360_fe.selection__account_move__l10n_cr_fe_situacion_comprobante_manual__3
+#: model:ir.model.fields.selection,name:ae360_fe.selection__res_company__l10n_cr_fe_situacion_comprobante_global__3
+msgid "Sin internet"
+msgstr "Sin internet"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_cabys_catalog
+msgid "Sincronice el catálogo CABYS oficial del BCCR."
+msgstr "Synchronize the official CABYS catalog of the BCCR."
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_sync_hub
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_form
+msgid "Sincronización"
+msgstr "Synchronization"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_config_settings__ae360_fe_ubicacion_cr_sync_enabled
+msgid "Sincronización automática de ubicaciones CR (cron)"
+msgstr "Automatic CR Location Synchronization (cron)"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_hacienda_sync
+msgid "Sincronización catálogos y esquemas Hacienda CR"
+msgstr "Synchronization of catalogs and schemes Hacienda CR"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__source_fetched_at
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_ciiu_correspondencia__source_fetched_at
+msgid "Sincronizado el"
+msgstr "Synchronized"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_ae360_fe_sincronizacion_xsd_wizard
+msgid "Sincronizar XSD v4.4"
+msgstr "Synchronize XSD v4.4"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_ciiu_wizard_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_forma_farmaceutica_wizard_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_xsd_wizard_form
+msgid "Sincronizar ahora"
+msgstr "Sync now"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_ae360_fe_sincronizacion_ciiu_wizard
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_sincronizar_ciiu
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_ciiu_wizard_form
+msgid "Sincronizar correspondencia CIIU"
+msgstr "Synchronize ISIC correspondence"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_sincronizacion_ciiu_wizard
+msgid "Sincronizar correspondencia CIIU Hacienda"
+msgstr "Synchronize ISIC Treasury correspondence"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_form
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_list
+msgid "Sincronizar desde BCCR"
+msgstr "Sync from BCCR"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ubicacion_barrio_list
+msgid "Sincronizar desde Excel (Hacienda)"
+msgstr "Synchronize from Excel (Treasury)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ciiu_correspondencia_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_forma_farmaceutica_list
+msgid "Sincronizar desde Hacienda"
+msgstr "Synchronize from the Treasury"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_fe_sincronizacion_xsd_v44
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_xsd_wizard_form
+msgid "Sincronizar esquemas XSD v4.4"
+msgstr "Synchronize XSD v4.4 schemas"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_sincronizacion_xsd_wizard
+msgid "Sincronizar esquemas XSD v4.4 (Hacienda CR)"
+msgstr "Synchronize XSD v4.4 schemes (Hacienda CR)"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_ae360_fe_sincronizacion_forma_farmaceutica_wizard
+msgid "Sincronizar formas farmacéuticas"
+msgstr "Synchronize dosage forms"
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_fe_sincronizacion_forma_farmaceutica
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_forma_farmaceutica_wizard_form
+msgid "Sincronizar formas farmacéuticas (Nota 9)"
+msgstr "Synchronize pharmaceutical forms (Note 9)"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ae360_fe_sincronizacion_forma_farmaceutica_wizard
+msgid "Sincronizar formas farmacéuticas desde Hacienda"
+msgstr "Sync pharmaceutical forms from Hacienda"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_situacion_forzada
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_situacion_forzada
+msgid "Situación FE forzada"
+msgstr "Forced FE situation"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_situacion_comprobante
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_situacion_comprobante
+msgid "Situación comprobante (FE)"
+msgstr "Voucher status (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_situacion_comprobante_manual
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_situacion_comprobante_manual
+msgid "Situación comprobante (manual FE)"
+msgstr "Voucher status (FE manual)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Situación del comprobante (FE)"
+msgstr "Voucher status (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_situacion_comprobante_global
+msgid "Situación global del comprobante FE"
+msgstr "Global situation of the FE voucher"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+msgid "Solo marcar pendiente"
+msgstr "Only mark as pending"
+
+#. module: ae360_fe
+#: model:ir.model.fields.selection,name:ae360_fe.selection__res_company__l10n_cr_fe_ambiente__staging
+msgid "Staging (pruebas)"
+msgstr "Staging (tests)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_ciiu_codigo_subclase
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_ciiu_codigo_subclase
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_ciiu_codigo_subclase
+msgid "Subclase TRIBU-CR"
+msgstr "Subclase TRIBU-CR"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_fe_actividad
+msgid ""
+"Subclase TRIBU-CR inscrita en el RUT (p. ej. 4530.0) para "
+"CodigoActividadEmisor."
+msgstr ""
+"TRIBU-CR subclass registered in the RUT (e.g. 4530.0) for "
+"IssuerActivityCode."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_ciiu_correspondencia__codigo_subclase_tribu
+#: model:ir.model.fields,help:ae360_fe.field_res_company__l10n_cr_ciiu_codigo_subclase
+#: model:ir.model.fields,help:ae360_fe.field_res_partner__l10n_cr_ciiu_codigo_subclase
+#: model:ir.model.fields,help:ae360_fe.field_res_users__l10n_cr_ciiu_codigo_subclase
+msgid "Subclase según TRIBU-CR (CIIU 4), tal como en el PDF de Hacienda."
+msgstr "Subclass according to TRIBE-CR (ISIC 4), as in the Treasury PDF."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_cert_subject
+msgid "Sujeto del certificado"
+msgstr "Sujeto del certificado"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_cabys_catalog__impuesto_tarifa
+msgid "Tarifa IVA"
+msgstr "Tarifa IVA"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_tax__l10n_cr_codigo_tarifa
+msgid ""
+"Tarifa IVA según Nota 8.1 (aplica cuando el tipo de impuesto es 01 o 07)."
+msgstr ""
+"VAT rate according to Note 8.1 (applies when the tax type is 01 or 07)."
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_account_tax
+msgid "Tax"
+msgstr "Tax"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.report_fe_cr_document
+msgid "Tax ID:"
+msgstr "Tax ID:"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_catalogo_familia_fe__nota
+msgid "Texto orientativo (p. ej. «Nota 5») para quien mantiene el catálogo."
+msgstr "Guidance text (e.g. “Note 5”) for the catalog maintainer."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__tiene_xml
+msgid "Tiene Xml"
+msgstr "Tiene Xml"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_tiene_contenido_respuesta
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_tiene_contenido_respuesta
+msgid "Tiene respuesta Hacienda"
+msgstr "The Treasury has a response"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_timeout
+msgid "Timeout conexión (seg)"
+msgstr "Connection timeout (sec)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_config_settings__ae360_fe_ubicacion_cr_sync_timeout
+msgid "Timeout descarga ubicaciones (segundos)"
+msgstr "Timeout download locations (seconds)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "Tipo"
+msgstr "Tipo"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_tipo_comprobante
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_tipo_comprobante
+msgid "Tipo comprobante"
+msgstr "Tipo comprobante"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_tipo_codigo_comercial_fe_form
+msgid "Tipo código comercial FE"
+msgstr "Commercial code type FE"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_tipo_codigo_comercial_fe
+msgid "Tipo código comercial FE (Nota 12 Hacienda CR)"
+msgstr "Commercial code type FE (Note 12 Treasury CR)"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_tipo_codigo_comercial_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_l10n_cr_tipo_codigo_comercial_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_tipo_codigo_comercial_fe_list
+msgid "Tipo código comercial FE (Nota 12)"
+msgstr "Commercial code type FE (Note 12)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__l10n_cr_tipo_codigo_producto
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__l10n_cr_tipo_codigo_producto
+msgid "Tipo código producto FE"
+msgstr "Type product code FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_cedula_tipo
+msgid "Tipo de cédula"
+msgstr "Type of ID"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_tipo_documento_otros_cargos_fe
+msgid "Tipo de documento otros cargos FE (Nota 16 Hacienda CR)"
+msgstr "Type of document other charges FE (Note 16 Treasury CR)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "Tipo de identificación"
+msgstr "Identification type"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_partner__l10n_cr_cedula_tipo
+#: model:ir.model.fields,field_description:ae360_fe.field_res_users__l10n_cr_cedula_tipo
+msgid "Tipo de identificación CR"
+msgstr "CR Identification Type"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_tax__l10n_cr_codigo_impuesto
+msgid "Tipo de impuesto según Nota 8 del documento técnico de Hacienda CR."
+msgstr "Tax type according to Note 8 of the Treasury CR technical document."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_tipo_transaccion
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_tipo_transaccion
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Tipo de transacción (FE)"
+msgstr "Transaction type (FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_tipo_transaccion_fe_form
+msgid "Tipo de transacción FE"
+msgstr "FE transaction type"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_tipo_transaccion_fe
+msgid "Tipo de transacción FE (Nota 22 Hacienda CR)"
+msgstr "Type of transaction FE (Note 22 Treasury CR)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_line_fe_tipo_descuento
+msgid "Tipo descuento (FE)"
+msgstr "Tipo descuento (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_line__l10n_cr_tipo_descuento
+msgid "Tipo descuento FE"
+msgstr "Tipo descuento FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_tipo_exoneracion
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_tipo_exoneracion
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Tipo doc. exoneración (FE)"
+msgstr "Doc type exoneration (FE)"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_tipo_documento_otros_cargos_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_l10n_cr_tipo_documento_otros_cargos_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_tipo_documento_otros_cargos_fe_list
+msgid "Tipo documento otros cargos (Nota 16)"
+msgstr "Document type other charges (Note 16)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_tipo_documento_otros_cargos_fe_form
+msgid "Tipo documento otros cargos FE"
+msgstr "Document type other charges FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_tipo_doc_referencia
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_tipo_doc_referencia
+msgid "Tipo documento referenciado (FE)"
+msgstr "Referenced document type (FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Tipo documento referenciado (Nota 10 / TipoDocIR)"
+msgstr "Referenced document type (Note 10 / TipoDocIR)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_tree_fe_cr
+msgid "Tipo id. CR"
+msgstr "Tipo id. CR"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_tipo_transaccion_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_l10n_cr_tipo_transaccion_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_tipo_transaccion_fe_list
+msgid "Tipos de transacción (Nota 22)"
+msgstr "Types of transaction (Note 22)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_cabys_catalog_search
+msgid "Todos"
+msgstr "Todos"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "Total"
+msgstr "Total"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_config_settings__ae360_fe_ubicacion_cr_codificacion_url
+msgid "URL archivo codificación ubicación CR (Hacienda)"
+msgstr "URL file encoding location CR (Treasury)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_config_settings__ae360_fe_cabys_source_url
+msgid "URL catálogo CABYS (BCCR)"
+msgstr "CABYS catalog URL (BCCR)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_config_settings__ae360_fe_ciiu_correspondencia_url
+msgid "URL correspondencia CIIU (Hacienda)"
+msgstr "ISIC correspondence URL (Treasury)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_ae360_fe_sincronizacion_ciiu_wizard__url_pdf
+msgid "URL del PDF"
+msgstr "URL del PDF"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_config_settings__ae360_fe_ubicacion_cr_codificacion_url
+msgid ""
+"URL del XLSX oficial de codificación territorial de Ministerio de Hacienda "
+"(provincia, cantón, distrito, barrio con nombre). Ejemplo: "
+"https://www.hacienda.go.cr/docs/Codificacionubicacion_V4.4.xlsx . La "
+"sincronización automática del módulo usa hoy una API JSON pública solo para "
+"provincia/cantón/distrito; este enlace queda como referencia y para futuras "
+"versiones que importen directamente el Excel."
+msgstr ""
+"URL of the official XLSX territorial coding of the Ministry of Finance "
+"(province, canton, district, neighborhood with name). Example: "
+"https://www.hacienda.go.cr/docs/Codificacionubicacion_V4.4.xlsx. The "
+"module's automatic synchronization today uses a public JSON API for "
+"province/canton/district only; This link is for reference and for future "
+"versions that directly import Excel."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_res_config_settings__ae360_fe_cabys_source_url
+msgid ""
+"URL del XLSX oficial del BCCR. Si Hacienda o el BCCR cambian la ruta, "
+"actualícela aquí."
+msgstr ""
+"BCCR official XLSX URL. If the Treasury or the BCCR change the route, update"
+" it here."
+
+#. module: ae360_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_ae360_fe_nav_ubicaciones
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_ubicacion_barrio_search
+msgid "Ubicaciones CR"
+msgstr "Ubicaciones CR"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_ubicacion_barrio
+msgid "Ubicaciones CR (Hacienda)"
+msgstr "CR (Treasury) Locations"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_line__ae360_line_ubicacion
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_line_fe_tipo_descuento
+msgid "Ubicación"
+msgstr "Location"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_partner_form_fe
+msgid "Ubicación (catálogo Hacienda)"
+msgstr "Location (Treasury catalog)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_unidad_medida_fe_form
+msgid "Unidad de medida FE"
+msgstr "Unidad de medida FE"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__l10n_cr_unidad_medida
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__l10n_cr_unidad_medida
+msgid "Unidad de medida FE (Hacienda)"
+msgstr "Unit of measurement FE (Treasury)"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_l10n_cr_unidad_medida_fe
+msgid "Unidad de medida FE (Nota 15 Hacienda CR)"
+msgstr "Unit of measurement FE (Note 15 Hacienda CR)"
+
+#. module: ae360_fe
+#: model:ir.actions.act_window,name:ae360_fe.action_l10n_cr_unidad_medida_fe
+#: model:ir.ui.menu,name:ae360_fe.menu_l10n_cr_unidad_medida_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_unidad_medida_fe_list
+msgid "Unidades de medida FE (Nota 15)"
+msgstr "Unidades de medida FE (Nota 15)"
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_ubicacion_barrio
+msgid ""
+"Use <strong>Sincronizar catálogo CR</strong> para cargar provincias, cantones, distritos y un barrio genérico por distrito\n"
+"                (fuente pública de referencia). Los códigos siguen el esquema numérico habitual (provincia 2 dígitos, cantón 4, distrito 6, barrio genérico …99)."
+msgstr ""
+"Use <strong>Synchronize CR Catalog</strong> to load provinces, cantons, districts and a generic neighborhood per district\n"
+"                (public reference source). The codes follow the usual numerical scheme (province 2 digits, canton 4, district 6, generic neighborhood...99)."
+
+#. module: ae360_fe
+#: model_terms:ir.actions.act_window,help:ae360_fe.action_l10n_cr_ciiu_correspondencia
+msgid ""
+"Use <strong>Sincronizar correspondencia CIIU</strong> para importar el PDF "
+"oficial de Hacienda."
+msgstr ""
+"Use <strong>Synchronize ISIC Correspondence</strong> to import the official "
+"Treasury PDF."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"Use esta opción solo si va a completar la carga después, o si los catálogos faltantes\n"
+"                                    no aplican a su operación (p. ej., formas farmacéuticas si no factura medicamentos)."
+msgstr ""
+"Use this option only if you are completing the upload later, or if missing catalogs\n"
+"                                    do not apply to your operation (e.g., pharmaceutical forms if you do not bill for medications)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_usuario_atv
+msgid "Usuario ATV"
+msgstr "ATV user"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move_line__l10n_cr_numero_vin_serie
+msgid "VIN / N.° serie"
+msgstr "VIN / N.° serie"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_product_product__l10n_cr_numero_vin_serie
+#: model:ir.model.fields,field_description:ae360_fe.field_product_template__l10n_cr_numero_vin_serie
+msgid "VIN / N.° serie (FE)"
+msgstr "VIN / N.° serie (FE)"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_line_fe_tipo_descuento
+msgid "VIN / Serie"
+msgstr "VIN / Serie"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_validar_xml_xsd
+msgid "Validar XML contra XSD v4.4 antes de enviar"
+msgstr "Validar XML contra XSD v4.4 antes de enviar"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_l10n_cr_unidad_medida_fe__codigo
+msgid ""
+"Valor exacto enviado en «UnidadMedida», «UnidadMedidaSurtido», etc. (máximo "
+"15 caracteres; anexo / XSD)."
+msgstr ""
+"Exact value sent in “MeasuredUnit”, “AssortedMeasuredUnit”, etc. (maximum 15"
+" characters; annex / XSD)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_product_product__l10n_cr_numero_vin_serie
+#: model:ir.model.fields,help:ae360_fe.field_product_template__l10n_cr_numero_vin_serie
+msgid ""
+"Valor por defecto para líneas de factura cuando el CABYS exige "
+"«NumeroVINoSerie» (Nota 6)."
+msgstr ""
+"Default value for invoice lines when CABYS requires “NumeroVINoSerie” (Note "
+"6)."
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_res_company__l10n_cr_fe_cert_vencimiento
+msgid "Vencimiento del certificado"
+msgstr "Vencimiento del certificado"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "Ver detalle"
+msgstr "Ver detalle"
+
+#. module: ae360_fe
+#: model:ir.model,name:ae360_fe.model_ir_ui_view
+msgid "View"
+msgstr "View"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_xml_envio
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_xml_envio
+msgid "XML de envío (FE)"
+msgstr "Shipping XML (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_l10n_cr_fe_detalle_respuesta_wizard__xml_respuesta_legible
+msgid "XML de respuesta"
+msgstr "XML de respuesta"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_xml_respuesta
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_xml_respuesta
+msgid "XML de respuesta (FE)"
+msgstr "XML de respuesta (FE)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_xml_respuesta
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_xml_respuesta
+msgid "XML de respuesta de Hacienda u otro mensaje asociado al envío."
+msgstr ""
+"XML response from the Treasury or other message associated with the "
+"shipment."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_form_fe_archivos_almacenados
+msgid "XML envío"
+msgstr "XML sending"
+
+#. module: ae360_fe
+#: model:ir.model.fields,field_description:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_xml_envio_legible
+#: model:ir.model.fields,field_description:ae360_fe.field_account_move__l10n_cr_fe_xml_envio_legible
+msgid "XML envío (formateado)"
+msgstr "XML sending (formatted)"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_xml_envio
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_xml_envio
+msgid ""
+"XML firmado o enviado a Hacienda (texto UTF-8 almacenado en base de datos)."
+msgstr "XML signed or sent to the Treasury (UTF-8 text stored in database)."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_l10n_cr_fe_detalle_respuesta_wizard_form
+msgid "XML respuesta"
+msgstr "XML respuesta"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_sincronizacion_ciiu_wizard_form
+msgid "https://"
+msgstr "https://"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_ae360_fe_inicializacion_catalogos_wizard_form
+msgid ""
+"¿Desea desbloquear la interfaz FE aunque falten catálogos? Puede ejecutar "
+"este asistente de nuevo en cualquier momento."
+msgstr ""
+"Do you want to unlock the FE interface even if catalogs are missing? You can"
+" run this wizard again at any time."
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "¿Devolver a pendiente de envío (sin llamar a Hacienda)?"
+msgstr "Return pending shipment (without calling the Treasury)?"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+msgid "¿Enviar este comprobante a Hacienda?"
+msgstr "Send this receipt to the Treasury?"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+msgid ""
+"¿Marcar como pendiente y enviar los documentos seleccionados a Hacienda?"
+msgstr "Mark as pending and send the selected documents to the Treasury?"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_pendientes_envio_list
+msgid "¿Marcar el estado FE como «pendiente» sin enviar aún a Hacienda?"
+msgstr ""
+"Mark the FE status as “pending” without yet sending it to the Treasury?"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_move_line_fe_tipo_descuento
+msgid "¿Recalcular subtotal, impuestos y cantidad por pagar?"
+msgstr "Recalculate subtotal, taxes and amount payable?"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "¿Reintentar el envío de este comprobante a Hacienda?"
+msgstr "Retry sending this receipt to the Treasury?"
+
+#. module: ae360_fe
+#: model_terms:ir.ui.view,arch_db:ae360_fe.view_fe_reprocesos_list
+msgid "Último envío"
+msgstr "Last shipment"
+
+#. module: ae360_fe
+#: model:ir.model.fields,help:ae360_fe.field_account_bank_statement_line__l10n_cr_fe_correo_mensaje
+#: model:ir.model.fields,help:ae360_fe.field_account_move__l10n_cr_fe_correo_mensaje
+msgid "Último mensaje del estado de envío de correo al cliente."
+msgstr "Last message of the mail sending status to the client."

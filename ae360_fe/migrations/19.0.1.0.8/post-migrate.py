@@ -1,0 +1,13 @@
+# -*- coding: utf-8 -*-
+from odoo import SUPERUSER_ID, api
+from odoo.addons.ae360_fe.hooks import (
+    corregir_menus_raiz_abrian_instalador,
+    renombrar_entrada_raiz_settings,
+)
+
+
+def migrate(cr, version):
+    """Corrige menús tras -u sin reinstalar."""
+    env = api.Environment(cr, SUPERUSER_ID, {})
+    renombrar_entrada_raiz_settings(env)
+    corregir_menus_raiz_abrian_instalador(env)

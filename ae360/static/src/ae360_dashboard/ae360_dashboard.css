@@ -1,0 +1,248 @@
+/* Dashboard AE360 — alineado al backend Odoo (mismos criterios que AE360 FE) */
+
+.o_web_client .o_action_manager .o_ae360_dashboard {
+    --o-ae-border: var(--bs-border-color, #dee2e6);
+    --o-ae-border-emphasis: var(--bs-border-color-translucent, rgba(0, 0, 0, 0.12));
+    --o-ae-surface: var(--my-theme-surface-muted, var(--bs-body-bg, #ffffff));
+    --o-ae-text: var(--my-theme-text, var(--bs-body-color, #212529));
+    --o-ae-text-strong: var(--my-theme-text, var(--bs-emphasis-color, #212529));
+    --o-ae-muted: var(--my-theme-muted, var(--bs-secondary-color, #6c757d));
+    --o-ae-primary: var(--my-theme-primary, var(--bs-primary, #71639e));
+    --o-ae-link: var(--my-theme-link, var(--bs-link-color, #66598f));
+    --o-ae-bg: var(--my-theme-bg, transparent);
+}
+
+.o_web_client .o_action_manager .o_ae360_dashboard {
+    padding: 1.5rem 2rem;
+    background: var(--o-ae-bg);
+    color: var(--o-ae-text);
+    min-height: 100%;
+    flex: 1 1 auto;
+}
+
+/* Header */
+.o_ae360_dashboard .o_ae360_dashboard_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.o_ae360_dashboard .o_ae360_dashboard_title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--o-ae-text-strong);
+}
+
+/* Tabs — same as FE dashboard */
+.o_ae360_dashboard .o_ae360_tabs_bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    border-bottom: 2px solid var(--o-ae-border);
+    padding-bottom: 0;
+    margin-bottom: 1.25rem;
+}
+
+.o_ae360_dashboard .o_ae360_tab_btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--o-ae-muted);
+    cursor: pointer;
+    margin-bottom: -2px;
+    border-radius: 0.375rem 0.375rem 0 0;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+}
+
+.o_ae360_dashboard .o_ae360_tab_btn:hover {
+    color: var(--o-ae-text);
+    background: color-mix(in srgb, var(--o-ae-primary) 8%, transparent);
+    border-bottom-color: var(--o-ae-muted);
+}
+
+.o_ae360_dashboard .o_ae360_tab_btn--activa {
+    color: var(--o-ae-text-strong) !important;
+    border-bottom-color: var(--o-ae-primary) !important;
+    background: color-mix(in srgb, var(--o-ae-primary) 10%, transparent) !important;
+    font-weight: 600;
+}
+
+/* Cards */
+.o_ae360_dashboard .o_ae360_card {
+    background: var(--o-ae-surface);
+    border: 1px solid var(--o-ae-border);
+    border-radius: 0.5rem;
+    padding: 1rem 1.1rem;
+    color: var(--o-ae-text);
+}
+
+.o_ae360_dashboard .o_ae360_card label,
+.o_ae360_dashboard .o_ae360_card .form-label {
+    color: var(--o-ae-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.o_ae360_dashboard .o_ae360_card .form-control,
+.o_ae360_dashboard .o_ae360_card .form-select {
+    background: var(--o-ae-bg);
+    border-color: var(--o-ae-border-emphasis);
+    color: var(--o-ae-text);
+}
+
+/* Tables */
+.o_ae360_dashboard .table {
+    color: var(--o-ae-text);
+    --bs-table-bg: transparent;
+}
+
+.o_ae360_dashboard .table thead th {
+    background: color-mix(in srgb, var(--o-ae-surface) 90%, transparent);
+    color: var(--o-ae-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom-color: var(--o-ae-border);
+}
+
+.o_ae360_dashboard .table td {
+    border-color: var(--o-ae-border);
+    vertical-align: middle;
+}
+
+/* Buttons */
+.o_ae360_dashboard .btn-primary {
+    background: var(--o-ae-primary);
+    border-color: var(--o-ae-primary);
+    color: #fff;
+}
+
+.o_ae360_dashboard .btn-primary:hover {
+    filter: brightness(1.1);
+}
+
+.o_ae360_dashboard .btn-outline-secondary {
+    border-color: var(--o-ae-border-emphasis);
+    color: var(--o-ae-text);
+}
+
+.o_ae360_dashboard .btn-outline-secondary:hover {
+    background: color-mix(in srgb, var(--o-ae-surface) 80%, transparent);
+    border-color: var(--o-ae-link);
+    color: var(--o-ae-text-strong);
+}
+
+.o_ae360_dashboard .btn-link {
+    color: var(--o-ae-link);
+}
+
+/* Session hero card */
+.o_ae360_dashboard .o_ae360_session_hero {
+    background: color-mix(in srgb, var(--o-ae-primary) 12%, var(--o-ae-surface));
+    border: 1px solid color-mix(in srgb, var(--o-ae-primary) 30%, var(--o-ae-border));
+    border-radius: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.o_ae360_dashboard .o_ae360_session_hero h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--o-ae-text-strong);
+}
+
+.o_ae360_dashboard .o_ae360_session_hero p {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--o-ae-muted);
+}
+
+/* Cola de cobro: contraste alto en hero oscuro (outline-primary casi invisible) */
+.o_ae360_dashboard .o_ae360_session_hero .o_ae360_btn_facturas_cobrar {
+    color: #f8fafc;
+    background: #16a34a;
+    border: 1px solid #22c55e;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.o_ae360_dashboard .o_ae360_session_hero .o_ae360_btn_facturas_cobrar:hover,
+.o_ae360_dashboard .o_ae360_session_hero .o_ae360_btn_facturas_cobrar:focus {
+    color: #fff;
+    background: #15803d;
+    border-color: #4ade80;
+}
+
+.o_ae360_dashboard .o_ae360_session_hero .o_ae360_btn_facturas_cobrar:active {
+    background: #166534;
+    border-color: #22c55e;
+}
+
+/* Settings hub (inherits from Odoo settings, override for dark mode) */
+.o_ae360_settings_hub .o_ae360_settings_tile {
+    background: var(--o-view-background-color, var(--o-ae-surface, #1e293b));
+    border: 1px solid var(--tt-form-border, rgba(148, 163, 184, 0.28));
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.o_ae360_settings_hub .o_ae360_settings_tile h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.o_ae360_settings_hub .o_ae360_settings_tile p {
+    flex: 1;
+}
+
+.o_ae360_settings_hub .o_ae360_settings_tile .btn {
+    align-self: flex-start;
+}
+
+/* Sync / match progress feedback */
+.o_ae360_dashboard .o_ae360_sync_status {
+    background: color-mix(in srgb, var(--o-ae-primary) 10%, var(--o-ae-surface));
+    border: 1px solid color-mix(in srgb, var(--o-ae-primary) 28%, var(--o-ae-border));
+    border-radius: 0.5rem;
+    padding: 0.9rem 1rem;
+}
+
+.o_ae360_dashboard .o_ae360_sync_status .progress {
+    background: color-mix(in srgb, var(--o-ae-bg) 70%, transparent);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.o_ae360_dashboard .o_ae360_sync_status .progress-bar {
+    background: var(--o-ae-primary);
+}
+
+/* Section titles */
+.o_ae360_dashboard .o_ae360_section_title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--o-ae-muted) !important;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--o-ae-border);
+}

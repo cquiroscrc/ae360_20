@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_fe_reception_user,fe.reception user,fe.reception,account.group_account_invoice,cru,
+access_fe_reception_manager,fe.reception manager,fe.reception,account.group_account_manager,crud,
+access_fe_upload_wizard,fe.reception.upload.wizard,fe.reception.upload.wizard,account.group_account_invoice,crud,
+access_fe_reject_wizard,fe.reception.reject.wizard,fe.reception.reject.wizard,account.group_account_invoice,crud,
+access_ae360_fe_reception_panel_invoice,ae360.fe.reception.panel invoice,ae360.fe.reception.panel,account.group_account_invoice,cru,
+access_ae360_fe_reception_panel_manager,ae360.fe.reception.panel manager,ae360.fe.reception.panel,account.group_account_manager,cru,
+access_ae360_fe_reception_panel_system,ae360.fe.reception.panel system,ae360.fe.reception.panel,base.group_system,cru,

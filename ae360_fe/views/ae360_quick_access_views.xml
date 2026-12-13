@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Quitar herencia antigua (si existía en la BD); en instalación nueva no hace nada. -->
+    <delete
+        model="ir.ui.view"
+        search="[('name', '=', 'res.config.settings.view.form.ae360.quick.access.fe')]"
+    />
+</odoo>
+

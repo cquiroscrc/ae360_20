@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_fe_upload_wizard_form" model="ir.ui.view">
+        <field name="name">fe.reception.upload.wizard.form</field>
+        <field name="model">fe.reception.upload.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Subir XML de comprobante recibido">
+                <group>
+                    <field name="xml_file" widget="binary" filename="xml_fname"
+                           string="Archivo XML o ZIP"/>
+                    <field name="xml_fname" invisible="1"/>
+                </group>
+                <group invisible="not resultado">
+                    <field name="resultado" nolabel="1" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_procesar" type="object"
+                            string="Procesar" class="btn-primary"/>
+                    <button special="cancel" string="Cancelar"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fe_upload_xml" model="ir.actions.act_window">
+        <field name="name">Subir XML de comprobante</field>
+        <field name="res_model">fe.reception.upload.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Wizard de rechazo -->
+    <record id="view_fe_reject_wizard_form" model="ir.ui.view">
+        <field name="name">fe.reception.reject.wizard.form</field>
+        <field name="model">fe.reception.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Motivo de respuesta">
+                <group>
+                    <field name="reception_id" readonly="1"/>
+                    <field name="tipo"/>
+                    <field name="motivo" placeholder="Indique el motivo..."/>
+                </group>
+                <footer>
+                    <button name="action_confirmar" type="object"
+                            string="Confirmar y enviar a Hacienda" class="btn-primary"/>
+                    <button special="cancel" string="Cancelar"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

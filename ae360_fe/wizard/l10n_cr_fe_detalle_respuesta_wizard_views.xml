@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_cr_fe_detalle_respuesta_wizard_form" model="ir.ui.view">
+        <field name="name">l10n.cr.fe.detalle.respuesta.wizard.form</field>
+        <field name="model">l10n.cr.fe.detalle.respuesta.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Detalle respuesta FE">
+                <sheet>
+                    <field name="move_id" invisible="1"/>
+                    <field name="tiene_xml" invisible="1"/>
+                    <notebook>
+                        <page string="Interpretación" name="interpretacion">
+                            <field name="interpretacion_html" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="XML respuesta" name="xml" invisible="not tiene_xml">
+                            <field name="xml_respuesta_legible" widget="fe_formatted_xml" nolabel="1" readonly="1" rows="28"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button string="Cerrar" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

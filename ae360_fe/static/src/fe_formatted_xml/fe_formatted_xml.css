@@ -1,0 +1,56 @@
+/* Widget fe_formatted_xml y áreas XML legibles (factura + dashboard) */
+
+.o_web_client .o_fe_formatted_xml_area,
+.o_web_client textarea.o_fe_formatted_xml_area {
+    white-space: pre;
+    tab-size: 2;
+    line-height: 1.45;
+    min-height: 16rem;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.8125rem;
+    box-sizing: border-box;
+}
+
+.o_web_client .o_fe_formatted_xml_wrap {
+    width: 100%;
+    max-width: 100%;
+}
+
+.o_web_client .o_fe_formatted_xml_wrap .o_fe_formatted_xml_area {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+}
+
+/* Formulario factura: el XML ocupa todo el ancho de la pestaña */
+.o_form_view .o_fe_xml_campo_ancho,
+.o_form_view .o_fe_xml_campo_ancho .o_group,
+.o_form_view .o_fe_xml_campo_ancho .o_inner_group {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.o_form_view .o_fe_xml_campo_ancho .o_wrap_field,
+.o_form_view .o_fe_xml_campo_ancho .o_cell,
+.o_form_view .o_fe_xml_campo_ancho .o_field_widget,
+.o_form_view .o_fe_xml_campo_ancho .o_fe_formatted_xml_wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100%;
+}
+
+.o_form_view .o_fe_xml_campo_ancho .o_fe_formatted_xml_area {
+    min-height: 24rem;
+    max-height: 70vh;
+    overflow: auto;
+}
+
+.o_web_client .o_form_view .o_fe_respuesta_hacienda_grid th {
+    width: 35%;
+    vertical-align: top;
+}
+
+.o_web_client .o_form_view .o_fe_respuesta_hacienda_grid td {
+    word-break: break-word;
+}

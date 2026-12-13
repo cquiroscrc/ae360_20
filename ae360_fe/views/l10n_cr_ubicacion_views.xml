@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_l10n_cr_ubicacion_barrio_search" model="ir.ui.view">
+        <field name="name">l10n_cr.ubicacion.barrio.search</field>
+        <field name="model">l10n_cr.ubicacion.barrio</field>
+        <field name="arch" type="xml">
+            <search string="Ubicaciones CR">
+                <field name="codigo"/>
+                <field name="nombre"/>
+                <field name="distrito_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_l10n_cr_ubicacion_barrio_list" model="ir.ui.view">
+        <field name="name">l10n_cr.ubicacion.barrio.list</field>
+        <field name="model">l10n_cr.ubicacion.barrio</field>
+        <field name="arch" type="xml">
+            <list string="Barrios y poblados">
+                <header>
+                    <button
+                        name="action_sincronizar_ubicaciones_cr"
+                        string="Sincronizar desde Excel (Hacienda)"
+                        type="object"
+                        class="btn-primary"
+                        display="always"
+                        groups="base.group_system,account.group_account_manager"
+                    />
+                </header>
+                <field name="codigo"/>
+                <field name="nombre"/>
+                <field name="distrito_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_cr_ubicacion_barrio_form" model="ir.ui.view">
+        <field name="name">l10n_cr.ubicacion.barrio.form</field>
+        <field name="model">l10n_cr.ubicacion.barrio</field>
+        <field name="arch" type="xml">
+            <form string="Barrio o poblado">
+                <sheet>
+                    <group>
+                        <field name="codigo"/>
+                        <field name="nombre"/>
+                        <field name="distrito_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_cr_ubicacion_provincia" model="ir.actions.act_window">
+        <field name="name">Provincias CR</field>
+        <field name="res_model">l10n_cr.ubicacion.provincia</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_l10n_cr_ubicacion_canton" model="ir.actions.act_window">
+        <field name="name">Cantones CR</field>
+        <field name="res_model">l10n_cr.ubicacion.canton</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_l10n_cr_ubicacion_distrito" model="ir.actions.act_window">
+        <field name="name">Distritos CR</field>
+        <field name="res_model">l10n_cr.ubicacion.distrito</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_l10n_cr_ubicacion_barrio" model="ir.actions.act_window">
+        <field name="name">Ubicaciones CR (Hacienda)</field>
+        <field name="res_model">l10n_cr.ubicacion.barrio</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_l10n_cr_ubicacion_barrio_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Catálogo de barrios y poblados (nivel inferior de la jerarquía Hacienda).
+            </p>
+            <p>
+                Use <strong>Sincronizar catálogo CR</strong> para cargar provincias, cantones, distritos y un barrio genérico por distrito
+                (fuente pública de referencia). Los códigos siguen el esquema numérico habitual (provincia 2 dígitos, cantón 4, distrito 6, barrio genérico …99).
+            </p>
+        </field>
+    </record>
+
+</odoo>

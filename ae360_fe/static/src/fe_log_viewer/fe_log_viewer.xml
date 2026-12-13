@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ae360_fe.FeLogViewer">
+        <t t-if="this.tieneContenido">
+            <div class="o_fe_log_grid_panel">
+                <div class="o_fe_log_grid_toolbar d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <div class="o_fe_log_grid_search input-group input-group-sm flex-grow-1">
+                        <span class="input-group-text"><i class="fa fa-search" title="Buscar"/></span>
+                        <input type="search"
+                               class="form-control"
+                               placeholder="Buscar en el log (paso, resultado, detalle, fecha)…"
+                               t-att-value="this.busqueda.valor"
+                               t-on-input="(ev) => this.onBuscar(ev)"/>
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                t-if="this.busqueda.valor"
+                                title="Limpiar búsqueda"
+                                t-on-click="() => this.limpiarBusqueda()">
+                            <i class="fa fa-times"/>
+                        </button>
+                    </div>
+                    <span class="o_fe_log_grid_contador small text-muted">
+                        <t t-esc="this.filasVisibles"/> / <t t-esc="this.totalFilas"/> líneas
+                    </span>
+                </div>
+                <t t-if="this.bloquesVisibles.length">
+                    <t t-foreach="bloquesVisibles" t-as="bloque" t-key="bloque_index">
+                        <div class="o_fe_log_grid_bloque mb-3">
+                            <div class="o_fe_log_grid_bloque_cab mb-2">
+                                <span class="o_fe_log_grid_bloque_titulo fw-semibold" t-esc="bloque.titulo"/>
+                                <span class="o_fe_log_grid_bloque_fecha font-monospace small ms-2"
+                                      t-if="bloque.fecha"
+                                      t-esc="bloque.fecha"/>
+                                <span class="o_fe_log_grid_bloque_origen small ms-1 text-muted"
+                                      t-if="bloque.origen"
+                                      t-esc="'[' + bloque.origen + ']'"/>
+                            </div>
+                            <div class="table-responsive o_fe_log_grid_table_wrap">
+                                <table class="table table-sm table-hover o_fe_log_grid_table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="o_fe_log_th_fecha">Fecha y hora</th>
+                                            <th class="o_fe_log_th_paso">Paso / evento</th>
+                                            <th class="o_fe_log_th_resultado">Resultado</th>
+                                            <th class="o_fe_log_th_detalle">Detalle</th>
+                                            <th class="o_fe_log_th_copiar"/>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="bloque.filas" t-as="fila" t-key="fila.id">
+                                            <tr t-att-class="fila.esError ? 'o_fe_log_fila--error' : ''">
+                                                <td class="o_fe_log_td_fecha font-monospace text-nowrap">
+                                                    <t t-esc="fila.fecha"/>
+                                                </td>
+                                                <td class="o_fe_log_td_paso" t-esc="fila.paso"/>
+                                                <td class="o_fe_log_td_resultado">
+                                                    <span t-if="fila.resultado"
+                                                          t-att-class="this.claseBadge(fila.resultado)"
+                                                          t-esc="fila.resultado"/>
+                                                </td>
+                                                <td class="o_fe_log_td_detalle">
+                                                    <span t-if="fila.detalle"
+                                                          class="o_fe_log_detalle_texto"
+                                                          t-esc="fila.detalle"/>
+                                                </td>
+                                                <td class="o_fe_log_td_copiar text-center text-nowrap">
+                                                    <button t-if="fila.esCopiable"
+                                                            type="button"
+                                                            class="btn btn-link btn-sm py-0 o_fe_log_btn_copiar"
+                                                            title="Copiar detalle"
+                                                            t-on-click="() => this.copiarDetalle(fila.detalle)">
+                                                        <i class="fa fa-copy"/> Copiar
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+                <p t-else="" class="text-muted small mb-0">
+                    Ninguna línea coincide con la búsqueda.
+                </p>
+            </div>
+        </t>
+        <t t-else="">
+            <p class="text-muted mb-0" t-esc="this.props.vacio or 'Sin registros en este log.'"/>
+        </t>
+    </t>
+
+</templates>

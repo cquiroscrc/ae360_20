@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_reparar_vistas_cabys_wizard_form" model="ir.ui.view">
+        <field name="name">ae360_fe.reparar_vistas_cabys_wizard.form</field>
+        <field name="model">ae360_fe.reparar_vistas_cabys_wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reparar vistas lista CABYS">
+                <sheet>
+                    <p class="text-muted mb-3">
+                        Recrea las herencias de vista lista del catálogo CABYS si quedaron rotas tras una actualización.
+                    </p>
+                </sheet>
+                <footer>
+                    <button
+                        name="accion_ejecutar_reparacion"
+                        string="Ejecutar reparación"
+                        type="object"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button string="Cerrar" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_reparar_vistas_lista_cabys_wizard" model="ir.actions.act_window">
+        <field name="name">Reparar vistas lista CABYS</field>
+        <field name="res_model">ae360_fe.reparar_vistas_cabys_wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

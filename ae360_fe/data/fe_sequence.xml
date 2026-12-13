@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================
+         Secuencias por tipo de comprobante (una por compañía se crea
+         automáticamente via código al instalar el módulo).
+         Aquí definimos las plantillas base.
+         ================================================================ -->
+
+    <!-- Factura Electrónica (01) -->
+    <record id="seq_fe_01" model="ir.sequence">
+        <field name="name">Factura Electrónica</field>
+        <field name="code">fe.01</field>
+        <field name="prefix"></field>
+        <field name="padding">10</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Nota de Débito (02) -->
+    <record id="seq_fe_02" model="ir.sequence">
+        <field name="name">Nota de Débito Electrónica </field>
+        <field name="code">fe.02</field>
+        <field name="padding">10</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Nota de Crédito (03) -->
+    <record id="seq_fe_03" model="ir.sequence">
+        <field name="name">Nota de Crédito Electrónica</field>
+        <field name="code">fe.03</field>
+        <field name="padding">10</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Tiquete Electrónico (04) -->
+    <record id="seq_fe_04" model="ir.sequence">
+        <field name="name">Tiquete Electrónico</field>
+        <field name="code">fe.04</field>
+        <field name="padding">10</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Mensaje Receptor - Aceptación (05) -->
+    <record id="seq_fe_05" model="ir.sequence">
+        <field name="name">Mensaje Receptor Aceptación</field>
+        <field name="code">fe.05</field>
+        <field name="padding">10</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Mensaje Receptor - Aceptación Parcial (06) -->
+    <record id="seq_fe_06" model="ir.sequence">
+        <field name="name">Mensaje Receptor Aceptación Parcial</field>
+        <field name="code">fe.06</field>
+        <field name="padding">10</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Mensaje Receptor - Rechazo (07) -->
+    <record id="seq_fe_07" model="ir.sequence">
+        <field name="name">Mensaje Receptor Rechazo</field>
+        <field name="code">fe.07</field>
+        <field name="padding">10</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Factura Electrónica de Compra (08) -->
+    <record id="seq_fe_08" model="ir.sequence">
+        <field name="name">Factura Electrónica de Compra</field>
+        <field name="code">fe.08</field>
+        <field name="padding">10</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Recibo Electrónico de Pago (09) — nuevo v4.4 -->
+    <record id="seq_fe_09" model="ir.sequence">
+        <field name="name">Recibo Electrónico de Pago</field>
+        <field name="code">fe.09</field>
+        <field name="padding">10</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- ================================================================
+         Cron jobs
+         ================================================================ -->
+
+    <!-- Polling de estado cada 1 minuto -->
+    <record id="cron_fe_polling" model="ir.cron">
+        <field name="name">FE CR — Polling estado Hacienda</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model.action_fe_polling()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Reintento de contingencia cada 5 minutos -->
+    <record id="cron_fe_contingencia" model="ir.cron">
+        <field name="name">FE CR — Reintento documentos en contingencia</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model.action_fe_reintentar_contingencia()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+
+</odoo>
