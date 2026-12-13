@@ -17,51 +17,37 @@
                 </button>
             </div>
 
-            <section class="o_fe_dashboard_cabecera" aria-label="Filtros y acciones del dashboard">
-                <div class="o_fe_dashboard_fila_superior o_fe_dashboard_fila_superior--compacta">
-                    <span class="o_fe_dashboard_version" t-if="this.state.versionModulo" t-esc="this.etiquetaVersionPie()"/>
-                    <div class="o_fe_dashboard_barra_herramientas">
-                        <div class="o_fe_dashboard_grupo_fecha o_fe_dashboard_grupo_fecha--inline"
-                             t-on-keydown="(ev) => this.alPulsarTeclaFechaDashboard(ev)">
-                            <label class="o_fe_dashboard_etiqueta_fecha mb-0" for="o_fe_dashboard_input_fecha_desde" t-esc="this.ui.desde"/>
-                            <input id="o_fe_dashboard_input_fecha_desde" type="date"
-                                   class="form-control form-control-sm o_fe_dashboard_selector_fecha"
-                                   t-att-value="this.state.fechaDesde"
-                                   t-on-change="(ev) => this.alCambiarFechaDashboardDesde(ev)"/>
-                            <label class="o_fe_dashboard_etiqueta_fecha mb-0 ms-2" for="o_fe_dashboard_input_fecha_hasta" t-esc="this.ui.hasta"/>
-                            <input id="o_fe_dashboard_input_fecha_hasta" type="date"
-                                   class="form-control form-control-sm o_fe_dashboard_selector_fecha"
-                                   t-att-value="this.state.fechaHasta"
-                                   t-on-change="(ev) => this.alCambiarFechaDashboardHasta(ev)"/>
-                            <button type="button"
-                                    class="btn btn-primary btn-sm o_fe_dashboard_boton_buscar_fecha"
-                                    t-att-disabled="this.state.loading"
-                                    t-on-click="() => this.buscarPorFechasDashboard()">
-                                <i class="fa fa-search me-1"/> <t t-esc="this.ui.buscar"/>
-                            </button>
-                        </div>
+            <header class="o_fe_hdr" aria-label="Filtros y acciones del dashboard">
+                <div class="o_fe_hdr_titulo">
+                    <h1 class="o_fe_hdr_h1">Facturación electrónica</h1>
+                    <span class="o_fe_hdr_version" t-if="this.state.versionModulo" t-esc="this.etiquetaVersionPie()"/>
+                </div>
+                <div class="o_fe_hdr_acciones">
+                    <button t-if="this.state.mostrarMenuInterno" type="button" class="btn btn-outline-secondary btn-sm"
+                            t-on-click="() => this.abrirFacturas()"
+                            t-att-disabled="this.state.interfazFeCatalogosBloqueada">
+                        <i class="fa fa-file-text-o me-1" aria-hidden="true"/><t t-esc="this.ui.facturas"/>
+                    </button>
+                    <div class="o_fe_hdr_fechas" role="group" aria-label="Rango de fechas"
+                         t-on-keydown="(ev) => this.alPulsarTeclaFechaDashboard(ev)">
+                        <label class="o_fe_hdr_fecha_etiqueta" for="o_fe_dashboard_input_fecha_desde" t-esc="this.ui.desde"/>
+                        <input id="o_fe_dashboard_input_fecha_desde" type="date"
+                               class="form-control form-control-sm o_fe_dashboard_selector_fecha"
+                               t-att-value="this.state.fechaDesde"
+                               t-on-change="(ev) => this.alCambiarFechaDashboardDesde(ev)"/>
+                        <label class="o_fe_hdr_fecha_etiqueta" for="o_fe_dashboard_input_fecha_hasta" t-esc="this.ui.hasta"/>
+                        <input id="o_fe_dashboard_input_fecha_hasta" type="date"
+                               class="form-control form-control-sm o_fe_dashboard_selector_fecha"
+                               t-att-value="this.state.fechaHasta"
+                               t-on-change="(ev) => this.alCambiarFechaDashboardHasta(ev)"/>
+                        <button type="button" class="btn btn-primary btn-sm"
+                                t-att-disabled="this.state.loading"
+                                t-on-click="() => this.buscarPorFechasDashboard()">
+                            <i class="fa fa-search me-1" aria-hidden="true"/><t t-esc="this.ui.buscar"/>
+                        </button>
                     </div>
                 </div>
-            </section>
-
-            <nav t-if="this.state.mostrarMenuInterno" class="o_fe_dashboard_menu_modulo mb-3"
-                 aria-label="Accesos del módulo AE360 FE">
-                <span class="o_fe_dashboard_menu_etiqueta" t-esc="this.ui.modulo"/>
-                <div class="o_fe_dashboard_menu_lista">
-                    <span class="o_fe_dashboard_pill o_fe_dashboard_pill_activo" title="Vista actual" aria-current="page" t-esc="this.ui.panel"/>
-                    <button type="button" class="o_fe_dashboard_pill" t-on-click="() => this.abrirFacturas()"
-                            t-att-disabled="this.state.interfazFeCatalogosBloqueada" t-esc="this.ui.facturas"/>
-                    <button t-if="this.state.puedeConfiguracionFe" type="button" class="o_fe_dashboard_pill"
-                            t-on-click="() => this.irASeccionConfigFe()"
-                            t-att-disabled="this.state.interfazFeCatalogosBloqueada" t-esc="this.ui.configuracion"/>
-                    <button t-if="this.state.puedeConfiguracionFe" type="button" class="o_fe_dashboard_pill"
-                            t-on-click="() => this.irASeccionEmisorFe()"
-                            t-att-disabled="this.state.interfazFeCatalogosBloqueada" t-esc="this.ui.emisor"/>
-                    <button t-if="this.state.recepcionInstalado and this.state.puedeConfiguracionFe" type="button"
-                            class="o_fe_dashboard_pill" t-on-click="() => this.irASeccionRecepcionAuto()"
-                            t-att-disabled="this.state.interfazFeCatalogosBloqueada" t-esc="this.ui.reception"/>
-                </div>
-            </nav>
+            </header>
 
             <main class="o_fe_dashboard_cuerpo flex-grow-1 w-100 d-flex flex-column o_fe_dashboard_cuerpo_flex">
 
@@ -164,154 +150,124 @@
                         </div>
                     </t>
 
-                    <div class="row g-3 mb-4">
-                        <div class="col-6 col-md-4 col-xl-2">
-                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_enviadas" style="--kpi-color: #60a5fa;">
-                                <div class="card-body">
-                                    <p class="text-muted small mb-1">Enviadas (envío FE)</p>
-                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero" t-esc="this.state.kpis.enviadas_hoy"/>
-                                </div>
+                    <section class="o_fe_kpis" aria-label="Indicadores del período">
+                        <div t-att-class="'o_fe_kpi' + (this.state.kpis.enviadas_hoy &gt; 0 ? ' o_fe_kpi--activo' : '')">
+                            <span class="o_fe_kpi_etiqueta">Enviadas</span>
+                            <span class="o_fe_kpi_valor" t-esc="this.state.kpis.enviadas_hoy"/>
+                            <span class="o_fe_kpi_nota">envío FE</span>
+                        </div>
+                        <div t-att-class="'o_fe_kpi o_fe_kpi--ok' + (this.state.kpis.aceptadas_hoy &gt; 0 ? ' o_fe_kpi--activo' : '')">
+                            <span class="o_fe_kpi_etiqueta">Aceptadas</span>
+                            <span class="o_fe_kpi_valor" t-esc="this.state.kpis.aceptadas_hoy"/>
+                            <span class="o_fe_kpi_nota">por Hacienda</span>
+                        </div>
+                        <div t-att-class="'o_fe_kpi o_fe_kpi--aviso' + (this.state.kpis.contingencia &gt; 0 ? ' o_fe_kpi--activo' : '')">
+                            <span class="o_fe_kpi_etiqueta">Contingencia</span>
+                            <span class="o_fe_kpi_valor" t-esc="this.state.kpis.contingencia"/>
+                            <span class="o_fe_kpi_nota">pendientes de reenvío</span>
+                        </div>
+                        <div t-att-class="'o_fe_kpi o_fe_kpi--error' + (this.state.kpis.rechazadas &gt; 0 ? ' o_fe_kpi--activo' : '')">
+                            <span class="o_fe_kpi_etiqueta">Rechazadas</span>
+                            <span class="o_fe_kpi_valor" t-esc="this.state.kpis.rechazadas"/>
+                            <span class="o_fe_kpi_nota">requieren corrección</span>
+                        </div>
+                        <div t-att-class="'o_fe_kpi' + ((this.state.kpis.pendientes || 0) &gt; 0 ? ' o_fe_kpi--activo' : '')">
+                            <span class="o_fe_kpi_etiqueta">Procesando</span>
+                            <span class="o_fe_kpi_valor" t-esc="this.state.kpis.pendientes || 0"/>
+                            <span class="o_fe_kpi_nota">esperando a Hacienda</span>
+                        </div>
+                        <div t-att-class="'o_fe_kpi' + (this.state.kpis.tasa_aceptacion &gt; 0 ? ' o_fe_kpi--activo' : '')">
+                            <span class="o_fe_kpi_etiqueta">Tasa de aceptación</span>
+                            <span class="o_fe_kpi_valor" t-esc="this.state.kpis.tasa_aceptacion + '%'"/>
+                            <div class="o_fe_kpi_barra" role="progressbar" aria-label="Tasa de aceptación"
+                                 t-att-aria-valuenow="this.state.kpis.tasa_aceptacion" aria-valuemin="0" aria-valuemax="100">
+                                <div class="o_fe_kpi_barra_relleno" t-attf-style="width: {this.state.kpis.tasa_aceptacion}%"/>
                             </div>
                         </div>
-                        <div class="col-6 col-md-4 col-xl-2">
-                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_aceptadas" style="--kpi-color: #34d399;">
-                                <div class="card-body">
-                                    <p class="text-muted small mb-1">Aceptadas</p>
-                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero text-success" t-esc="this.state.kpis.aceptadas_hoy"/>
-                                    <div class="progress mt-1" style="height:4px;">
-                                        <div class="progress-bar bg-success"
-                                             t-attf-style="width: {this.state.kpis.tasa_aceptacion}%"/>
-                                    </div>
-                                    <small class="text-muted" t-esc="this.state.kpis.tasa_aceptacion + '%'"/>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6 col-md-4 col-xl-2">
-                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_contingencia" style="--kpi-color: #fbbf24;">
-                                <div class="card-body">
-                                    <p class="text-muted small mb-1">Contingencia</p>
-                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero"
-                                        t-attf-class="{this.state.kpis.contingencia &gt; 0 ? 'text-warning' : ''}"
-                                        t-esc="this.state.kpis.contingencia"/>
-                                    <small class="text-muted">pendientes reenvío</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6 col-md-4 col-xl-2">
-                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_rechazadas" style="--kpi-color: #f87171;">
-                                <div class="card-body">
-                                    <p class="text-muted small mb-1">Rechazadas</p>
-                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero"
-                                        t-attf-class="{this.state.kpis.rechazadas &gt; 0 ? 'text-danger' : ''}"
-                                        t-esc="this.state.kpis.rechazadas"/>
-                                    <small class="text-muted">requieren corrección</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6 col-md-4 col-xl-2">
-                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_procesando" style="--kpi-color: #38bdf8;">
-                                <div class="card-body">
-                                    <p class="text-muted small mb-1">Procesando</p>
-                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero text-info"
-                                        t-esc="this.state.kpis.pendientes || 0"/>
-                                    <small class="text-muted">esperando Hacienda</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6 col-md-4 col-xl-2">
-                            <div class="card h-100 o_fe_kpi_card o_fe_kpi_tasa" style="--kpi-color: #a78bfa;">
-                                <div class="card-body">
-                                    <p class="text-muted small mb-1">Tasa aceptación</p>
-                                    <h3 class="mb-0 fw-semibold o_fe_kpi_numero"
-                                        t-esc="this.state.kpis.tasa_aceptacion + '%'"/>
-                                    <small class="text-muted">fecha consulta</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    </section>
 
-                    <div class="card border-0 shadow-sm mb-4" t-if="this.state.puedeConfiguracionFe">
-                        <div class="card-header border-bottom o_fe_dashboard_card_cabecera">
-                            <h6 class="mb-0">Estado de servicios Hacienda</h6>
-                        </div>
-                        <div class="card-body">
-                            <t t-if="this.state.estadoHacienda.texto_aviso">
-                                <div class="alert alert-warning py-2 small mb-3" t-esc="this.state.estadoHacienda.texto_aviso"/>
-                            </t>
-                            <t t-if="!this.state.estadoHacienda.entornos or this.state.estadoHacienda.entornos.length === 0">
-                                <p class="text-muted small mb-0">Sin datos de monitoreo aún. Actualice el cron o espere la próxima sonda.</p>
-                            </t>
-                            <t t-else="">
-                                <t t-call="ae360_fe.FEDashboardBarraFiltros" t-call-context="this">
-                                    <t t-set="tablaFiltro" t-value="'hacienda'"/>
-                                    <t t-set="totalRegistrosTabla" t-value="this.state.estadoHacienda.entornos.length"/>
-                                </t>
-                                <div class="table-responsive">
-                                    <table class="table table-sm table-hover mb-0">
-                                        <thead class="o_fe_dashboard_thead">
-                                            <tr>
-                                                <th>Entorno</th>
-                                                <th>Estado</th>
-                                                <th>Login ATV</th>
-                                                <th>API</th>
-                                                <th>Actualización</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <t t-if="this.entornosHaciendaFiltrados().length === 0">
-                                                <tr>
-                                                    <td colspan="5" class="text-center text-muted py-3"
-                                                        t-esc="this.mensajeVacioTablaFiltrada('hacienda', this.state.estadoHacienda.entornos.length, 'Sin entornos.')"/>
-                                                </tr>
-                                            </t>
-                                            <t t-foreach="this.entornosHaciendaFiltrados()" t-as="ent" t-key="ent.clave">
-                                                <tr>
-                                                    <td t-esc="ent.nombre"/>
-                                                    <td>
-                                                        <span t-attf-class="badge {ent.estado === 'OK' ? 'text-bg-success' : 'text-bg-danger'}"
-                                                              t-esc="ent.estado"/>
-                                                    </td>
-                                                    <td>
-                                                        <span t-attf-class="badge {ent.login_atv and ent.login_atv.ok ? 'text-bg-success' : 'text-bg-secondary'}">
-                                                            <t t-if="ent.login_atv and ent.login_atv.ok">OK</t>
-                                                            <t t-else="">—</t>
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span t-attf-class="badge {ent.api_comprobantes and ent.api_comprobantes.ok ? 'text-bg-success' : 'text-bg-secondary'}">
-                                                            <t t-if="ent.api_comprobantes and ent.api_comprobantes.ok">OK</t>
-                                                            <t t-else="">—</t>
-                                                        </span>
-                                                    </td>
-                                                    <td class="small text-muted" t-esc="ent.ultima_actualizacion"/>
-                                                </tr>
-                                            </t>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </t>
-                        </div>
-                    </div>
-
-                    <div class="card border-0 shadow-sm mb-4" t-if="this.state.puedeConfiguracionFe">
-                        <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <section class="o_fe_panel" t-if="this.state.puedeConfiguracionFe">
+                        <header class="o_fe_panel_cab">
                             <div>
-                                <h6 class="mb-1">Prueba de conexión con Hacienda</h6>
-                                <p class="small text-muted mb-0">Valida OAuth2, recepción y comprobantes con las credenciales guardadas.</p>
+                                <h2 class="o_fe_panel_titulo">Conexión con Hacienda</h2>
+                                <p class="o_fe_panel_sub">Estado de los servicios y validación con las credenciales guardadas.</p>
                             </div>
-                            <div class="d-flex flex-wrap gap-2">
-                                <button type="button" class="btn btn-outline-secondary btn-sm"
-                                        t-on-click="() => this.ejecutarPruebaConexionFe({ abrirModal: true })">
-                                    <i class="fa fa-plug me-1"/>Validar conexión
-                                </button>
+                            <div class="o_fe_panel_acciones">
                                 <button type="button" class="btn btn-link btn-sm"
                                         t-if="this.state.pruebaHaciendaResultado"
                                         t-on-click="() => this.abrirModalPruebaConexionResultado()">
                                     Ver detalle completo
                                 </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm"
+                                        t-on-click="() => this.ejecutarPruebaConexionFe({ abrirModal: true })">
+                                    <i class="fa fa-plug me-1" aria-hidden="true"/>Validar conexión
+                                </button>
                             </div>
-                        </div>
-                    </div>
+                        </header>
+
+                        <t t-if="this.state.estadoHacienda.texto_aviso">
+                            <div class="o_fe_aviso" role="alert">
+                                <i class="fa fa-exclamation-triangle o_fe_aviso_icono" aria-hidden="true"/>
+                                <p class="o_fe_aviso_texto" t-esc="this.state.estadoHacienda.texto_aviso"/>
+                                <button type="button" class="btn btn-sm btn-outline-secondary o_fe_aviso_accion"
+                                        t-if="this.state.puedeConfiguracionFe"
+                                        t-on-click="() => this.activarPestana('credenciales_fe')">
+                                    Ir a Credenciales
+                                </button>
+                            </div>
+                        </t>
+
+                        <t t-if="!this.state.estadoHacienda.entornos or this.state.estadoHacienda.entornos.length === 0">
+                            <p class="o_fe_panel_vacio">Sin datos de monitoreo aún. Actualice el cron o espere la próxima sonda.</p>
+                        </t>
+                        <t t-else="">
+                            <t t-if="this.state.estadoHacienda.entornos.length &gt; 5">
+                                <t t-call="ae360_fe.FEDashboardBarraFiltros" t-call-context="this">
+                                    <t t-set="tablaFiltro" t-value="'hacienda'"/>
+                                    <t t-set="totalRegistrosTabla" t-value="this.state.estadoHacienda.entornos.length"/>
+                                </t>
+                            </t>
+                            <div class="table-responsive">
+                                <table class="table o_fe_tabla mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Entorno</th>
+                                            <th scope="col">Estado</th>
+                                            <th scope="col">Login ATV</th>
+                                            <th scope="col">API comprobantes</th>
+                                            <th scope="col" class="text-end">Última actualización</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="this.entornosHaciendaFiltrados().length === 0">
+                                            <tr>
+                                                <td colspan="5" class="text-center o_fe_panel_vacio"
+                                                    t-esc="this.mensajeVacioTablaFiltrada('hacienda', this.state.estadoHacienda.entornos.length, 'Sin entornos.')"/>
+                                            </tr>
+                                        </t>
+                                        <t t-foreach="this.entornosHaciendaFiltrados()" t-as="ent" t-key="ent.clave">
+                                            <tr>
+                                                <td class="o_fe_tabla_nombre" t-esc="ent.nombre"/>
+                                                <td>
+                                                    <span t-att-class="'o_fe_estado ' + (ent.estado === 'OK' ? 'o_fe_estado--ok' : 'o_fe_estado--error')"
+                                                          t-esc="ent.estado"/>
+                                                </td>
+                                                <td>
+                                                    <span t-if="ent.login_atv and ent.login_atv.ok" class="o_fe_estado o_fe_estado--ok">OK</span>
+                                                    <span t-else="" class="o_fe_estado o_fe_estado--nulo" title="Sin verificar">—</span>
+                                                </td>
+                                                <td>
+                                                    <span t-if="ent.api_comprobantes and ent.api_comprobantes.ok" class="o_fe_estado o_fe_estado--ok">OK</span>
+                                                    <span t-else="" class="o_fe_estado o_fe_estado--nulo" title="Sin verificar">—</span>
+                                                </td>
+                                                <td class="text-end o_fe_tabla_fecha" t-esc="ent.ultima_actualizacion"/>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </section>
                 </div>
 
                 <!-- ════════════════════════════════ PESTAÑA: ERRORES ══ -->

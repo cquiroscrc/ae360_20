@@ -3,47 +3,64 @@
 
     <t t-name="ae360.Dashboard">
         <div class="o_ae360_dashboard">
-            <div class="o_ae360_dashboard_header">
-                <h1 class="o_ae360_dashboard_title">Configuración AE360</h1>
-                <div class="d-flex flex-wrap gap-2" t-if="this.state.esAdministrador">
+
+            <!-- Encabezado -->
+            <header class="o_ae360_header">
+                <div class="o_ae360_header_text">
+                    <h1 class="o_ae360_title">Configuración AE360</h1>
+                    <p class="o_ae360_subtitle">Ajustes de los componentes instalados en esta base de datos.</p>
+                </div>
+                <div class="o_ae360_header_actions" t-if="this.state.esAdministrador">
                     <button type="button" class="btn btn-outline-secondary btn-sm" t-on-click="() => this.abrirInstalador()">
+                        <i class="fa fa-puzzle-piece me-1" aria-hidden="true"/>
                         Instalador de componentes
                     </button>
                     <button type="button" class="btn btn-outline-secondary btn-sm" t-on-click="() => this.cargarDashboard()">
+                        <i class="fa fa-refresh me-1" aria-hidden="true"/>
                         Actualizar
                     </button>
-                    <button type="button" class="btn btn-outline-info btn-sm" t-on-click="() => this.abrirDocumentacion()">
-                        <i class="fa fa-book me-1"/>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" t-on-click="() => this.abrirDocumentacion()">
+                        <i class="fa fa-book me-1" aria-hidden="true"/>
                         Documentación
                     </button>
                 </div>
+            </header>
+
+            <div t-if="this.state.cargando" class="o_ae360_loading">
+                <i class="fa fa-circle-o-notch fa-spin me-2" aria-hidden="true"/>
+                Cargando configuración…
             </div>
 
-            <div t-if="this.state.cargando" class="text-muted py-4">Cargando…</div>
-
             <t t-else="">
-                <div class="o_ae360_tabs_bar" t-if="this.state.pestanas.length">
-                    <button type="button"
+                <!-- Pestañas -->
+                <nav class="o_ae360_tabs_bar" role="tablist" t-if="this.state.pestanas.length">
+                    <button type="button" role="tab"
                             t-foreach="this.state.pestanas" t-as="pestana" t-key="pestana.id"
+                            t-att-aria-selected="this.state.pestanaActiva === pestana.id ? 'true' : 'false'"
                             t-att-class="'o_ae360_tab_btn' + (this.state.pestanaActiva === pestana.id ? ' o_ae360_tab_btn--activa' : '')"
                             t-on-click="() => this.seleccionarPestana(pestana.id)"
                             t-esc="pestana.label"/>
-                </div>
+                </nav>
 
-                <!-- Cajas -->
+                <!-- ============ Cajas ============ -->
                 <t t-if="this.state.pestanaActiva === 'cajas'">
-                    <div class="o_ae360_session_hero" t-if="this.state.puedeSesionCaja">
-                        <div>
-                            <h3 t-if="this.state.cajaOperacion.sesion_abierta">
-                                Sesión activa: <t t-esc="this.state.cajaOperacion.sesion_nombre"/>
-                            </h3>
-                            <h3 t-else="">Sin sesión de caja abierta</h3>
-                            <p t-if="this.state.cajaOperacion.caja_nombre">
-                                Caja: <t t-esc="this.state.cajaOperacion.caja_nombre"/>
-                            </p>
-                            <p t-else="" class="text-muted">Abra o retome su sesión para operar cobros.</p>
+
+                    <div t-if="this.state.puedeSesionCaja"
+                         t-att-class="'o_ae360_session' + (this.state.cajaOperacion.sesion_abierta ? ' o_ae360_session--activa' : '')">
+                        <div class="o_ae360_session_info">
+                            <span class="o_ae360_status_dot" aria-hidden="true"/>
+                            <div>
+                                <h3 t-if="this.state.cajaOperacion.sesion_abierta">
+                                    Sesión activa: <t t-esc="this.state.cajaOperacion.sesion_nombre"/>
+                                </h3>
+                                <h3 t-else="">Sin sesión de caja abierta</h3>
+                                <p t-if="this.state.cajaOperacion.caja_nombre">
+                                    Caja: <t t-esc="this.state.cajaOperacion.caja_nombre"/>
+                                </p>
+                                <p t-else="">Abra o retome su sesión para operar cobros.</p>
+                            </div>
                         </div>
-                        <div class="d-flex flex-wrap gap-2">
+                        <div class="o_ae360_session_actions">
                             <button type="button" class="btn btn-primary" t-on-click="() => this.abrirSesionCaja()">
                                 Abrir / mi sesión
                             </button>
@@ -63,300 +80,397 @@
                     </div>
 
                     <t t-if="this.state.configCajas">
-                        <h2 class="o_ae360_section_title">Configuración de cajas</h2>
-                        <div class="row g-3 mb-4">
-                            <div class="col-lg-6">
-                                <div class="o_ae360_card">
-                                    <label class="form-label">Caja por defecto</label>
-                                    <select class="form-select" t-on-change="(ev) => this.onCajaDefaultChange(ev)">
-                                        <option value="">—</option>
-                                        <option t-foreach="this.state.cajasDisponibles" t-as="caja" t-key="caja.id"
-                                                t-att-value="caja.id"
-                                                t-att-selected="this.state.configCajas.default_register_id === caja.id"
-                                                t-esc="caja.name"/>
-                                    </select>
-                                </div>
+                        <section class="o_ae360_section">
+                            <div class="o_ae360_section_head">
+                                <h2>Configuración de cajas</h2>
+                                <p>Valores por defecto y flujo de cobro para todas las cajas.</p>
                             </div>
-                            <div class="col-lg-6">
-                                <div class="o_ae360_card">
-                                    <label class="form-label">Tolerancia de diferencia en cierre</label>
-                                    <input type="number" step="0.01" min="0" class="form-control"
-                                           t-att-value="this.state.configCajas.diff_tolerance"
-                                           t-on-input="(ev) => this.onToleranciaChange(ev)"/>
-                                </div>
-                            </div>
-                            <div class="col-lg-12" t-if="this.state.configCajas.diarios_egreso &amp;&amp; this.state.configCajas.diarios_egreso.length">
-                                <div class="o_ae360_card">
-                                    <label class="form-label">Diario de egresos AE360</label>
-                                    <select class="form-select" t-on-change="(ev) => this.onDiarioEgresoChange(ev)">
-                                        <option value="">—</option>
-                                        <option t-foreach="this.state.configCajas.diarios_egreso" t-as="diario" t-key="diario.id"
-                                                t-att-value="diario.id"
-                                                t-att-selected="this.state.configCajas.simple_expense_journal_id === diario.id"
-                                                t-esc="diario.name"/>
-                                    </select>
-                                    <div class="text-muted small mt-2">
-                                        Diario de caja o banco usado como contrapartida al contabilizar egresos.
+                            <div class="o_ae360_panel">
+                                <div class="o_ae360_row">
+                                    <div class="o_ae360_row_text">
+                                        <label class="o_ae360_row_label" for="ae360_caja_default">Caja por defecto</label>
+                                        <span class="o_ae360_row_help">Se preselecciona al abrir una sesión.</span>
+                                    </div>
+                                    <div class="o_ae360_row_control">
+                                        <select id="ae360_caja_default" class="form-select" t-on-change="(ev) => this.onCajaDefaultChange(ev)">
+                                            <option value="">—</option>
+                                            <option t-foreach="this.state.cajasDisponibles" t-as="caja" t-key="caja.id"
+                                                    t-att-value="caja.id"
+                                                    t-att-selected="this.state.configCajas.default_register_id === caja.id"
+                                                    t-esc="caja.name"/>
+                                        </select>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-lg-12">
-                                <div class="o_ae360_card">
-                                    <label class="form-label">Flujo de facturación</label>
-                                    <select class="form-select" t-on-change="(ev) => this.onFlujoFacturacionChange(ev)">
-                                        <option value="estandar" t-att-selected="this.state.configCajas.flujo_facturacion === 'estandar'">
-                                            Estándar Odoo (Confirmar → Registrar pago Odoo)
-                                        </option>
-                                        <option value="cobro_cajero" t-att-selected="this.state.configCajas.flujo_facturacion === 'cobro_cajero'">
-                                            Cobro + Pago cajero (Cobro declara, luego cajero confirma pago)
-                                        </option>
-                                        <option value="caja_directa" t-att-selected="this.state.configCajas.flujo_facturacion === 'caja_directa'">
-                                            AE360 Caja directa (wizard de pago mixto con sesión)
-                                        </option>
-                                    </select>
-                                    <div class="text-muted small mt-2">
-                                        Controla qué botón aparece en la factura al confirmar y cómo se ejecuta el flujo de cobro.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <button type="button" class="btn btn-primary"
-                                    t-att-disabled="this.state.guardandoCajas"
-                                    t-on-click="() => this.guardarConfigCajas()">
-                                Guardar configuración de cajas
-                            </button>
-                        </div>
 
-                        <h2 class="o_ae360_section_title" t-if="this.state.tiposPago.length">Tipos de pago</h2>
-                        <div class="table-responsive" t-if="this.state.tiposPago.length">
-                            <table class="table table-sm align-middle">
-                                <thead>
-                                    <tr>
-                                        <th>Nombre</th>
-                                        <th>Código</th>
-                                        <th>Efectivo</th>
-                                        <th>Referencia</th>
-                                        <th>Activo</th>
-                                        <th></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr t-foreach="this.state.tiposPago" t-as="tipo" t-key="tipo.id">
-                                        <td>
-                                            <input type="text" class="form-control form-control-sm"
-                                                   t-att-value="tipo.name"
-                                                   t-on-input="(ev) => this.onTipoPagoChange(tipo.id, 'name', ev)"/>
-                                        </td>
-                                        <td t-esc="tipo.code"/>
-                                        <td>
-                                            <input type="checkbox" class="form-check-input"
-                                                   t-att-checked="tipo.is_cash"
-                                                   t-on-change="(ev) => this.onTipoPagoChange(tipo.id, 'is_cash', ev)"/>
-                                        </td>
-                                        <td>
-                                            <input type="checkbox" class="form-check-input"
-                                                   t-att-checked="tipo.requires_reference"
-                                                   t-on-change="(ev) => this.onTipoPagoChange(tipo.id, 'requires_reference', ev)"/>
-                                        </td>
-                                        <td>
-                                            <input type="checkbox" class="form-check-input"
-                                                   t-att-checked="tipo.active"
-                                                   t-on-change="(ev) => this.onTipoPagoChange(tipo.id, 'active', ev)"/>
-                                        </td>
-                                        <td>
-                                            <button type="button" class="btn btn-sm btn-outline-secondary"
-                                                    t-on-click="() => this.guardarTipoPago(tipo.id)">
-                                                Guardar
-                                            </button>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+                                <div class="o_ae360_row">
+                                    <div class="o_ae360_row_text">
+                                        <label class="o_ae360_row_label" for="ae360_tolerancia">Tolerancia de diferencia en cierre</label>
+                                        <span class="o_ae360_row_help">Diferencia máxima aceptada entre lo contado y lo esperado.</span>
+                                    </div>
+                                    <div class="o_ae360_row_control">
+                                        <input id="ae360_tolerancia" type="number" step="0.01" min="0" class="form-control"
+                                               t-att-value="this.state.configCajas.diff_tolerance"
+                                               t-on-input="(ev) => this.onToleranciaChange(ev)"/>
+                                    </div>
+                                </div>
+
+                                <div class="o_ae360_row" t-if="this.state.configCajas.diarios_egreso and this.state.configCajas.diarios_egreso.length">
+                                    <div class="o_ae360_row_text">
+                                        <label class="o_ae360_row_label" for="ae360_diario_egreso">Diario de egresos</label>
+                                        <span class="o_ae360_row_help">Diario de caja o banco usado como contrapartida al contabilizar egresos.</span>
+                                    </div>
+                                    <div class="o_ae360_row_control">
+                                        <select id="ae360_diario_egreso" class="form-select" t-on-change="(ev) => this.onDiarioEgresoChange(ev)">
+                                            <option value="">—</option>
+                                            <option t-foreach="this.state.configCajas.diarios_egreso" t-as="diario" t-key="diario.id"
+                                                    t-att-value="diario.id"
+                                                    t-att-selected="this.state.configCajas.simple_expense_journal_id === diario.id"
+                                                    t-esc="diario.name"/>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="o_ae360_row">
+                                    <div class="o_ae360_row_text">
+                                        <label class="o_ae360_row_label" for="ae360_flujo">Flujo de facturación</label>
+                                        <span class="o_ae360_row_help">Define qué botón aparece en la factura al confirmar y cómo se ejecuta el cobro.</span>
+                                    </div>
+                                    <div class="o_ae360_row_control">
+                                        <select id="ae360_flujo" class="form-select" t-on-change="(ev) => this.onFlujoFacturacionChange(ev)">
+                                            <option value="estandar" t-att-selected="this.state.configCajas.flujo_facturacion === 'estandar'">
+                                                Estándar Odoo (confirmar y registrar pago)
+                                            </option>
+                                            <option value="cobro_cajero" t-att-selected="this.state.configCajas.flujo_facturacion === 'cobro_cajero'">
+                                                Cobro + pago del cajero (el cobro declara, el cajero confirma)
+                                            </option>
+                                            <option value="caja_directa" t-att-selected="this.state.configCajas.flujo_facturacion === 'caja_directa'">
+                                                Caja directa (pago mixto con sesión)
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="o_ae360_panel_footer">
+                                    <button type="button" class="btn btn-primary"
+                                            t-att-disabled="this.state.guardandoCajas"
+                                            t-on-click="() => this.guardarConfigCajas()">
+                                        <i t-if="this.state.guardandoCajas" class="fa fa-circle-o-notch fa-spin me-1" aria-hidden="true"/>
+                                        Guardar cajas
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="o_ae360_section" t-if="this.state.tiposPago.length">
+                            <div class="o_ae360_section_head">
+                                <h2>Tipos de pago</h2>
+                                <p>Cada fila se guarda por separado con su botón.</p>
+                            </div>
+                            <div class="o_ae360_panel">
+                                <div class="table-responsive">
+                                    <table class="table align-middle o_ae360_table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Nombre</th>
+                                                <th scope="col">Código</th>
+                                                <th scope="col" class="text-center">Efectivo</th>
+                                                <th scope="col" class="text-center">Referencia</th>
+                                                <th scope="col" class="text-center">Activo</th>
+                                                <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="this.state.tiposPago" t-as="tipo" t-key="tipo.id">
+                                                <td>
+                                                    <input type="text" class="form-control form-control-sm"
+                                                           aria-label="Nombre del tipo de pago"
+                                                           t-att-value="tipo.name"
+                                                           t-on-input="(ev) => this.onTipoPagoChange(tipo.id, 'name', ev)"/>
+                                                </td>
+                                                <td><code class="o_ae360_code" t-esc="tipo.code"/></td>
+                                                <td class="text-center">
+                                                    <div class="form-check form-switch d-inline-block m-0">
+                                                        <input type="checkbox" role="switch" class="form-check-input"
+                                                               aria-label="Es efectivo"
+                                                               t-att-checked="tipo.is_cash"
+                                                               t-on-change="(ev) => this.onTipoPagoChange(tipo.id, 'is_cash', ev)"/>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="form-check form-switch d-inline-block m-0">
+                                                        <input type="checkbox" role="switch" class="form-check-input"
+                                                               aria-label="Requiere referencia"
+                                                               t-att-checked="tipo.requires_reference"
+                                                               t-on-change="(ev) => this.onTipoPagoChange(tipo.id, 'requires_reference', ev)"/>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="form-check form-switch d-inline-block m-0">
+                                                        <input type="checkbox" role="switch" class="form-check-input"
+                                                               aria-label="Activo"
+                                                               t-att-checked="tipo.active"
+                                                               t-on-change="(ev) => this.onTipoPagoChange(tipo.id, 'active', ev)"/>
+                                                    </div>
+                                                </td>
+                                                <td class="text-end">
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                            t-on-click="() => this.guardarTipoPago(tipo.id)">
+                                                        Guardar
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
                     </t>
                 </t>
 
-                <!-- Impresión -->
+                <!-- ============ Impresión ============ -->
                 <t t-if="this.state.pestanaActiva === 'impresion' and this.state.configImpresion">
-                    <h2 class="o_ae360_section_title">Impresión AE360</h2>
-                    <div class="row g-3 mb-4">
-                        <div class="col-lg-6">
-                            <div class="o_ae360_card">
-                                <label class="form-label">Nombre comercial en ticket</label>
-                                <input type="text" class="form-control"
-                                       t-att-value="this.state.configImpresion.nombre_comercial_ticket"
-                                       t-on-input="(ev) => this.onConfigImpresionChange('nombre_comercial_ticket', ev)"/>
+                    <section class="o_ae360_section">
+                        <div class="o_ae360_section_head">
+                            <h2>Impresión</h2>
+                            <p>Formato del ticket y conexión con el cliente de impresión.</p>
+                        </div>
+                        <div class="o_ae360_panel">
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_nombre_ticket">Nombre comercial en ticket</label>
+                                    <span class="o_ae360_row_help">Aparece en el encabezado de cada ticket impreso.</span>
+                                </div>
+                                <div class="o_ae360_row_control">
+                                    <input id="ae360_nombre_ticket" type="text" class="form-control"
+                                           t-att-value="this.state.configImpresion.nombre_comercial_ticket"
+                                           t-on-input="(ev) => this.onConfigImpresionChange('nombre_comercial_ticket', ev)"/>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_ws_port">Puerto WebSocket</label>
+                                    <span class="o_ae360_row_help">Puerto local donde escucha el cliente de impresión.</span>
+                                </div>
+                                <div class="o_ae360_row_control">
+                                    <input id="ae360_ws_port" type="number" class="form-control"
+                                           t-att-value="this.state.configImpresion.print_ws_port"
+                                           t-on-input="(ev) => this.onConfigImpresionChange('print_ws_port', ev)"/>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_ancho_papel">Ancho del papel</label>
+                                    <span class="o_ae360_row_help">Según la impresora térmica instalada.</span>
+                                </div>
+                                <div class="o_ae360_row_control">
+                                    <select id="ae360_ancho_papel" class="form-select"
+                                            t-on-change="(ev) => this.onConfigImpresionChange('ticket_ancho_papel', ev)">
+                                        <option value="58" t-att-selected="this.state.configImpresion.ticket_ancho_papel === '58'">58 mm</option>
+                                        <option value="80" t-att-selected="this.state.configImpresion.ticket_ancho_papel === '80'">80 mm</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_auto_registro">Auto-registro de clientes</label>
+                                    <span class="o_ae360_row_help">Registra automáticamente los clientes de impresión que se conecten.</span>
+                                </div>
+                                <div class="o_ae360_row_control o_ae360_row_control--switch">
+                                    <div class="form-check form-switch m-0">
+                                        <input id="ae360_auto_registro" type="checkbox" role="switch" class="form-check-input"
+                                               t-att-checked="this.state.configImpresion.print_auto_register"
+                                               t-on-change="(ev) => this.onConfigImpresionChange('print_auto_register', ev)"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_panel_footer">
+                                <button type="button" class="btn btn-primary"
+                                        t-att-disabled="this.state.guardandoImpresion"
+                                        t-on-click="() => this.guardarConfigImpresion()">
+                                    <i t-if="this.state.guardandoImpresion" class="fa fa-circle-o-notch fa-spin me-1" aria-hidden="true"/>
+                                    Guardar impresión
+                                </button>
                             </div>
                         </div>
-                        <div class="col-lg-6">
-                            <div class="o_ae360_card">
-                                <label class="form-label">Puerto WebSocket</label>
-                                <input type="number" class="form-control"
-                                       t-att-value="this.state.configImpresion.print_ws_port"
-                                       t-on-input="(ev) => this.onConfigImpresionChange('print_ws_port', ev)"/>
-                            </div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="o_ae360_card">
-                                <label class="form-label">Ancho papel ticket</label>
-                                <select class="form-select"
-                                        t-on-change="(ev) => this.onConfigImpresionChange('ticket_ancho_papel', ev)">
-                                    <option value="58" t-att-selected="this.state.configImpresion.ticket_ancho_papel === '58'">58 mm</option>
-                                    <option value="80" t-att-selected="this.state.configImpresion.ticket_ancho_papel === '80'">80 mm</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="o_ae360_card">
-                                <label class="form-label d-block">Auto-registro de clientes</label>
-                                <input type="checkbox" class="form-check-input"
-                                       t-att-checked="this.state.configImpresion.print_auto_register"
-                                       t-on-change="(ev) => this.onConfigImpresionChange('print_auto_register', ev)"/>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" class="btn btn-primary"
-                            t-att-disabled="this.state.guardandoImpresion"
-                            t-on-click="() => this.guardarConfigImpresion()">
-                        Guardar impresión
-                    </button>
+                    </section>
                 </t>
 
-                <!-- Imágenes -->
+                <!-- ============ Imágenes ============ -->
                 <t t-if="this.state.pestanaActiva === 'imagenes' and this.state.configImagenes">
-                    <h2 class="o_ae360_section_title">Administrador de imágenes</h2>
-                    <div class="row g-3 mb-4">
-                        <div class="col-lg-12">
-                            <div class="o_ae360_card">
-                                <label class="form-label">Ruta origen</label>
-                                <input type="text" class="form-control"
-                                       t-att-value="this.state.configImagenes.ruta_origen"
-                                       t-on-input="(ev) => this.onConfigImagenesChange('ruta_origen', ev)"/>
+                    <section class="o_ae360_section">
+                        <div class="o_ae360_section_head">
+                            <h2>Administrador de imágenes</h2>
+                            <p>Importa imágenes de productos desde una carpeta y las empareja por código.</p>
+                        </div>
+                        <div class="o_ae360_panel">
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_ruta_origen">Ruta de origen</label>
+                                    <span class="o_ae360_row_help">Carpeta en el servidor donde están las imágenes.</span>
+                                </div>
+                                <div class="o_ae360_row_control">
+                                    <input id="ae360_ruta_origen" type="text" class="form-control"
+                                           t-att-value="this.state.configImagenes.ruta_origen"
+                                           t-on-input="(ev) => this.onConfigImagenesChange('ruta_origen', ev)"/>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_sufijos">Sufijos comerciales</label>
+                                    <span class="o_ae360_row_help">Se ignoran al buscar el producto que corresponde a cada archivo.</span>
+                                </div>
+                                <div class="o_ae360_row_control">
+                                    <input id="ae360_sufijos" type="text" class="form-control"
+                                           t-att-value="this.state.configImagenes.sufijos_comerciales"
+                                           t-on-input="(ev) => this.onConfigImagenesChange('sufijos_comerciales', ev)"/>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_cron_activo">Sincronización automática</label>
+                                    <span class="o_ae360_row_help">Ejecuta la sincronización de forma periódica con el cron.</span>
+                                </div>
+                                <div class="o_ae360_row_control o_ae360_row_control--switch">
+                                    <div class="form-check form-switch m-0">
+                                        <input id="ae360_cron_activo" type="checkbox" role="switch" class="form-check-input"
+                                               t-att-checked="this.state.configImagenes.cron_activo"
+                                               t-on-change="(ev) => this.onConfigImagenesChange('cron_activo', ev)"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_panel_footer">
+                                <button type="button" class="btn btn-outline-secondary"
+                                        t-att-disabled="this.state.guardandoImagenes or this.state.sincronizandoImagenes"
+                                        t-on-click="() => this.sincronizarImagenes()">
+                                    <i t-if="this.state.sincronizandoImagenes" class="fa fa-circle-o-notch fa-spin me-1" aria-hidden="true"/>
+                                    Sincronizar desde ruta
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary"
+                                        t-att-disabled="this.state.guardandoImagenes or this.state.sincronizandoImagenes"
+                                        t-on-click="() => this.emparejarImagenes()">
+                                    <i t-if="this.state.sincronizandoImagenes" class="fa fa-circle-o-notch fa-spin me-1" aria-hidden="true"/>
+                                    Emparejar productos
+                                </button>
+                                <button type="button" class="btn btn-primary"
+                                        t-att-disabled="this.state.guardandoImagenes or this.state.sincronizandoImagenes"
+                                        t-on-click="() => this.guardarConfigImagenes()">
+                                    <i t-if="this.state.guardandoImagenes" class="fa fa-circle-o-notch fa-spin me-1" aria-hidden="true"/>
+                                    Guardar imágenes
+                                </button>
                             </div>
                         </div>
-                        <div class="col-lg-6">
-                            <div class="o_ae360_card">
-                                <label class="form-label">Sufijos comerciales</label>
-                                <input type="text" class="form-control"
-                                       t-att-value="this.state.configImagenes.sufijos_comerciales"
-                                       t-on-input="(ev) => this.onConfigImagenesChange('sufijos_comerciales', ev)"/>
+
+                        <div t-if="this.state.sincronizandoImagenes" class="o_ae360_sync_status" role="status">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+                                <span t-esc="this.state.mensajeProgresoImagenes"/>
                             </div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="o_ae360_card">
-                                <label class="form-label d-block">Cron activo</label>
-                                <input type="checkbox" class="form-check-input"
-                                       t-att-checked="this.state.configImagenes.cron_activo"
-                                       t-on-change="(ev) => this.onConfigImagenesChange('cron_activo', ev)"/>
+                            <div class="progress" role="progressbar" aria-label="Avance de sincronización">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"/>
                             </div>
+                            <p class="o_ae360_row_help mt-2 mb-0">
+                                Se abrirá una pantalla con el avance detallado. No cierre esta pestaña.
+                            </p>
                         </div>
-                    </div>
-                    <div class="d-flex flex-wrap gap-2">
-                        <button type="button" class="btn btn-primary"
-                                t-att-disabled="this.state.guardandoImagenes or this.state.sincronizandoImagenes"
-                                t-on-click="() => this.guardarConfigImagenes()">
-                            Guardar imágenes
-                        </button>
-                        <button type="button" class="btn btn-outline-secondary"
-                                t-att-disabled="this.state.sincronizandoImagenes"
-                                t-on-click="() => this.sincronizarImagenes()">
-                            <i t-if="this.state.sincronizandoImagenes" class="fa fa-spinner fa-spin me-1"/>
-                            Sincronizar desde ruta
-                        </button>
-                        <button type="button" class="btn btn-outline-secondary"
-                                t-att-disabled="this.state.sincronizandoImagenes"
-                                t-on-click="() => this.emparejarImagenes()">
-                            <i t-if="this.state.sincronizandoImagenes" class="fa fa-spinner fa-spin me-1"/>
-                            Emparejar productos
-                        </button>
-                    </div>
-                    <div t-if="this.state.sincronizandoImagenes" class="o_ae360_sync_status mt-3">
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <i class="fa fa-spinner fa-spin text-primary"/>
-                            <span t-esc="this.state.mensajeProgresoImagenes"/>
-                        </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar progress-bar-striped progress-bar-animated"
-                                 role="progressbar"
-                                 style="width: 100%"
-                                 aria-valuenow="100"
-                                 aria-valuemin="0"
-                                 aria-valuemax="100"/>
-                        </div>
-                        <p class="small text-muted mt-2 mb-0">
-                            Se abrirá una pantalla con el avance detallado. No cierre esta pestaña.
-                        </p>
-                    </div>
+                    </section>
                 </t>
 
-                <!-- Búsqueda avanzada -->
+                <!-- ============ Búsqueda avanzada ============ -->
                 <t t-if="this.state.pestanaActiva === 'busqueda' and this.state.configBusqueda">
-                    <h2 class="o_ae360_section_title">Búsqueda avanzada</h2>
-                    <div class="row g-3 mb-4">
-                        <div class="col-lg-6">
-                            <div class="o_ae360_card">
-                                <label class="form-label">Modo por defecto</label>
-                                <select class="form-select"
-                                        t-on-change="(ev) => this.onConfigBusquedaChange('default_mode', ev)">
-                                    <option value="auto" t-att-selected="this.state.configBusqueda.default_mode === 'auto'">Auto</option>
-                                    <option value="simple" t-att-selected="this.state.configBusqueda.default_mode === 'simple'">Simple</option>
-                                    <option value="advanced" t-att-selected="this.state.configBusqueda.default_mode === 'advanced'">Avanzada</option>
-                                </select>
+                    <section class="o_ae360_section">
+                        <div class="o_ae360_section_head">
+                            <h2>Búsqueda avanzada</h2>
+                            <p>Comportamiento de la búsqueda de productos.</p>
+                        </div>
+                        <div class="o_ae360_panel">
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_modo_busqueda">Modo por defecto</label>
+                                    <span class="o_ae360_row_help">Con “Auto” el sistema elige según lo que se escriba.</span>
+                                </div>
+                                <div class="o_ae360_row_control">
+                                    <select id="ae360_modo_busqueda" class="form-select"
+                                            t-on-change="(ev) => this.onConfigBusquedaChange('default_mode', ev)">
+                                        <option value="auto" t-att-selected="this.state.configBusqueda.default_mode === 'auto'">Auto</option>
+                                        <option value="simple" t-att-selected="this.state.configBusqueda.default_mode === 'simple'">Simple</option>
+                                        <option value="advanced" t-att-selected="this.state.configBusqueda.default_mode === 'advanced'">Avanzada</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_min_chars">Mínimo de caracteres</label>
+                                    <span class="o_ae360_row_help">Caracteres necesarios antes de lanzar la búsqueda.</span>
+                                </div>
+                                <div class="o_ae360_row_control">
+                                    <input id="ae360_min_chars" type="number" min="1" class="form-control"
+                                           t-att-value="this.state.configBusqueda.min_chars"
+                                           t-on-input="(ev) => this.onConfigBusquedaChange('min_chars', ev)"/>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_row">
+                                <div class="o_ae360_row_text">
+                                    <label class="o_ae360_row_label" for="ae360_adv_default">Búsqueda avanzada por defecto</label>
+                                    <span class="o_ae360_row_help">Abre los buscadores con los filtros avanzados visibles.</span>
+                                </div>
+                                <div class="o_ae360_row_control o_ae360_row_control--switch">
+                                    <div class="form-check form-switch m-0">
+                                        <input id="ae360_adv_default" type="checkbox" role="switch" class="form-check-input"
+                                               t-att-checked="this.state.configBusqueda.advanced_search_default"
+                                               t-on-change="(ev) => this.onConfigBusquedaChange('advanced_search_default', ev)"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="o_ae360_panel_footer">
+                                <button type="button" class="btn btn-primary"
+                                        t-att-disabled="this.state.guardandoBusqueda"
+                                        t-on-click="() => this.guardarConfigBusqueda()">
+                                    <i t-if="this.state.guardandoBusqueda" class="fa fa-circle-o-notch fa-spin me-1" aria-hidden="true"/>
+                                    Guardar búsqueda
+                                </button>
                             </div>
                         </div>
-                        <div class="col-lg-6">
-                            <div class="o_ae360_card">
-                                <label class="form-label">Mínimo de caracteres</label>
-                                <input type="number" min="1" class="form-control"
-                                       t-att-value="this.state.configBusqueda.min_chars"
-                                       t-on-input="(ev) => this.onConfigBusquedaChange('min_chars', ev)"/>
-                            </div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="o_ae360_card">
-                                <label class="form-label d-block">Búsqueda avanzada por defecto</label>
-                                <input type="checkbox" class="form-check-input"
-                                       t-att-checked="this.state.configBusqueda.advanced_search_default"
-                                       t-on-change="(ev) => this.onConfigBusquedaChange('advanced_search_default', ev)"/>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" class="btn btn-primary"
-                            t-att-disabled="this.state.guardandoBusqueda"
-                            t-on-click="() => this.guardarConfigBusqueda()">
-                        Guardar búsqueda
-                    </button>
+                    </section>
                 </t>
 
-                <div t-if="!this.state.pestanas.length" class="py-4">
-                    <p class="text-muted mb-2">
-                        No hay pestañas de configuración AE360 para mostrar.
+                <!-- ============ Sin pestañas ============ -->
+                <div t-if="!this.state.pestanas.length" class="o_ae360_empty">
+                    <h2>No hay ajustes para mostrar</h2>
+                    <p t-if="!this.state.modulosLista.length and !this.state.errorCarga">
+                        Todavía no hay componentes instalados (Cajas, FE, Impresión, etc.).
+                        Instálelos desde el instalador o desde Apps.
                     </p>
-                    <p class="small text-muted mb-3" t-if="this.state.baseDatos">
-                        Base de datos actual: <strong t-esc="this.state.baseDatos"/>
-                    </p>
-                    <p class="small text-muted mb-3" t-if="this.state.modulosLista.length">
-                        Componentes detectados:
-                        <t t-esc="this.state.modulosLista.join(', ')"/>.
+                    <p t-if="this.state.modulosLista.length">
+                        Componentes detectados: <t t-esc="this.state.modulosLista.join(', ')"/>.
                         Si no ve pestañas, pulse Actualizar o abra el instalador.
                     </p>
-                    <p class="small text-danger mb-3" t-if="this.state.errorCarga">
-                        Error al cargar: <t t-esc="this.state.errorCarga"/>
+                    <p class="o_ae360_row_help" t-if="this.state.baseDatos">
+                        Base de datos: <strong t-esc="this.state.baseDatos"/>
                     </p>
-                    <p class="small text-muted mb-3" t-if="!this.state.modulosLista.length and !this.state.errorCarga">
-                        No hay componentes instalados (Cajas, FE, Impresión, etc.).
-                        Use el instalador o Apps para instalarlos en esta base.
+                    <p class="o_ae360_error" role="alert" t-if="this.state.errorCarga">
+                        No se pudo cargar: <t t-esc="this.state.errorCarga"/>
                     </p>
-                    <button type="button" class="btn btn-primary btn-sm me-2"
-                            t-if="this.state.esAdministrador"
-                            t-on-click="() => this.abrirInstalador()">
-                        Abrir instalador de componentes
-                    </button>
-                    <button type="button" class="btn btn-outline-secondary btn-sm"
-                            t-on-click="() => this.cargarDashboard()">
-                        Actualizar
-                    </button>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-primary"
+                                t-if="this.state.esAdministrador"
+                                t-on-click="() => this.abrirInstalador()">
+                            Abrir instalador de componentes
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary"
+                                t-on-click="() => this.cargarDashboard()">
+                            Actualizar
+                        </button>
+                    </div>
                 </div>
             </t>
         </div>

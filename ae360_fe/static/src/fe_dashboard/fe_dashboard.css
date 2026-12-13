@@ -1840,3 +1840,334 @@
     flex-wrap: wrap;
     gap: 0.35rem;
 }
+
+
+/* =======================================================================
+   REDISEÑO — encabezado, indicadores y panel de conexión con Hacienda
+   Clases nuevas (o_fe_hdr, o_fe_kpis, o_fe_panel, …): no chocan con las
+   reglas anteriores. Colores desde variables de Odoo/Bootstrap (claro y
+   oscuro). Las reglas viejas de cabecera/pills quedan sin uso.
+   ======================================================================= */
+.o_web_client .o_action_manager .o_fe_dashboard {
+    --o-fe-ok: var(--bs-success, #198754);
+    --o-fe-warn: var(--bs-warning, #ffc107);
+    --o-fe-err: var(--bs-danger, #dc3545);
+    --o-fe-surface-alt: color-mix(in srgb, var(--bs-body-color, #212529) 4%, var(--o-fe-dash-surface));
+}
+
+/* ---------- Encabezado ---------- */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr_titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr_h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--o-fe-dash-text-strong);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr_version {
+    font-size: 0.75rem;
+    color: var(--o-fe-dash-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr_acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr_fechas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr_fecha_etiqueta {
+    margin: 0 0 0 0.35rem;
+    font-size: 0.8rem;
+    color: var(--o-fe-dash-muted) !important;
+    white-space: nowrap;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr .o_fe_dashboard_selector_fecha {
+    width: 9.5rem;
+    min-width: 0;
+    flex: 0 0 auto;
+}
+
+/* ---------- Pestañas: una sola fila con scroll, sin saltos de línea ---------- */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabs_bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    border-bottom-width: 1px;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tab_btn {
+    flex: 0 0 auto;
+    margin-bottom: -1px;
+}
+
+/* ---------- Indicadores: una sola banda, no seis tarjetas ---------- */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 1px;
+    margin-bottom: 1.5rem;
+    background: var(--o-fe-dash-border);
+    border: 1px solid var(--o-fe-dash-border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--o-fe-dash-surface);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi_etiqueta {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--o-fe-dash-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi_valor {
+    font-size: 1.85rem;
+    font-weight: 600;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    color: var(--o-fe-dash-text-strong);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi_nota {
+    font-size: 0.75rem;
+    color: var(--o-fe-dash-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi:not(.o_fe_kpi--activo) .o_fe_kpi_valor {
+    color: var(--o-fe-dash-muted);
+    font-weight: 500;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi--ok.o_fe_kpi--activo .o_fe_kpi_valor { color: var(--o-fe-ok); }
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi--aviso.o_fe_kpi--activo .o_fe_kpi_valor { color: var(--o-fe-warn); }
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi--error.o_fe_kpi--activo .o_fe_kpi_valor { color: var(--o-fe-err); }
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi--aviso.o_fe_kpi--activo {
+    background: color-mix(in srgb, var(--o-fe-warn) 9%, var(--o-fe-dash-surface));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi--error.o_fe_kpi--activo {
+    background: color-mix(in srgb, var(--o-fe-err) 8%, var(--o-fe-dash-surface));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi_barra {
+    height: 4px;
+    margin-top: 0.35rem;
+    border-radius: 999px;
+    background: var(--o-fe-dash-border);
+    overflow: hidden;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_kpi_barra_relleno {
+    height: 100%;
+    background: var(--o-fe-ok);
+}
+
+/* ---------- Panel (conexión con Hacienda) ---------- */
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_panel {
+    margin-bottom: 1.5rem;
+    background: var(--o-fe-dash-surface);
+    border: 1px solid var(--o-fe-dash-border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_panel_cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--o-fe-dash-border);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_panel_titulo {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--o-fe-dash-text-strong);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_panel_sub {
+    margin: 0.1rem 0 0;
+    font-size: 0.82rem;
+    color: var(--o-fe-dash-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_panel_acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_panel_vacio {
+    margin: 0;
+    padding: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--o-fe-dash-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_aviso {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 1rem 1.25rem;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--o-fe-warn);
+    border-radius: 0 0.375rem 0.375rem 0;
+    background: color-mix(in srgb, var(--o-fe-warn) 11%, var(--o-fe-dash-surface));
+    color: var(--o-fe-dash-text);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_aviso_icono {
+    flex: 0 0 auto;
+    color: var(--o-fe-warn);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_aviso_texto {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_aviso_accion {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabla {
+    --bs-table-bg: transparent;
+    color: var(--o-fe-dash-text);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabla thead th {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--o-fe-dash-muted);
+    background: var(--o-fe-surface-alt);
+    border-top: 1px solid var(--o-fe-dash-border);
+    border-bottom: 1px solid var(--o-fe-dash-border);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabla td {
+    padding: 0.75rem 1.25rem;
+    vertical-align: middle;
+    border-color: var(--o-fe-dash-border);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabla tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabla_nombre {
+    font-weight: 500;
+    color: var(--o-fe-dash-text-strong);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabla_fecha {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--o-fe-dash-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_estado::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--o-fe-dash-muted);
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_estado--ok { color: var(--o-fe-ok); }
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_estado--ok::before { background: var(--o-fe-ok); }
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_estado--error { color: var(--o-fe-err); }
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_estado--error::before { background: var(--o-fe-err); }
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_estado--nulo { color: var(--o-fe-dash-muted); font-weight: 400; }
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_estado--nulo::before { display: none; }
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr .btn-outline-secondary,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_panel .btn-outline-secondary {
+    color: var(--o-fe-dash-text);
+    border-color: var(--bs-border-color, var(--o-fe-dash-border));
+}
+
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr .btn-outline-secondary:hover,
+.o_web_client .o_action_manager .o_fe_dashboard .o_fe_panel .btn-outline-secondary:hover {
+    color: var(--o-fe-dash-text-strong);
+    background: var(--o-fe-surface-alt);
+    border-color: var(--o-fe-dash-primary);
+}
+
+@media (max-width: 767.98px) {
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_aviso {
+        flex-wrap: wrap;
+    }
+
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_aviso_texto {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_aviso_accion {
+        flex-basis: 100%;
+    }
+
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr_fechas {
+        width: 100%;
+    }
+
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_hdr .o_fe_dashboard_selector_fecha {
+        flex: 1 1 8rem;
+        width: auto;
+    }
+
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabla thead th,
+    .o_web_client .o_action_manager .o_fe_dashboard .o_fe_tabla td {
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+}
